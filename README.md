@@ -49,6 +49,4 @@ tools/check_layering.py    分层检查
 
 ## 许可
 
-LGPL-3.0-or-later。完整文本见 `LICENSE`（LGPLv3），它引用的 GPLv3 全文见 `LICENSE.GPL`。
-
-商用、闭源链接都可以，但修改本库本身时需要把改动也按 LGPLv3 公开。
+LGPLv3 许可（见 [LICENSE](LICENSE)）
