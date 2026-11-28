@@ -48,11 +48,21 @@ uint16_t internTemplateState(std::string_view stateString);
 char const* templateStateName(uint16_t stateId);   // 0 或越界 → nullptr
 int         templateStateCount();                  // 诊断用（探针断言"状态没被丢光"）
 
+// 战利品条目来自哪种方块实体（决定 server 层怎么挂表）：
+//   Container —— 箱子/木桶/发射器…：根上的 `LootTable`，挂到 RandomizableBlockActorContainerBase
+//   Vault     —— 宝库（试炼密室 reward/vault）：表名在 `config.loot_table`（小写、嵌套在 config 里），
+//               方块实体是 VaultBlockActor，没有 setLootTable —— 配置字符串在它的公共成员里。
+enum class LootKind : uint8_t {
+    Container = 0,
+    Vault     = 1,
+};
+
 struct TemplateLootEntry {
     int32_t x     = 0;
     int32_t y     = 0;
     int32_t z     = 0;
-    char    table[72] = {};   // NBT 里的 LootTable 原值（"minecraft:chests/ruined_portal"）
+    char    table[72] = {};   // NBT 里的表名原值（"minecraft:chests/ruined_portal"）
+    LootKind kind = LootKind::Container;
 };
 
 // 收集选中模板的箱子战利品，最多 cap 条；返回条数（0 = 这个模板没有带战利品的箱子）。

@@ -11,8 +11,8 @@
 //   "邻块不复算错位"的前提（StructurePlanner.cpp 的 withinSpan 会再兜一层）。
 #include "structures/StructureTemplateInternal.h"
 
-#include "Diag.h"
-#include "kernel/Noise.h"
+#include "structures/Log.h"
+#include "structures/Hash.h"
 #include "structures/StructureTemplateMissing.h"
 
 #include <algorithm>

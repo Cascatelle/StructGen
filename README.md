@@ -1,10 +1,8 @@
 # StructGen
 
-Minecraft 基岩版服务端的**结构数据层**。
+StructGen 是 Minecraft 基岩版的 C++ 结构静态库，从 Rupina 的结构模块拆分而来，可以独立接入其他插件。它读取结构定义和模板，提供 Java 到 Bedrock 的方块映射、拼图装配和结构规划。接入方决定如何显示结构投影或写入世界；本库不负责渲染和世界接管。
 
-## 它做什么
-
-输入是数据文件，输出是纯数据的结构计划，用于Rupina的结构生成
+## 输入和输出
 
 ```
 输入                                      输出
@@ -15,23 +13,37 @@ Bedrock 行为包（worldgen/structures …）      · 一条条方块记录（�
                                             · 待挂的战利品表（坐标 + 表名 + 种子）
 ```
 
-## 为何存在
-
-这个库是从Rupina里抽出来的，用于降低维护成本
 
 ## 数据格式
 
 模板是一个自定义的二进制格式，不是 NBT。
 
-原因：原版 `.nbt` 是 Java 的大端 NBT，服务端每次读都要解一遍，而且结构模板里大量是 `structure_void`（体积占位）和 `jigsaw`（装配标记）——这两类在落块时都不需要。
+原因：原版 `.nbt` 是 Java 的大端 NBT，服务端每次读都要解一遍，而且结构模板里大量是 `structure_void`（体积占位）和 `jigsaw`（装配标记）——这两类在放置时都不需要。
 
 所以转换器（不在本仓库）会把 `.nbt` 转成 `.bin`：只留真正要摆的方块、压掉占位方块，并把 jigsaw 连接器单独存一段（装配要用，但不摆进世界）。
 
 格式细节见 `src/structures/NbtPack.cpp` 的注释。
 
+## 作为静态库接入（任何插件）
+
+StructGen 不依赖 Rupina。未设置 `setLogSink` 时，库不输出日志。链接、初始化和线程要求见[接入指南](docs/INTEGRATION.md)。
+
+```lua
+includes("<工作区>/mods/StructGen")
+target("MyPlugin")
+    add_deps("StructGen")
+```
+
+```cpp
+#include "structgen.h"                      // 伞头；structgen = rupina::structures 别名
+structgen::setLogSink(&mySink);             // ① 不装 sink = 本库静默
+structgen::setBlockmapDir("<部署>/data/blockmap");   // ② 映射表数据根
+```
+
 ## 目录
 
 ```
+src/structgen.h            公共伞头（+ `namespace structgen = rupina::structures`）
 src/structures/
   StructureCatalog.h       结构目录的类型声明
   StructureDef.h           统一的结构定义（Java / Bedrock / 内置 三路都折成它）
@@ -44,11 +56,37 @@ src/structures/
   StructureSlicer.h        计划 → 按区块切片
   StructureCache.*         计划缓存
   StructureBuilders.*      内置 C++ 生成器（少数几个手写结构用）
+  BlockmapPaths.*          映射表数据根的路径解析（mods/StructGen/data/blockmap）
+  Log.*                    日志门面（setLogSink；默认静默）
+  Hash.h                   确定性哈希（与 Rupina kernel/Noise.h 逐位同源）
+  BiomeIds.h               群系 id 表（与 Rupina features/Climate.h 同源，nbt_probe 对拍）
+third_party/miniz/         vendored miniz（MIT，库内编译，只留 tinfl）
 tools/check_layering.py    分层检查
+tools/blockmap/            映射表的规则引擎 / 取证 / 补全 / 离线验证工具（Python）
+tools/mcworld_to_structures.py  Bedrock 世界（.mcworld）→ `.bin` 模板 + manifest（测试数据生成器）
+
+data/blockmap/             Java 到 Bedrock 的方块名称和状态映射
+docs/MAPPING.md            映射文件、转换规则和校验方法
+docs/INTEGRATION.md        静态库接入指南（xmake / 手动链接 / 运行期初始化）
 ```
+
+## 导出基岩世界模板
+
+`tools/mcworld_to_structures.py` 按 16×16×16 的区段导出 `.bin` 模板。`manifest.json` 记录每个模板对应的区段原点和方块数量。
+
+## 映射表（Java → Bedrock 方块名/状态）
+
+结构计划里的每一条方块记录都要把 Java 名/状态翻译成 BDS 1.26.60 认得的名字与状态。这张表归本库维护
+（2026-11-25 从 Rupina `packs/structures` 迁入，见 `docs/MAPPING.md`）：
+
+- 数据：`data/blockmap/`（`blockmap.json` 名字、`state_families.json` 状态族、`bedrock_states.json` 实测空间、
+  `java_space.json` Java 状态空间、`j2b_states.json` 白名单、`coverage.json` 完整性矩阵）；
+- 读取顺序：`STRUCTGEN_BLOCKMAP_DIR` → `mods/StructGen/data/blockmap` → 旧 `packs/structures` → `packs/structures`；
+  C++ 侧统一走 `structures::blockmapDir()`，Python 侧走 `tools/blockmap/paths.py`（两边同序）；
+- `python tools/blockmap/coverage.py` 检查规则覆盖范围；`python tools/blockmap/state_validate.py` 检查模板状态。离线检查通过不代表所有状态都能无损转换。
 
 ## 许可
 
-LGPL-3.0-or-later。完整文本见 `LICENSE`（LGPLv3），它引用的 GPLv3 全文见 `LICENSE.GPL`。
+StructGen 自有代码仅以 LGPL-3.0 发布（SPDX：`LGPL-3.0-only`），不适用后续版本。许可正文见 [LICENSE](LICENSE)，其中引用的 [GPLv3 正文](https://www.gnu.org/licenses/gpl-3.0.html)不构成另一种项目授权。
 
-商用、闭源链接都可以，但修改本库本身时需要把改动也按 LGPLv3 公开。
+随库附带的第三方代码保留原许可，见 [miniz 许可](third_party/miniz/LICENSE)。这不是 StructGen 自有代码的另一种授权。

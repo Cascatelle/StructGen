@@ -56,4 +56,34 @@ inline bool isEmptyPoolId(std::string_view id) {
     return (cut == std::string_view::npos ? id : id.substr(cut + 1)) == "empty";
 }
 
+// jigsaw 方块名字比较：两侧都去掉命名空间再比（"minecraft:city_anchor" == "city_anchor"）。
+// 原版 `start_jigsaw_name` 是 ResourceLocation（无前缀即 minecraft:）；模板里的 name 来自
+// jigsaw 方块实体，可能是任意命名空间 → 两种写法都要认。
+inline bool sameJigsawName(std::string_view a, std::string_view b) {
+    auto bare = [](std::string_view text) {
+        auto const cut = text.rfind(':');
+        return cut == std::string_view::npos ? text : text.substr(cut + 1);
+    };
+    return !a.empty() && bare(a) == bare(b);
+}
+
+// 起点对齐的两条原版规则（JigsawPlacement）：有 start_jigsaw_name 时把**该 jigsaw 方块**摆到起始位置
+// （整片按它的本地坐标取负平移），没有时把模板最小角摆到起始位置（偏移 0）。
+// 根片不旋转，所以连接器本地坐标就是"相对最小角"的世界偏移。
+// 返回 false = 模板里没有那个 jigsaw 方块 ⇒ 原版返回 empty：**整座不生成**，绝不回落到最小角
+//（否则数据坏了会安静地整座错位，古城就是 24 格）。
+inline bool rootAnchorOffset(TemplateConnector const* connectors, int count, char const* startJigsawName,
+                             int32_t offset[3]) {
+    offset[0] = offset[1] = offset[2] = 0;
+    if (!startJigsawName || !*startJigsawName) return true;
+    for (int i = 0; i < count; ++i) {
+        if (!sameJigsawName(connectors[i].name, startJigsawName)) continue;
+        offset[0] = -int32_t(connectors[i].x);
+        offset[1] = -int32_t(connectors[i].y);
+        offset[2] = -int32_t(connectors[i].z);
+        return true;
+    }
+    return false;
+}
+
 } // namespace rupina::structures::jigsaw

@@ -16,8 +16,8 @@
 
 #include "structures/NbtScan.h"
 
-#include "Diag.h"
-#include "kernel/Noise.h"
+#include "structures/Log.h"
+#include "structures/Hash.h"
 
 #include <algorithm>
 #include <cstdint>
@@ -74,12 +74,12 @@ bool resolvePlacement(StructureSpec const& spec, StructureAnchor const& anchor, 
     int const      sx   = std::max(1, spec.spanX * kChunkEdge);
     int const      sz   = std::max(1, spec.spanZ * kChunkEdge);
     uint32_t const salt = uint32_t(spec.id) ^ uint32_t(anchor.seed >> 32) ^ uint32_t(anchor.seed);
-    double const   pick = kernel::hashUnit(anchor.originX, anchor.originZ, salt ^ kTemplatePickSalt);
+    double const   pick = hash::hashUnit(anchor.originX, anchor.originZ, salt ^ kTemplatePickSalt);
     size_t const   idx  = std::min(files.size() - 1, size_t(pick * double(files.size())));
     NbtTemplate const* tpl = templateFor(*files[idx]);
     if (!tpl) return false;
 
-    int const rot = int(kernel::hashUnit(anchor.originX, anchor.originZ, salt ^ kTemplateRotateSalt) *
+    int const rot = int(hash::hashUnit(anchor.originX, anchor.originZ, salt ^ kTemplateRotateSalt) *
                         double(kRotationCount)) %
                     kRotationCount;
     Rotated const size = rotatedSize(rot, tpl->size[0], tpl->size[2]);
@@ -107,6 +107,12 @@ bool buildTemplatePlan(StructureSpec const& spec, StructureAnchor const& anchor,
     NbtTemplate const& tpl = *place.tpl;
     int const          sx  = tpl.size[0];
     int const          sz  = tpl.size[2];
+
+    // 整座单件模板 = 一个片盒（与拼图同一个口径：地形适配只看片盒，不看整座结构的足迹）
+    detail::Rotated const boxSize = detail::rotatedSize(place.rot, sx, sz);
+    out.addPieceBox(anchor.originX + place.offX, place.baseY, anchor.originZ + place.offZ,
+                    anchor.originX + place.offX + boxSize.w - 1, place.baseY + tpl.size[1] - 1,
+                    anchor.originZ + place.offZ + boxSize.d - 1);
 
     // 调色板 → stateId（每个模板只映射一次，体素循环里只查这个数组）
     std::vector<uint16_t> paletteState(tpl.palette.size(), 0);
@@ -140,13 +146,21 @@ int collectTemplateLoot(StructureSpec const& spec, StructureAnchor const& anchor
     for (NbtBlockEntity const& entity : tpl.blockEntities) {
         if (n >= cap) break;
         std::string loot;
-        if (!detail::readRootString(entity.nbt, "LootTable", loot) || loot.empty()) continue;
+        LootKind    kind = LootKind::Container;
+        if (detail::readRootString(entity.nbt, "LootTable", loot) && !loot.empty()) {
+            kind = LootKind::Container;
+        } else if (detail::readRootString(entity.nbt, "loot_table", loot) && !loot.empty()) {
+            kind = LootKind::Vault;   // 宝库 config.loot_table（与拼图侧同一条口径）
+        } else {
+            continue;
+        }
         int const lx = place.offX + detail::rotateX(place.rot, entity.x, entity.z, sx, sz);
         int const lz = place.offZ + detail::rotateZ(place.rot, entity.x, entity.z, sx, sz);
         TemplateLootEntry& entry = out[n++];
         entry.x                  = anchor.originX + lx;
         entry.y                  = place.baseY + entity.y;
         entry.z                  = anchor.originZ + lz;
+        entry.kind               = kind;
         // 定长拷贝（不用 printf 族：R410 要求日志/输出统一走 Diag，这里只是搬数据）
         size_t const n2 = std::min(loot.size(), sizeof(entry.table) - 1);
         std::memcpy(entry.table, loot.data(), n2);

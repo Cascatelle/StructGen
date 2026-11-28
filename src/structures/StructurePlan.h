@@ -13,7 +13,7 @@
 // 保证，不依赖各结构生成器自己写得干净。
 //
 
-#include "kernel/Noise.h"
+#include "structures/Hash.h"
 
 #include <algorithm>
 #include <cstdint>
@@ -62,6 +62,12 @@ struct PlanVoxel {
 // 净空判定（两条编码路径的唯一入口：台基/承重列/切片都改用它，别各自比较 block）
 inline bool planVoxelIsAir(PlanVoxel const& v) { return v.stateId == 0 && v.block == StructBlock::Air; }
 
+// 一片的包围盒（世界坐标闭区间）。拼图装配时逐片记录：地形适配（挖洞/密封）只看它，
+// **不看整座结构的足迹** —— 古城的 15×15 区块足迹远大于片盒并集，按足迹挖会挖出一整条空管。
+struct PlanPieceBox {
+    int32_t minX = 0, minY = 0, minZ = 0, maxX = 0, maxY = 0, maxZ = 0;
+};
+
 class StructurePlan {
 public:
     // 开址表最小槽位数（capacity=1 时也要有表）
@@ -98,7 +104,16 @@ public:
         mMinX = mMinY = mMinZ = INT32_MAX;
         mMaxX = mMaxY = mMaxZ = INT32_MIN;
         mOriginX = mOriginZ = mFloorY = 0;
+        mBoxes.clear();   // 片盒表跟着计划一起清：缓存槽复用同一份内存，不清就会把上一座结构的盒带给下一座
     }
+
+    // 片盒表（拼图装配逐片记录；单件模板只记一个整体盒）。用 vector 不用定长数组：
+    // 只有拼图计划才需要它，单件/内置结构的计划（缓存里 8 个槽）不为它多占 2 KB。
+    void addPieceBox(int32_t minX, int32_t minY, int32_t minZ, int32_t maxX, int32_t maxY, int32_t maxZ) {
+        mBoxes.push_back(PlanPieceBox{minX, minY, minZ, maxX, maxY, maxZ});
+    }
+    int                 pieceBoxCount() const { return int(mBoxes.size()); }
+    PlanPieceBox const& pieceBoxAt(int i) const { return mBoxes[size_t(i)]; }
 
     int  count() const { return mCount; }
     bool empty() const { return mCount == 0; }
@@ -182,12 +197,12 @@ private:
     // 世界坐标 → 区块坐标（向下取整；C++ 的 / 对负数向零取整，不能直接用）
     static int floorDiv16(int32_t v) { return v >= 0 ? v / kChunkEdge : -((-v + kChunkEdge - 1) / kChunkEdge); }
 
-    // (x,y,z) → 槽位下标。与 kernel::mixHash 同一个哈希族，保证同一格永远同一个槽。
+    // (x,y,z) → 槽位下标。与 hash::mixHash 同一个哈希族，保证同一格永远同一个槽。
     static uint32_t slotHash(int32_t x, int32_t y, int32_t z) {
         constexpr uint32_t kMulX = 0x9e3779b9u;   // 黄金比例常量（Knuth 乘法散列）
         constexpr uint32_t kMulY = 0x85ebca6bu;   // murmur3 fmix 常量
         constexpr uint32_t kMulZ = 0xc2b2ae35u;   // murmur3 fmix 常量
-        return kernel::mixHash(uint32_t(x) * kMulX ^ uint32_t(y) * kMulY ^ uint32_t(z) * kMulZ);
+        return hash::mixHash(uint32_t(x) * kMulX ^ uint32_t(y) * kMulY ^ uint32_t(z) * kMulZ);
     }
 
     // 找到 (x,y,z) 该占的槽：空槽、或是同一次写入重访的同一个格。表满返回 nullptr。
@@ -216,6 +231,7 @@ private:
 
     std::vector<PlanVoxel> mVoxels;
     std::vector<int32_t>   mSlots;   // 存 index+1；0 = 空槽
+    std::vector<PlanPieceBox> mBoxes;   // 片包围盒（地形适配用；见 PlanPieceBox）
     int     mCount    = 0;
     bool    mOverflow = false;
     int32_t mMinX = INT32_MAX, mMinY = INT32_MAX, mMinZ = INT32_MAX;

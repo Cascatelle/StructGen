@@ -4,7 +4,7 @@
 // 名字空间先全部收齐再回填，所以"结构在 A 命名空间、结构集在 B 命名空间"也能对上。
 #include "structures/StructurePackLoaderInternal.h"
 
-#include "Diag.h"
+#include "structures/Log.h"
 
 #include <algorithm>
 #include <string>

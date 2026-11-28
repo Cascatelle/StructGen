@@ -35,6 +35,7 @@ enum class RejectReason : uint8_t {
     FrontierFull,         // 待对接队列满（丢弃的连接器）
     PieceCap,             // 片数到顶
     FallbackEmpty,        // 元素一个都读不出、fallback 又是 empty 池 → 这个位置留空，继续装配
+    MissingStartJigsaw,   // 起点片里找不到 start_jigsaw_name 指的那个 jigsaw 方块 → 整座不生成（原版语义）
     Count
 };
 
@@ -66,6 +67,9 @@ struct AssemblyOptions {
     bool useExpansionHack = false;
     // 原版 max_distance_from_center（格）：根片"外包围盒"的半径，超出即拒。0 = 不设距离门。
     int  maxDistanceFromCenter = 0;
+    // 原版 start_jigsaw_name（古城 "minecraft:city_anchor"）：非空时把**该 jigsaw 方块**摆到起始位置，
+    // 空 = 把模板最小角（min corner）摆到起始位置。模板里没有那个方块 → 整座不生成（不回落到最小角）。
+    char const* startJigsawName = nullptr;
 };
 
 // 装配上限（具名，避免魔法数散落；也是"死循环保护"的三道闸之一）
@@ -123,6 +127,17 @@ VanillaPool const* findJigsawPool(JigsawWorldgen const& worldgen, char const* po
 
 // 诊断：装配以来一共读了多少次模板（性能归因：每次 load 可能是一次读盘 + 解析）
 int jigsawTemplateLoads();
+
+// 拼图 final_state 补格统计（Java 的 jigsaw_replacement 处理器）：每个线程各自累计，
+// 因为转换器把 jigsaw 方块过滤掉了，不补这一格墙上就是洞。applied = 真的写进计划的格数。
+struct JigsawFinalStateStats {
+    uint64_t applied  = 0;   // 补进计划的 final_state 格数（含同格后写覆盖）
+    uint64_t filtered = 0;   // structure_void/jigsaw/structure_block：Java 语义就是不写
+    uint64_t unmapped = 0;   // blockmap 里没有的名字 / 解析不出的串（跳过，不猜）
+    uint64_t missing  = 0;   // 连接器 NBT 缺 final_state 字段
+};
+JigsawFinalStateStats jigsawFinalStateStats();
+void                 resetJigsawFinalStateStats();
 
 struct TemplateLootEntry;   // 见 StructureTemplate.h（这里只声明，避免结构层互相 include 成环）
 

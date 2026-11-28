@@ -1,7 +1,7 @@
 // 双格式结构包加载器：Java 数据包与 Bedrock 行为包的 JSON 字段折算。
 #include "structures/StructurePackLoaderInternal.h"
 
-#include "Diag.h"
+#include "structures/Log.h"
 #include "structures/StartHeightJson.h"   // start_height 的三种写法（与 worldgen.json 共用）
 
 #include <string>

@@ -2,7 +2,7 @@
 // 包遍历与编排在 StructurePackLoaderPacks.cpp；字段折算在 StructurePackLoaderFormats.cpp。
 #include "structures/StructurePackLoaderInternal.h"
 
-#include "Diag.h"
+#include "structures/Log.h"
 
 #include <algorithm>
 #include <cstring>

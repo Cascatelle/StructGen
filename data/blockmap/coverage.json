@@ -1,0 +1,1219 @@
+{
+ "version": 1,
+ "note": "Java→Bedrock 映射表完整性矩阵（tools/blockmap/coverage.py 生成；判定见 docs/MAPPING.md §6）",
+ "sources": {
+  "java": "java_space.json",
+  "bedrock": "bedrock_states.json",
+  "brarchive": "bedrock_brarchive.json",
+  "exe": "bedrock_server_mod.exe"
+ },
+ "stats": {
+  "javaBlocks": 1170,
+  "mapped": 1162,
+  "bySource": {
+   "doc": 1,
+   "exe": 999,
+   "filter": 2,
+   "j2b": 4,
+   "known": 37,
+   "schema": 19,
+   "structural": 1,
+   "unmapped": 2,
+   "world": 105
+  },
+  "unmapped": 2,
+  "structural": 6,
+  "missingNames": 0,
+  "javaKeys": 74,
+  "keysByKind": {
+   "family": 24,
+   "global-map": 24,
+   "global-drop": 25,
+   "legacy": 1
+  },
+  "missingKeys": 0,
+  "namesWithout126Evidence": 5,
+  "unmappedTargetsInUniverse": 0
+ },
+ "strayPackFiles": [],
+ "missingNames": [],
+ "missingKeys": [],
+ "unknownUnmapped": [],
+ "namesWithout126Evidence": [
+  "minecraft:bush",
+  "minecraft:cave_air",
+  "minecraft:cocoa",
+  "minecraft:sculk",
+  "minecraft:tuff"
+ ],
+ "keys": {
+  "age": {
+   "values": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "blocks": 15,
+   "dispositions": [
+    "family:crop",
+    "family:sweet_berry_bush",
+    "global:map"
+   ],
+   "kind": "family"
+  },
+  "attached": {
+   "values": [
+    "false",
+    "true"
+   ],
+   "blocks": 2,
+   "dispositions": [
+    "family:redstone_wire",
+    "global:drop"
+   ],
+   "kind": "family"
+  },
+  "attachment": {
+   "values": [
+    "ceiling",
+    "double_wall",
+    "floor",
+    "single_wall"
+   ],
+   "blocks": 1,
+   "dispositions": [
+    "global:map"
+   ],
+   "kind": "global-map"
+  },
+  "axis": {
+   "values": [
+    "x",
+    "y",
+    "z"
+   ],
+   "blocks": 69,
+   "dispositions": [
+    "family:log",
+    "global:map"
+   ],
+   "kind": "family"
+  },
+  "berries": {
+   "values": [
+    "false",
+    "true"
+   ],
+   "blocks": 2,
+   "dispositions": [
+    "global:drop"
+   ],
+   "kind": "global-drop"
+  },
+  "bites": {
+   "values": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "blocks": 1,
+   "dispositions": [
+    "global:map"
+   ],
+   "kind": "global-map"
+  },
+  "bloom": {
+   "values": [
+    "false",
+    "true"
+   ],
+   "blocks": 1,
+   "dispositions": [
+    "global:map"
+   ],
+   "kind": "global-map"
+  },
+  "bottom": {
+   "values": [
+    "false",
+    "true"
+   ],
+   "blocks": 2,
+   "dispositions": [
+    "global:drop"
+   ],
+   "kind": "global-drop"
+  },
+  "can_summon": {
+   "values": [
+    "false",
+    "true"
+   ],
+   "blocks": 1,
+   "dispositions": [
+    "global:map"
+   ],
+   "kind": "global-map"
+  },
+  "candles": {
+   "values": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "blocks": 17,
+   "dispositions": [
+    "family:candle",
+    "global:map"
+   ],
+   "kind": "family"
+  },
+  "charges": {
+   "values": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "blocks": 1,
+   "dispositions": [
+    "global:map"
+   ],
+   "kind": "global-map"
+  },
+  "conditional": {
+   "values": [
+    "false",
+    "true"
+   ],
+   "blocks": 3,
+   "dispositions": [
+    "global:map"
+   ],
+   "kind": "global-map"
+  },
+  "crafting": {
+   "values": [
+    "false",
+    "true"
+   ],
+   "blocks": 1,
+   "dispositions": [
+    "global:drop"
+   ],
+   "kind": "global-drop"
+  },
+  "creaking_heart_state": {
+   "values": [
+    "awake",
+    "dormant",
+    "uprooted"
+   ],
+   "blocks": 1,
+   "dispositions": [
+    "global:drop"
+   ],
+   "kind": "global-drop"
+  },
+  "delay": {
+   "values": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "blocks": 1,
+   "dispositions": [
+    "global:map"
+   ],
+   "kind": "global-map"
+  },
+  "down": {
+   "values": [
+    "false",
+    "true"
+   ],
+   "blocks": 7,
+   "dispositions": [
+    "global:drop"
+   ],
+   "kind": "global-drop"
+  },
+  "dusted": {
+   "values": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ],
+   "blocks": 2,
+   "dispositions": [
+    "global:map"
+   ],
+   "kind": "global-map"
+  },
+  "east": {
+   "values": [
+    "false",
+    "low",
+    "none",
+    "side",
+    "tall",
+    "true",
+    "up"
+   ],
+   "blocks": 77,
+   "dispositions": [
+    "family:bars",
+    "family:fence",
+    "family:pane",
+    "family:redstone_wire",
+    "family:wall"
+   ],
+   "kind": "family"
+  },
+  "eggs": {
+   "values": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "blocks": 1,
+   "dispositions": [
+    "global:map"
+   ],
+   "kind": "global-map"
+  },
+  "extended": {
+   "values": [
+    "false",
+    "true"
+   ],
+   "blocks": 2,
+   "dispositions": [
+    "global:drop"
+   ],
+   "kind": "global-drop"
+  },
+  "eye": {
+   "values": [
+    "false",
+    "true"
+   ],
+   "blocks": 1,
+   "dispositions": [
+    "global:map"
+   ],
+   "kind": "global-map"
+  },
+  "face": {
+   "values": [
+    "ceiling",
+    "floor",
+    "wall"
+   ],
+   "blocks": 16,
+   "dispositions": [
+    "global:drop"
+   ],
+   "kind": "global-drop"
+  },
+  "facing": {
+   "values": [
+    "down",
+    "east",
+    "north",
+    "south",
+    "up",
+    "west"
+   ],
+   "blocks": 228,
+   "dispositions": [
+    "family:attached_stem",
+    "family:barrel",
+    "family:bed",
+    "family:chest",
+    "family:door",
+    "family:fence_gate",
+    "family:glazed_terracotta",
+    "family:ladder",
+    "family:pumpkin",
+    "family:stairs",
+    "family:trapdoor",
+    "family:wall_torch",
+    "legacy:minecraft:acacia_door",
+    "legacy:minecraft:acacia_fence_gate",
+    "legacy:minecraft:dark_oak_door",
+    "legacy:minecraft:dark_oak_fence_gate",
+    "legacy:minecraft:iron_door",
+    "legacy:minecraft:iron_trapdoor",
+    "legacy:minecraft:jungle_door",
+    "legacy:minecraft:jungle_fence_gate",
+    "legacy:minecraft:jungle_trapdoor",
+    "legacy:minecraft:oak_door",
+    "legacy:minecraft:oak_fence_gate",
+    "legacy:minecraft:oak_trapdoor",
+    "legacy:minecraft:oxidized_copper_trapdoor",
+    "legacy:minecraft:spruce_door",
+    "legacy:minecraft:spruce_fence_gate",
+    "legacy:minecraft:spruce_trapdoor",
+    "legacy:minecraft:waxed_copper_door",
+    "legacy:minecraft:waxed_oxidized_copper_door",
+    "legacy:minecraft:waxed_oxidized_copper_trapdoor"
+   ],
+   "kind": "family"
+  },
+  "flower_amount": {
+   "values": [
+    "2",
+    "3",
+    "4"
+   ],
+   "blocks": 2,
+   "dispositions": [
+    "global:map"
+   ],
+   "kind": "global-map"
+  },
+  "half": {
+   "values": [
+    "bottom",
+    "lower",
+    "top",
+    "upper"
+   ],
+   "blocks": 110,
+   "dispositions": [
+    "family:door",
+    "family:double_plant",
+    "family:slab",
+    "family:stairs",
+    "family:trapdoor",
+    "legacy-drop:minecraft:acacia_door",
+    "legacy-drop:minecraft:dark_oak_door",
+    "legacy-drop:minecraft:iron_door",
+    "legacy-drop:minecraft:iron_trapdoor",
+    "legacy-drop:minecraft:jungle_door",
+    "legacy-drop:minecraft:jungle_trapdoor",
+    "legacy-drop:minecraft:oak_door",
+    "legacy-drop:minecraft:oak_trapdoor",
+    "legacy-drop:minecraft:oxidized_copper_trapdoor",
+    "legacy-drop:minecraft:spruce_door",
+    "legacy-drop:minecraft:spruce_trapdoor",
+    "legacy-drop:minecraft:waxed_copper_door",
+    "legacy-drop:minecraft:waxed_oxidized_copper_door",
+    "legacy-drop:minecraft:waxed_oxidized_copper_trapdoor"
+   ],
+   "kind": "family"
+  },
+  "hanging": {
+   "values": [
+    "false",
+    "true"
+   ],
+   "blocks": 11,
+   "dispositions": [
+    "family:lantern",
+    "global:map"
+   ],
+   "kind": "family"
+  },
+  "has_bottle_0": {
+   "values": [
+    "false",
+    "true"
+   ],
+   "blocks": 1,
+   "dispositions": [
+    "global:map"
+   ],
+   "kind": "global-map"
+  },
+  "has_bottle_1": {
+   "values": [
+    "false",
+    "true"
+   ],
+   "blocks": 1,
+   "dispositions": [
+    "global:map"
+   ],
+   "kind": "global-map"
+  },
+  "has_bottle_2": {
+   "values": [
+    "false",
+    "true"
+   ],
+   "blocks": 1,
+   "dispositions": [
+    "global:map"
+   ],
+   "kind": "global-map"
+  },
+  "hatch": {
+   "values": [
+    "0",
+    "1",
+    "2"
+   ],
+   "blocks": 2,
+   "dispositions": [
+    "global:map"
+   ],
+   "kind": "global-map"
+  },
+  "hinge": {
+   "values": [
+    "left",
+    "right"
+   ],
+   "blocks": 21,
+   "dispositions": [
+    "family:door",
+    "legacy:minecraft:acacia_door",
+    "legacy:minecraft:dark_oak_door",
+    "legacy:minecraft:iron_door",
+    "legacy:minecraft:jungle_door",
+    "legacy:minecraft:oak_door",
+    "legacy:minecraft:spruce_door",
+    "legacy:minecraft:waxed_copper_door",
+    "legacy:minecraft:waxed_oxidized_copper_door"
+   ],
+   "kind": "family"
+  },
+  "honey_level": {
+   "values": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "blocks": 2,
+   "dispositions": [
+    "global:map"
+   ],
+   "kind": "global-map"
+  },
+  "hydration": {
+   "values": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ],
+   "blocks": 1,
+   "dispositions": [
+    "global:drop"
+   ],
+   "kind": "global-drop"
+  },
+  "in_wall": {
+   "values": [
+    "false",
+    "true"
+   ],
+   "blocks": 12,
+   "dispositions": [
+    "family:fence_gate",
+    "legacy:minecraft:acacia_fence_gate",
+    "legacy:minecraft:dark_oak_fence_gate",
+    "legacy:minecraft:jungle_fence_gate",
+    "legacy:minecraft:oak_fence_gate",
+    "legacy:minecraft:spruce_fence_gate"
+   ],
+   "kind": "family"
+  },
+  "inverted": {
+   "values": [
+    "false",
+    "true"
+   ],
+   "blocks": 1,
+   "dispositions": [
+    "global:drop"
+   ],
+   "kind": "global-drop"
+  },
+  "layers": {
+   "values": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "blocks": 1,
+   "dispositions": [
+    "family:snow_layer"
+   ],
+   "kind": "family"
+  },
+  "leaves": {
+   "values": [
+    "large",
+    "small"
+   ],
+   "blocks": 1,
+   "dispositions": [
+    "global:map"
+   ],
+   "kind": "global-map"
+  },
+  "level": {
+   "values": [
+    "0",
+    "1",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+   ],
+   "blocks": 4,
+   "dispositions": [
+    "family:fluid"
+   ],
+   "kind": "family"
+  },
+  "lit": {
+   "values": [
+    "false",
+    "true"
+   ],
+   "blocks": 50,
+   "dispositions": [
+    "family:candle",
+    "family:copper_bulb",
+    "global:map"
+   ],
+   "kind": "family"
+  },
+  "locked": {
+   "values": [
+    "false",
+    "true"
+   ],
+   "blocks": 1,
+   "dispositions": [
+    "global:drop"
+   ],
+   "kind": "global-drop"
+  },
+  "map": {
+   "values": [
+    "false",
+    "true"
+   ],
+   "blocks": 2,
+   "dispositions": [
+    "global:drop"
+   ],
+   "kind": "global-drop"
+  },
+  "mode": {
+   "values": [
+    "accept",
+    "compare",
+    "corner",
+    "data",
+    "fail",
+    "load",
+    "log",
+    "save",
+    "start",
+    "subtract"
+   ],
+   "blocks": 3,
+   "dispositions": [
+    "global:drop"
+   ],
+   "kind": "global-drop"
+  },
+  "moisture": {
+   "values": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "blocks": 1,
+   "dispositions": [
+    "global:map"
+   ],
+   "kind": "global-map"
+  },
+  "north": {
+   "values": [
+    "false",
+    "low",
+    "none",
+    "side",
+    "tall",
+    "true",
+    "up"
+   ],
+   "blocks": 77,
+   "dispositions": [
+    "family:bars",
+    "family:fence",
+    "family:pane",
+    "family:redstone_wire",
+    "family:wall"
+   ],
+   "kind": "family"
+  },
+  "ominous": {
+   "values": [
+    "false",
+    "true"
+   ],
+   "blocks": 2,
+   "dispositions": [
+    "global:map"
+   ],
+   "kind": "global-map"
+  },
+  "open": {
+   "values": [
+    "false",
+    "true"
+   ],
+   "blocks": 55,
+   "dispositions": [
+    "family:barrel",
+    "family:door",
+    "family:fence_gate",
+    "family:trapdoor",
+    "legacy:minecraft:acacia_door",
+    "legacy:minecraft:acacia_fence_gate",
+    "legacy:minecraft:dark_oak_door",
+    "legacy:minecraft:dark_oak_fence_gate",
+    "legacy:minecraft:iron_door",
+    "legacy:minecraft:iron_trapdoor",
+    "legacy:minecraft:jungle_door",
+    "legacy:minecraft:jungle_fence_gate",
+    "legacy:minecraft:jungle_trapdoor",
+    "legacy:minecraft:oak_door",
+    "legacy:minecraft:oak_fence_gate",
+    "legacy:minecraft:oak_trapdoor",
+    "legacy:minecraft:oxidized_copper_trapdoor",
+    "legacy:minecraft:spruce_door",
+    "legacy:minecraft:spruce_fence_gate",
+    "legacy:minecraft:spruce_trapdoor",
+    "legacy:minecraft:waxed_copper_door",
+    "legacy:minecraft:waxed_oxidized_copper_door",
+    "legacy:minecraft:waxed_oxidized_copper_trapdoor"
+   ],
+   "kind": "family"
+  },
+  "orientation": {
+   "values": [
+    "down_east",
+    "down_north",
+    "down_south",
+    "down_west",
+    "east_up",
+    "north_up",
+    "south_up",
+    "up_east",
+    "up_north",
+    "up_south",
+    "up_west",
+    "west_up"
+   ],
+   "blocks": 2,
+   "dispositions": [
+    "global:drop"
+   ],
+   "kind": "global-drop"
+  },
+  "pickles": {
+   "values": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "blocks": 1,
+   "dispositions": [
+    "global:map"
+   ],
+   "kind": "global-map"
+  },
+  "power": {
+   "values": [
+    "0",
+    "1",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+   ],
+   "blocks": 2,
+   "dispositions": [
+    "family:redstone_wire"
+   ],
+   "kind": "family"
+  },
+  "powered": {
+   "values": [
+    "false",
+    "true"
+   ],
+   "blocks": 64,
+   "dispositions": [
+    "family:copper_bulb",
+    "family:door",
+    "family:fence_gate",
+    "family:trapdoor",
+    "global:drop",
+    "legacy-drop:minecraft:acacia_door",
+    "legacy-drop:minecraft:acacia_fence_gate",
+    "legacy-drop:minecraft:dark_oak_door",
+    "legacy-drop:minecraft:dark_oak_fence_gate",
+    "legacy-drop:minecraft:iron_door",
+    "legacy-drop:minecraft:iron_trapdoor",
+    "legacy-drop:minecraft:jungle_door",
+    "legacy-drop:minecraft:jungle_fence_gate",
+    "legacy-drop:minecraft:jungle_trapdoor",
+    "legacy-drop:minecraft:oak_door",
+    "legacy-drop:minecraft:oak_fence_gate",
+    "legacy-drop:minecraft:oak_trapdoor",
+    "legacy-drop:minecraft:oxidized_copper_trapdoor",
+    "legacy-drop:minecraft:spruce_door",
+    "legacy-drop:minecraft:spruce_fence_gate",
+    "legacy-drop:minecraft:spruce_trapdoor",
+    "legacy-drop:minecraft:waxed_copper_door",
+    "legacy-drop:minecraft:waxed_oxidized_copper_door",
+    "legacy-drop:minecraft:waxed_oxidized_copper_trapdoor"
+   ],
+   "kind": "family"
+  },
+  "sculk_sensor_phase": {
+   "values": [
+    "active",
+    "cooldown",
+    "inactive"
+   ],
+   "blocks": 2,
+   "dispositions": [
+    "global:map"
+   ],
+   "kind": "global-map"
+  },
+  "segment_amount": {
+   "values": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "blocks": 1,
+   "dispositions": [
+    "global:drop"
+   ],
+   "kind": "global-drop"
+  },
+  "shape": {
+   "values": [
+    "ascending_east",
+    "ascending_north",
+    "ascending_south",
+    "ascending_west",
+    "east_west",
+    "inner_left",
+    "inner_right",
+    "north_east",
+    "north_south",
+    "north_west",
+    "outer_left",
+    "outer_right",
+    "south_east",
+    "south_west",
+    "straight"
+   ],
+   "blocks": 62,
+   "dispositions": [
+    "family:stairs"
+   ],
+   "kind": "family"
+  },
+  "short": {
+   "values": [
+    "false",
+    "true"
+   ],
+   "blocks": 1,
+   "dispositions": [
+    "global:drop"
+   ],
+   "kind": "global-drop"
+  },
+  "side_chain": {
+   "values": [
+    "center",
+    "left",
+    "right",
+    "unconnected"
+   ],
+   "blocks": 12,
+   "dispositions": [
+    "global:drop"
+   ],
+   "kind": "global-drop"
+  },
+  "slot_0_occupied": {
+   "values": [
+    "false",
+    "true"
+   ],
+   "blocks": 1,
+   "dispositions": [
+    "global:drop"
+   ],
+   "kind": "global-drop"
+  },
+  "slot_1_occupied": {
+   "values": [
+    "false",
+    "true"
+   ],
+   "blocks": 1,
+   "dispositions": [
+    "global:drop"
+   ],
+   "kind": "global-drop"
+  },
+  "slot_2_occupied": {
+   "values": [
+    "false",
+    "true"
+   ],
+   "blocks": 1,
+   "dispositions": [
+    "global:drop"
+   ],
+   "kind": "global-drop"
+  },
+  "slot_3_occupied": {
+   "values": [
+    "false",
+    "true"
+   ],
+   "blocks": 1,
+   "dispositions": [
+    "global:drop"
+   ],
+   "kind": "global-drop"
+  },
+  "slot_4_occupied": {
+   "values": [
+    "false",
+    "true"
+   ],
+   "blocks": 1,
+   "dispositions": [
+    "global:drop"
+   ],
+   "kind": "global-drop"
+  },
+  "slot_5_occupied": {
+   "values": [
+    "false",
+    "true"
+   ],
+   "blocks": 1,
+   "dispositions": [
+    "global:drop"
+   ],
+   "kind": "global-drop"
+  },
+  "snowy": {
+   "values": [
+    "false",
+    "true"
+   ],
+   "blocks": 3,
+   "dispositions": [
+    "family:grass_block",
+    "global:drop"
+   ],
+   "kind": "family"
+  },
+  "south": {
+   "values": [
+    "false",
+    "low",
+    "none",
+    "side",
+    "tall",
+    "true",
+    "up"
+   ],
+   "blocks": 77,
+   "dispositions": [
+    "family:bars",
+    "family:fence",
+    "family:pane",
+    "family:redstone_wire",
+    "family:wall"
+   ],
+   "kind": "family"
+  },
+  "thickness": {
+   "values": [
+    "base",
+    "frustum",
+    "middle",
+    "tip",
+    "tip_merge"
+   ],
+   "blocks": 1,
+   "dispositions": [
+    "global:map"
+   ],
+   "kind": "global-map"
+  },
+  "tilt": {
+   "values": [
+    "full",
+    "none",
+    "partial",
+    "unstable"
+   ],
+   "blocks": 1,
+   "dispositions": [
+    "global:map"
+   ],
+   "kind": "global-map"
+  },
+  "tip": {
+   "values": [
+    "false",
+    "true"
+   ],
+   "blocks": 1,
+   "dispositions": [
+    "global:drop"
+   ],
+   "kind": "global-drop"
+  },
+  "trial_spawner_state": {
+   "values": [
+    "active",
+    "cooldown",
+    "ejecting_reward",
+    "inactive",
+    "waiting_for_players",
+    "waiting_for_reward_ejection"
+   ],
+   "blocks": 1,
+   "dispositions": [
+    "global:drop"
+   ],
+   "kind": "global-drop"
+  },
+  "triggered": {
+   "values": [
+    "false",
+    "true"
+   ],
+   "blocks": 1,
+   "dispositions": [
+    "global:drop"
+   ],
+   "kind": "global-drop"
+  },
+  "type": {
+   "values": [
+    "bottom",
+    "double",
+    "normal",
+    "sticky",
+    "top"
+   ],
+   "blocks": 63,
+   "dispositions": [
+    "family:chest",
+    "family:slab",
+    "legacy-drop:minecraft:purpur_slab",
+    "legacy-drop:minecraft:stone_slab",
+    "legacy-when:minecraft:purpur_slab",
+    "legacy-when:minecraft:purpur_slab",
+    "legacy-when:minecraft:purpur_slab",
+    "legacy-when:minecraft:stone_slab",
+    "legacy-when:minecraft:stone_slab",
+    "legacy-when:minecraft:stone_slab"
+   ],
+   "kind": "family"
+  },
+  "up": {
+   "values": [
+    "false",
+    "true"
+   ],
+   "blocks": 35,
+   "dispositions": [
+    "family:wall"
+   ],
+   "kind": "family"
+  },
+  "vault_state": {
+   "values": [
+    "active",
+    "ejecting",
+    "inactive",
+    "unlocking"
+   ],
+   "blocks": 1,
+   "dispositions": [
+    "global:map"
+   ],
+   "kind": "global-map"
+  },
+  "vertical_direction": {
+   "values": [
+    "down",
+    "up"
+   ],
+   "blocks": 1,
+   "dispositions": [
+    "legacy:minecraft:pointed_dripstone"
+   ],
+   "kind": "legacy"
+  },
+  "waterlogged": {
+   "values": [
+    "false",
+    "true"
+   ],
+   "blocks": 1,
+   "dispositions": [
+    "family:bars",
+    "family:candle",
+    "family:chest",
+    "family:door",
+    "family:fence",
+    "family:ladder",
+    "family:lantern",
+    "family:leaves",
+    "family:pane",
+    "family:slab",
+    "family:stairs",
+    "family:trapdoor",
+    "family:wall",
+    "global:drop",
+    "legacy-drop:minecraft:acacia_door",
+    "legacy-drop:minecraft:acacia_fence_gate",
+    "legacy-drop:minecraft:dark_oak_door",
+    "legacy-drop:minecraft:dark_oak_fence_gate",
+    "legacy-drop:minecraft:iron_door",
+    "legacy-drop:minecraft:iron_trapdoor",
+    "legacy-drop:minecraft:jungle_door",
+    "legacy-drop:minecraft:jungle_fence_gate",
+    "legacy-drop:minecraft:jungle_trapdoor",
+    "legacy-drop:minecraft:oak_door",
+    "legacy-drop:minecraft:oak_fence_gate",
+    "legacy-drop:minecraft:oak_trapdoor",
+    "legacy-drop:minecraft:oxidized_copper_trapdoor",
+    "legacy-drop:minecraft:spruce_door",
+    "legacy-drop:minecraft:spruce_fence_gate",
+    "legacy-drop:minecraft:spruce_trapdoor",
+    "legacy-drop:minecraft:waxed_copper_door",
+    "legacy-drop:minecraft:waxed_oxidized_copper_door",
+    "legacy-drop:minecraft:waxed_oxidized_copper_trapdoor",
+    "legacy-when:minecraft:acacia_door",
+    "legacy-when:minecraft:acacia_door",
+    "legacy-when:minecraft:dark_oak_door",
+    "legacy-when:minecraft:dark_oak_door",
+    "legacy-when:minecraft:iron_door",
+    "legacy-when:minecraft:iron_door",
+    "legacy-when:minecraft:iron_trapdoor",
+    "legacy-when:minecraft:iron_trapdoor",
+    "legacy-when:minecraft:jungle_door",
+    "legacy-when:minecraft:jungle_door",
+    "legacy-when:minecraft:jungle_trapdoor",
+    "legacy-when:minecraft:jungle_trapdoor",
+    "legacy-when:minecraft:oak_door",
+    "legacy-when:minecraft:oak_door",
+    "legacy-when:minecraft:oak_trapdoor",
+    "legacy-when:minecraft:oak_trapdoor",
+    "legacy-when:minecraft:oxidized_copper_trapdoor",
+    "legacy-when:minecraft:oxidized_copper_trapdoor",
+    "legacy-when:minecraft:spruce_door",
+    "legacy-when:minecraft:spruce_door",
+    "legacy-when:minecraft:spruce_trapdoor",
+    "legacy-when:minecraft:spruce_trapdoor",
+    "legacy-when:minecraft:waxed_copper_door",
+    "legacy-when:minecraft:waxed_copper_door",
+    "legacy-when:minecraft:waxed_oxidized_copper_door",
+    "legacy-when:minecraft:waxed_oxidized_copper_door",
+    "legacy-when:minecraft:waxed_oxidized_copper_trapdoor",
+    "legacy-when:minecraft:waxed_oxidized_copper_trapdoor"
+   ],
+   "kind": "family"
+  },
+  "west": {
+   "values": [
+    "false",
+    "low",
+    "none",
+    "side",
+    "tall",
+    "true",
+    "up"
+   ],
+   "blocks": 77,
+   "dispositions": [
+    "family:bars",
+    "family:fence",
+    "family:pane",
+    "family:redstone_wire",
+    "family:wall"
+   ],
+   "kind": "family"
+  }
+ },
+ "pass": true
+}

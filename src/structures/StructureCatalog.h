@@ -50,6 +50,9 @@ struct StructureSpec {
     char const*     templatePrefix = nullptr;
 
     char const*     jigsawPool  = nullptr;
+    // 原版 start_jigsaw_name（古城 "minecraft:city_anchor"）：非空时装配器把**该 jigsaw 方块**摆到
+    // 起始位置（整座结构因此相对 min-corner 规则平移）；空 = 走最小角规则。nullptr = 数据没这个字段。
+    char const*     startJigsawName = nullptr;
     // 递归深度上限（原版的 size：村庄 6 / 前哨 7 / 试炼废墟 7）。0 = 用装配上限 kAssemblyMaxDepth。
     int32_t         jigsawDepth = 0;
     // 装配参数（S4-⑤，原版 structure 定义的两条字段）：
@@ -62,7 +65,48 @@ struct StructureSpec {
     int32_t             startHeightMin = 0;   // absolute 时 min == max
     int32_t             startHeightMax = 0;
     HeightmapProjection projection     = HeightmapProjection::None;
+
+    // 地形适配（原版 terrain_adaptation）：beard_box = 掏片盒（古城）/ encapsulate = 密封（试炼密室）。
+    // 默认 none：23 条没有这个字段的结构，落位与改前逐字节相同。
+    TerrainAdaptation   terrainAdaptation = TerrainAdaptation::None;
+
+    // ── 原版放置语义（A/B，2026-11-23）──
+    // 群系位图：位序号 = BiomeId 的整数值。0 = 不限（数据里没写 biomes）。
+    // 候选判据从"结构集 id 白名单猜维度"改成"该列群系 ∈ biomeMask"（见 structureBiomeAllows）。
+    uint64_t        biomeMask = 0;
+    // 0=主世界 1=下界 2=末地（由 biomes 标签展开判定）。非主世界的一律不进目录。
+    uint8_t         dimension = 0;
+    char const*     step      = nullptr;   // 原版 step（surface_structures / underground_structures / …）
+
+    // —— structure_set.placement ——
+    char const*     setId     = nullptr;   // "minecraft:villages"：一格多候选时按它分组
+    int32_t         setSalt   = 0;         // placement.salt：原版布局的唯一盐，**真正参与**锚点计算
+    double          frequency = 1.0;       // placement.frequency（1.0 = 必出）
+    uint8_t         spreadType = 0;        // 0=linear 1=triangular
+    uint8_t         frequencyReduction = 0;
+    int32_t         locateOffsetX = 0;
+    int32_t         locateOffsetZ = 0;
+
+    // —— 一格多候选（原版 structures[].weight）——
+    // 同一结构集里的所有候选共享同一条候选网格（同 salt/spacing/separation），
+    // 谁真正落位由 structureItemSelected 决定（群系门先筛，再按 weight 抽）。
+    int32_t         itemIndex  = 0;
+    int32_t         weight     = 1;
+    int32_t         setItemCount = 1;
+    // 指向结构集候选表（setItemCount 项；由 world 层在发布点里持有，生命周期 = 进程）。
+    // nullptr = 这条结构自成一个集合（catalog.json 里的自建结构就是这个情形）。
+    uint64_t const* setBiomeMasks = nullptr;
+    int32_t const*  setWeights    = nullptr;
 };
+
+// 该群系是否允许本结构（原版 Structure.biomes().contains(biome)）。
+// 位图只有 64 位，而 BiomeId::Count 目前 58：越界按"不限"处理（不静默改成"禁止"，
+// 否则将来扩枚举会把结构整体关掉，而 H4 要求"数据不认识就放行"）。
+inline bool structureBiomeAllows(StructureSpec const& spec, uint32_t biomeId) {
+    if (spec.biomeMask == 0) return true;
+    if (biomeId >= 64) return true;
+    return ((spec.biomeMask >> biomeId) & 1u) != 0;
+}
 
 std::span<StructureSpec const> nativeStructures();
 

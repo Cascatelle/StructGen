@@ -1,7 +1,7 @@
 // 三个内置结构的生成器 + builder 名 ↔ 生成器查表。
 #include "structures/StructureCatalog.h"
 
-#include "kernel/Noise.h"
+#include "structures/Hash.h"
 
 #include <algorithm>
 #include <cstdint>
@@ -30,7 +30,7 @@ struct Builder {
 
 // 哈希取值映射到 [lo, hi] 闭区间（确定性，整数化避免浮点边界）
 int hashRange(int wx, int wz, uint32_t salt, int lo, int hi) {
-    double const u = kernel::hashUnit(wx, wz, salt);
+    double const u = hash::hashUnit(wx, wz, salt);
     return lo + int(u * double(hi - lo + 1));
 }
 
@@ -67,11 +67,11 @@ void buildTower(Builder& b, int x0, int z0, int height, uint32_t salt) {
             // 石基 + 卵石墙身：越往上越残破（hash 决定缺口），塌口用空气显式挖掉
             for (int dy = 0; dy <= height; ++dy) {
                 bool const broken = !corner && dy > kTowerBreakFromDy &&
-                                    kernel::hashUnit(b.a.originX + x0 + dx, b.a.originZ + z0 + dz + dy, salt) <
+                                    hash::hashUnit(b.a.originX + x0 + dx, b.a.originZ + z0 + dz + dy, salt) <
                                         kTowerBreakChance;
                 b.put(x0 + dx, dy, z0 + dz, broken ? StructBlock::Air : StructBlock::Stone);
             }
-            if (kernel::hashUnit(b.a.originX + x0 + dx, b.a.originZ + z0 + dz, salt ^ kSaltNextZ) < 0.5)
+            if (hash::hashUnit(b.a.originX + x0 + dx, b.a.originZ + z0 + dz, salt ^ kSaltNextZ) < 0.5)
                 b.put(x0 + dx, height + 1, z0 + dz, StructBlock::Cobble);   // 垛口
         }
     // 窗：四面墙各两格，开在 55% 高度处 —— 用户要的"窗户"，也是"中空率 > 50%"的来源之一。
@@ -114,7 +114,7 @@ void buildHouseWallRow(Builder& b, int z, uint32_t salt) {
         if (!edge) continue;
         for (int dy = 0; dy <= 4; ++dy) {
             // 断墙：越往上缺口越多；dy<=1 保证墙基连贯（不留悬空墙）
-            bool const broken = dy >= 2 && kernel::hashUnit(b.a.originX + x, b.a.originZ + z + dy, salt) < 0.22;
+            bool const broken = dy >= 2 && hash::hashUnit(b.a.originX + x, b.a.originZ + z + dy, salt) < 0.22;
             b.put(x, dy, z, broken ? StructBlock::Air : StructBlock::Coarse);
         }
     }

@@ -14,6 +14,7 @@
 //     否则 2 格高的街道盒子永远装不下 7 格高的房屋（S4-④ 的 F1：村庄只有街道没有房屋）。
 #include "structures/StructureJigsawAssemble.h"
 
+#include "structures/Log.h"
 #include "structures/StructureJigsawCollision.h"
 #include "structures/StructureJigsawJoints.h"
 #include "structures/StructureJigsawGeometry.h"
@@ -48,6 +49,7 @@ char const* rejectReasonName(RejectReason reason) {
         case RejectReason::FrontierFull: return "待对接队列满";
         case RejectReason::PieceCap: return "片数到顶";
         case RejectReason::FallbackEmpty: return "回落到空池（留空）";
+        case RejectReason::MissingStartJigsaw: return "起点 jigsaw 方块缺失";
         case RejectReason::Count: break;
     }
     return "?";
@@ -304,7 +306,17 @@ bool placeRoot(Assembly& a, char const* startPool, int32_t originX, int32_t orig
                 continue;
             }
             ++attempt;
-            commitRoot(a, out, candidates[index].location, view, originX, originY, originZ);
+            int32_t offset[3] = {0, 0, 0};
+            if (!jigsaw::rootAnchorOffset(view.connectors, view.connectorCount, a.options.startJigsawName, offset)) {
+                // 原版：起点片找不到 start_jigsaw_name 指的方块 → 整座结构不生成（Optional.empty()）。
+                // 绝不回落到最小角 —— 那会让整座结构安静地错位（古城 24 格）。
+                jigsaw::reject(out, RejectReason::MissingStartJigsaw);
+                logDebug("[struct] 起点 jigsaw 方块缺失 | 模板={} 期望 start_jigsaw_name={} → 整座不生成（不回落到最小角）",
+                         candidates[index].location, a.options.startJigsawName);
+                return false;
+            }
+            commitRoot(a, out, candidates[index].location, view, originX + offset[0], originY + offset[1],
+                       originZ + offset[2]);
             return true;
         }
         // 起点池没得挑 → 沿它的 fallback 再试一跳

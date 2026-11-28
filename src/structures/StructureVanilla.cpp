@@ -1,60 +1,30 @@
-// 原版结构定义（S3）的实现：worldgen.json → StructureDef。
+// 原版结构定义（S3）的 JSON 解析：worldgen.json → VanillaSet / VanillaStructure。
 //
 // 原版定义来自 worldgen.json 而不是 packs/datapacks/：原版数据在用户自己的 jar 里，
 // tools/nbt2pack.py 把它转存成 worldgen.json（与 1202 个 .bin 模板同源、同一份 sha256，
 // 见 packs/structures/SOURCE.md）；用户数据包那条线走 StructurePackLoader，两者产出同一个
 // StructureDef —— 本文件只管**原版**那一份。
 //
-// 维度过滤用显式表：Java 的"这个结构集属于哪个维度"是**隐含**在 biomes 标签里的
-//   （#minecraft:has_structure/xxx → 群系 → 维度）。我们不解析群系标签，也就不猜：
-//   表里只列 Overworld 的结构集，下界/末地三族整体排除。
+// 本文件只做"读数据"：不认识任何生成/落位规则。折叠成 StructureDef 在 StructureVanillaDefs.cpp。
+//
+// A/B（2026-11-23）起不再有"维度白名单"：`biomes` 标签怎么展开、结构属于哪个维度，
+// 全在 StructureBiomeTags（数据驱动）。本文件只把原文字段原样读进来。
 #include "structures/StructureVanilla.h"
 
-#include "Diag.h"
+#include "structures/Log.h"
 #include "structures/StartHeightJson.h"   // start_height 的三种写法（worldgen.json 与数据包共用）
-#include "structures/StructurePlan.h"     // kChunkEdge
-#include "structures/StructureTemplate.h"
 
 #include <nlohmann/json.hpp>
 
 #include <algorithm>
 #include <fstream>
-#include <map>
 #include <sstream>
 #include <string_view>
-#include <utility>
 
 namespace rupina::structures {
 namespace {
 
 using Json = nlohmann::json;
-
-struct FamilyRule {
-    char const* type;
-    char const* prefix;   // 模板族前缀（末尾带 '/'）
-    char const* tail;     // 族内唯一变体；nullptr = 整族都是完整结构
-};
-
-constexpr FamilyRule kFamilyRules[] = {
-    {"minecraft:igloo",      "igloo/",           "top"},
-    {"minecraft:shipwreck",  "shipwreck/",       nullptr},
-    {"minecraft:ruined_portal", "ruined_portal/", nullptr},
-    {"minecraft:ocean_ruin", "underwater_ruin/", nullptr},
-};
-
-// —— 主世界结构集白名单 ——（worldgen.json 的 20 个结构集里有 3 个不属于主世界）
-constexpr char const* kOverworldOnly[] = {"nether_complexes", "nether_fossils", "end_cities"};
-
-constexpr int kRaritySpacingCommon    = 20;   // ≤20 → common
-constexpr int kRaritySpacingUncommon  = 26;   // ≤26 → uncommon
-constexpr int kRaritySpacingRare      = 34;   // ≤34 → rare，其余 very_rare
-
-StructRarity rarityFromSpacing(int spacing) {
-    if (spacing <= kRaritySpacingCommon) return StructRarity::Common;
-    if (spacing <= kRaritySpacingUncommon) return StructRarity::Uncommon;
-    if (spacing <= kRaritySpacingRare) return StructRarity::Rare;
-    return StructRarity::VeryRare;
-}
 
 bool readText(std::filesystem::path const& path, std::string& out) {
     std::ifstream in(path, std::ios::binary);
@@ -65,34 +35,78 @@ bool readText(std::filesystem::path const& path, std::string& out) {
     return true;
 }
 
-// 去命名空间（"minecraft:igloo" → "igloo"）；没有前缀时原样返回
-std::string_view withoutNamespace(std::string_view id) {
-    auto const cut = id.find(':');
-    return cut == std::string_view::npos ? id : id.substr(cut + 1);
+// —— 只读 JSON 访问（缺失/类型不符一律 false，由调用方决定降级）——
+int findInt(Json const& obj, char const* key, int32_t& out) {
+    auto const it = obj.find(key);
+    if (it == obj.end() || !it->is_number_integer()) return 0;
+    out = it->get<int32_t>();
+    return 1;
 }
 
-// 一条 structure_set：placement 的 spacing/separation/salt + 引用表
+int findString(Json const& obj, char const* key, std::string& out) {
+    auto const it = obj.find(key);
+    if (it == obj.end() || !it->is_string()) return 0;
+    out = it->get<std::string>();
+    return 1;
+}
+
+// placement 的标量参数（A/B 的全部放置语义）。返回 false 只带 why，不改 out 的业务字段。
+bool parsePlacement(Json const& placement, VanillaSet& out, std::string& why) {
+    (void)findString(placement, "type", out.placementType);
+    (void)findInt(placement, "salt", out.salt);
+    // frequency：原版默认 1.0（必出）。字段可能在但为 0（极稀有），所以按"有没有键"记 hasFrequency。
+    if (auto const it = placement.find("frequency"); it != placement.end() && it->is_number()) {
+        out.frequency    = it->get<double>();
+        out.hasFrequency = true;
+    }
+    std::string text;
+    if (findString(placement, "spread_type", text))
+        out.spreadType = (text == "triangular") ? SpreadType::Triangular : SpreadType::Linear;
+    if (findString(placement, "frequency_reduction_method", text)) {
+        if (text == "legacy_type_1") out.frequencyReduction = FrequencyReduction::LegacyType1;
+        else if (text == "legacy_type_2") out.frequencyReduction = FrequencyReduction::LegacyType2;
+        else if (text == "legacy_type_3") out.frequencyReduction = FrequencyReduction::LegacyType3;
+    }
+    // locate_offset = [x, y, z]（不参与生成，只影响 /locate 落点）
+    if (auto const it = placement.find("locate_offset"); it != placement.end() && it->is_array() && it->size() >= 3) {
+        if ((*it)[0].is_number_integer()) out.locateOffsetX = (*it)[0].get<int32_t>();
+        if ((*it)[2].is_number_integer()) out.locateOffsetZ = (*it)[2].get<int32_t>();
+    }
+    bool const ring = out.placementType == "minecraft:concentric_rings";
+    if (ring) {
+        // 要塞的环形网格：没有 spacing/separation，本插件不铺这种网格（见 buildVanillaStructureDefs）。
+        // 仍然把它读进来并存库 —— 探针要能如实回答"数据里到底有什么"，而不是"我们跳过了什么"。
+        (void)findInt(placement, "count", out.ringCount);
+        (void)findInt(placement, "distance", out.ringDistance);
+        (void)findInt(placement, "spread", out.ringSpread);
+        (void)findString(placement, "preferred_biomes", out.preferredBiomes);
+        return true;
+    }
+    if (!findInt(placement, "spacing", out.spacing)) {
+        why = "placement.spacing 缺失或不是整数";
+        return false;
+    }
+    if (!findInt(placement, "separation", out.separation)) {
+        why = "placement.separation 缺失或不是整数";
+        return false;
+    }
+    // 原版取值范围是 nextInt(spacing − separation)：等于 0 时 Java 会抛，这里提前拒掉。
+    if (out.spacing <= out.separation || out.separation < 0) {
+        why = "placement.spacing 必须 > separation ≥ 0（实际 " + std::to_string(out.spacing) + "/" +
+              std::to_string(out.separation) + "）";
+        return false;
+    }
+    return true;
+}
+
+// 一条 structure_set：placement + 引用表
 bool parseSet(Json const& root, std::string const& id, VanillaSet& out, std::string& why) {
     auto const placement = root.find("placement");
     if (placement == root.end() || !placement->is_object()) {
         why = "缺 placement 对象";
         return false;
     }
-    auto integer = [&placement](char const* key, int& value) {
-        auto const it = placement->find(key);
-        if (it == placement->end() || !it->is_number_integer()) return false;
-        value = it->get<int>();
-        return true;
-    };
-    if (!integer("spacing", out.spacing)) {
-        why = "placement.spacing 缺失或不是整数";
-        return false;
-    }
-    if (!integer("separation", out.separation)) {
-        why = "placement.separation 缺失或不是整数";
-        return false;
-    }
-    (void)integer("salt", out.salt);
+    if (!parsePlacement(*placement, out, why)) return false;
     auto const items = root.find("structures");
     if (items == root.end() || !items->is_array()) {
         why = "缺 structures 引用数组";
@@ -101,9 +115,8 @@ bool parseSet(Json const& root, std::string const& id, VanillaSet& out, std::str
     for (auto const& item : *items) {
         auto const ref = item.find("structure");
         if (ref == item.end() || !ref->is_string()) continue;
-        int weight = 1;
-        auto const w = item.find("weight");
-        if (w != item.end() && w->is_number_integer()) weight = w->get<int>();
+        int32_t weight = 1;
+        (void)findInt(item, "weight", weight);
         out.items.emplace_back(ref->get<std::string>(), weight);
     }
     if (out.items.empty()) {
@@ -114,34 +127,71 @@ bool parseSet(Json const& root, std::string const& id, VanillaSet& out, std::str
     return true;
 }
 
-// 一条 structure：只留本插件消费的字段（type / start_pool / size / 起始高度）
-bool parseStructure(Json const& root, std::string const& id, VanillaStructure& out) {
-    auto const type = root.find("type");
-    if (type == root.end() || !type->is_string()) return false;
-    out.id   = id;
-    out.type = type->get<std::string>();
-    auto const pool = root.find("start_pool");
-    if (pool != root.end() && pool->is_string()) out.startPool = pool->get<std::string>();
-    auto const size = root.find("size");
-    if (size != root.end() && size->is_number_integer()) out.size = size->get<int>();
-    auto const hack = root.find("use_expansion_hack");
-    if (hack != root.end() && hack->is_boolean()) out.useExpansionHack = hack->get<bool>();
-    // max_distance_from_center：本版数据是整数；Java 26.x 也允许 {horizontal, vertical} 对象，
-    // 只取 horizontal（vertical 默认 4064，等于不限；本插件的结构高度远小于它）
-    auto const maxDistance = root.find("max_distance_from_center");
-    if (maxDistance != root.end() && maxDistance->is_number_integer())
-        out.maxDistanceFromCenter = maxDistance->get<int>();
-    else if (maxDistance != root.end() && maxDistance->is_object()) {
-        auto const horizontal = maxDistance->find("horizontal");
-        if (horizontal != maxDistance->end() && horizontal->is_number_integer())
-            out.maxDistanceFromCenter = horizontal->get<int>();
+// max_distance_from_center：本版数据是整数；原版也允许 {horizontal, vertical} 对象。
+// 3D 语义（D）：水平 ±a、垂直 ±a，以起始片最低 Y 为中心 —— 垂直半宽这里一并读出来。
+void parseMaxDistance(Json const& root, VanillaStructure& out) {
+    auto const it = root.find("max_distance_from_center");
+    if (it == root.end()) return;
+    if (it->is_number_integer()) {
+        out.maxDistanceFromCenter = it->get<int32_t>();
+        return;
     }
+    if (!it->is_object()) return;
+    int32_t horizontal = out.maxDistanceFromCenter;
+    int32_t vertical   = out.maxDistanceFromCenter;
+    (void)findInt(*it, "horizontal", horizontal);
+    if (findInt(*it, "vertical", vertical)) {
+        out.hasVerticalMaxDistance = true;
+        out.maxDistanceVertical    = vertical;
+    }
+    out.maxDistanceFromCenter = horizontal;
+}
 
-    auto const projection = root.find("project_start_to_heightmap");
-    if (projection != root.end() && projection->is_string())
+// 一条 structure：只留本插件消费/记录的字段
+bool parseStructure(Json const& root, std::string const& id, VanillaStructure& out) {
+    if (!findString(root, "type", out.type)) return false;
+    out.id = id;
+    (void)findString(root, "start_pool", out.startPool);
+    // start_jigsaw_name：起点对齐到"这个 jigsaw 方块"（古城 city_anchor）。原版是 ResourceLocation；
+    // 这里原样保留字符串，比较时两侧都去命名空间（见 jigsaw::sameJigsawName）。
+    (void)findString(root, "start_jigsaw_name", out.startJigsawName);
+    (void)findInt(root, "size", out.size);
+    if (auto const hack = root.find("use_expansion_hack"); hack != root.end() && hack->is_boolean())
+        out.useExpansionHack = hack->get<bool>();
+    parseMaxDistance(root, out);
+
+    if (auto const projection = root.find("project_start_to_heightmap");
+        projection != root.end() && projection->is_string())
         (void)parseHeightmapProjection(projection->get<std::string>(), out.projection);
 
-// 认不出就保持 hasStartHeight=false（落位沿用"地表"），绝不猜一个高度。
+    // terrain_adaptation（原版字段）：五档小写串。认不出就保持 none（不猜），并由调用方记一条日志。
+    if (auto const adaptation = root.find("terrain_adaptation");
+        adaptation != root.end() && adaptation->is_string()) {
+        out.terrainAdaptationText = adaptation->get<std::string>();
+        out.hasTerrainAdaptation = parseTerrainAdaptation(out.terrainAdaptationText, out.terrainAdaptation);
+    }
+
+    // —— A：biomes 标签引用（"#minecraft:has_structure/xxx"）；也有直接写群系 id 数组的写法 ——
+    if (auto const biomes = root.find("biomes"); biomes != root.end() && biomes->is_string())
+        out.biomeTag = biomes->get<std::string>();
+
+    // —— C/E：原版其它字段，读了并如实记录 ——
+    (void)findString(root, "step", out.step);
+    (void)findInt(root, "dimension_padding", out.dimensionPadding);
+    (void)findString(root, "liquid_settings", out.liquidSettings);
+    (void)findString(root, "mineshaft_type", out.mineshaftType);
+    (void)findString(root, "biome_temp", out.biomeTemperature);
+    if (auto const so = root.find("spawn_overrides"); so != root.end() && so->is_object())
+        out.spawnOverrideCount = int32_t(so->size());
+    if (auto const pa = root.find("pool_aliases"); pa != root.end() && pa->is_array())
+        out.poolAliasCount = int32_t(pa->size());
+    if (auto const height = root.find("height"); height != root.end() && height->is_object()) {
+        (void)findInt(*height, "min_inclusive", out.heightMin);
+        (void)findInt(*height, "max_inclusive", out.heightMax);
+        out.hasHeight = true;
+    }
+
+    // start_height：认不出就保持 hasStartHeight=false（落位沿用"地表"），绝不猜一个高度。
     auto const startHeight = root.find("start_height");
     if (startHeight == root.end() || !startHeight->is_object()) return true;
     StartHeightRange range;
@@ -150,89 +200,6 @@ bool parseStructure(Json const& root, std::string const& id, VanillaStructure& o
         out.hasStartHeight = true;
     }
     return true;
-}
-
-bool isOverworldSet(std::string_view id) {
-    std::string_view const name = withoutNamespace(id);
-    for (char const* excluded : kOverworldOnly)
-        if (name == excluded) return false;
-    return true;
-}
-
-// 拼图结构的声明跨度：根片摆在跨度盒**中心**，最远一片离根片 maxDistance 格，半宽必须 > maxDistance
-// → 区块数 = maxDistance/8 + 1（村庄 80 → 11，古城 116 → 15）。
-// 上限 kMaxSpan=16（validateStructureDef 同口径）。0 = 原版没写 → 不设距离门 → 1。
-int32_t jigsawSpanFor(int32_t maxDistance) {
-    if (maxDistance <= 0) return 1;
-    return std::clamp(maxDistance / 8 + 1, 1, 16);
-}
-
-// 模板族的足迹 → 覆盖区块数。旋转会交换长宽，所以两个轴都取两者的最大值（保守但不越界）。
-void fillSpan(StructureDef& def) {
-    int maxX = 0;
-    int maxZ = 0;
-    if (!templateFamilyFootprint(def.templatePath, maxX, maxZ)) {
-        def.spanX = 1;
-        def.spanZ = 1;
-        return;
-    }
-    int const chunks = (std::max(maxX, maxZ) + kChunkEdge - 1) / kChunkEdge;
-    def.spanX        = std::clamp(chunks, 1, 8);
-    def.spanZ        = def.spanX;
-}
-
-// jigsaw 的结构类型（Java 22w11a 起 village/pillager_outpost/bastion 合并成 jigsaw）
-constexpr char const* kJigsawType = "minecraft:jigsaw";
-
-enum class DefKind : uint8_t { Unsupported = 0, SingleTemplate = 1, Jigsaw = 2 };
-
-// 结构集 × 结构 → StructureDef（公共字段 + 两条装配分支）。返回归类。
-DefKind describeStructure(VanillaSet const& set, VanillaStructure const& structure, std::string const& ref,
-                             StructureDef& def) {
-    def.id           = ref;   // 用结构 id（不是结构集 id）：一条 set 可能引用多个结构
-    def.name         = ref;
-    def.spacing      = set.spacing;
-    def.separation   = set.separation;
-    def.rarity       = rarityFromSpacing(set.spacing);
-    def.minY         = -64;   // 维度安全范围（D4：主世界 [-64,512)）；真正的落位判定在 server 层
-    def.maxY         = 511;
-    def.allowOnWater = ref.find("shipwreck") != std::string::npos ||
-                       ref.find("ocean_ruin") != std::string::npos;
-    def.startHeight  = structure.startHeight;
-    def.hasStartHeight = structure.hasStartHeight;
-    def.projection   = structure.projection;
-    def.sourcePack   = "worldgen.json";
-    def.sourceFormat = "java";
-    def.idSalt       = structIdSalt(def.id);
-
-    if (char const* family = vanillaTemplateFamily(structure.type)) {
-        def.kind = TemplateKind::PackTemplate;
-        // 族前缀 + 变体（"igloo/top"）；family 末尾自带 '/'，tail 为空时就是整族
-        def.templatePath = std::string(family);
-        for (FamilyRule const& rule : kFamilyRules)
-            if (structure.type == rule.type && rule.tail) def.templatePath += rule.tail;
-        fillSpan(def);
-        return DefKind::SingleTemplate;
-    }
-    if (structure.type != kJigsawType || structure.startPool.empty()) return DefKind::Unsupported;
-    // 拼图（S4-⑤）：装配参数全部来自原版 structure 定义，一个都不猜
-    def.kind                  = TemplateKind::None;
-    def.jigsawPool            = structure.startPool;
-    def.jigsawDepth           = structure.size;
-    def.useExpansionHack      = structure.useExpansionHack;
-    def.maxDistanceFromCenter = structure.maxDistanceFromCenter;
-    int32_t const span        = jigsawSpanFor(structure.maxDistanceFromCenter);
-    def.spanX                 = span;
-    def.spanZ                 = span;
-    return DefKind::Jigsaw;
-}
-
-} // namespace
-
-char const* vanillaTemplateFamily(std::string_view type) {
-    for (FamilyRule const& rule : kFamilyRules)
-        if (type == rule.type) return rule.prefix;
-    return nullptr;
 }
 
 // 结构与结构集两段解析（从 loadVanillaWorldgen 抽出，R413 单函数 ≤60 行）。
@@ -251,7 +218,7 @@ void collectDefs(Json const& root, VanillaWorldgen& out) {
         out.structures.push_back(std::move(parsed));
     }
     for (auto const& item : sets->items()) {
-        VanillaSet parsed;
+        VanillaSet  parsed;
         std::string why;
         if (!parseSet(item.value(), item.key(), parsed, why)) {
             ++out.skippedSets;
@@ -263,6 +230,8 @@ void collectDefs(Json const& root, VanillaWorldgen& out) {
     }
     out.setsSeen = int(sets->size());   // 先记"读到多少个"：放不进网格的也算读到了
 }
+
+} // namespace
 
 VanillaWorldgen loadVanillaWorldgen(std::filesystem::path const& path) {
     VanillaWorldgen out;
@@ -312,44 +281,6 @@ std::string findVanillaWorldgenPath() {
     for (char const* candidate : kCandidates)
         if (std::filesystem::is_regular_file(std::filesystem::path(candidate), ec)) return candidate;
     return {};
-}
-
-std::vector<StructureDef> buildVanillaStructureDefs(VanillaWorldgen const& worldgen) {
-    std::vector<StructureDef> out;
-    if (!worldgen.loaded) return out;
-
-    // 结构 id 的两套写法必须归一：worldgen.json 的键是 "igloo"，而 structure_set 里引用写
-    // "minecraft:igloo"。两边都去命名空间再查表（保留第一段，重复的 id 以先出现的为准）。
-    std::map<std::string_view, VanillaStructure const*> byId;   // std::map：遍历顺序确定
-    for (VanillaStructure const& structure : worldgen.structures)
-        byId.emplace(withoutNamespace(structure.id), &structure);
-
-    for (VanillaSet const& set : worldgen.sets) {
-        if (!isOverworldSet(set.id)) continue;   // 下界/末地的结构集整体排除（见文件头）
-        // 一个格子只接管一条拼图结构（原版 random_spread 也是按权重挑一条）。
-        // 村庄集里有 5 种群系村庄，本插件不做群系过滤 → 只取第一条（JSON 顺序，确定性）；
-        // 想全要就写进 catalog.json 显式覆盖。
-        bool jigsawTaken = false;
-        for (auto const& [ref, weight] : set.items) {
-            (void)weight;   // 权重是"同格子挑哪一条"的概率，我们的网格每格只建一条 → 不用
-            auto const it = byId.find(withoutNamespace(ref));
-            if (it == byId.end()) continue;
-
-            StructureDef def;
-            auto const   kind = describeStructure(set, *it->second, ref, def);
-            if (kind == DefKind::Unsupported) continue;
-            if (kind == DefKind::Jigsaw) {
-                if (jigsawTaken) continue;
-                jigsawTaken = true;
-            }
-            if (char const* invalid = validateStructureDef(def)) {
-                logInfo("[struct] 原版结构定义非法 | {} 原因={}", def.id, invalid);
-                continue;
-            }
-            out.push_back(std::move(def));
-        }
-    }
-    return out;
 }
 
 } // namespace rupina::structures

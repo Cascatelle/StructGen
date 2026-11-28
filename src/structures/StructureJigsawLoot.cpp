@@ -50,8 +50,16 @@ int collectPieceLoot(AssemblyPiece const& piece, NbtTemplate const& tpl, Templat
     for (NbtBlockEntity const& entity : tpl.blockEntities) {
         if (n >= cap) break;
         std::string loot;
-        if (!detail::readRootString(entity.nbt, "LootTable", loot) || loot.empty()) continue;
+        LootKind    kind = LootKind::Container;
+        if (detail::readRootString(entity.nbt, "LootTable", loot) && !loot.empty()) {
+            kind = LootKind::Container;   // 箱子类：Java 的根字段 LootTable
+        } else if (detail::readRootString(entity.nbt, "loot_table", loot) && !loot.empty()) {
+            kind = LootKind::Vault;       // 宝库：config 里的 loot_table（findInCompound 会钻进子 compound）
+        } else {
+            continue;
+        }
         TemplateLootEntry& entry = out[n++];
+        entry.kind = kind;
         entry.x = piece.x + jigsaw::rotateLocalX(piece.rotation, entity.x, entity.z, sx, sz);
         entry.y = piece.y + entity.y;
         entry.z = piece.z + jigsaw::rotateLocalZ(piece.rotation, entity.x, entity.z, sx, sz);
@@ -69,7 +77,9 @@ int assembleLoot(StructureSpec const& spec, StructureAnchor const& anchor, LootC
     int const rootZ = anchor.originZ + (spec.spanZ * kChunkEdge) / 2;
     int const depth = spec.jigsawDepth > 0 ? spec.jigsawDepth : kAssemblyMaxDepth;
 
-    AssemblyOptions const options{spec.useExpansionHack, spec.maxDistanceFromCenter};
+    // 与 buildJigsawPlan 同一套选项：起点对齐方块（start_jigsaw_name）也决定整座结构的平移，
+    // 两边不一致 → 箱子会挂到"计划里没有箱子"的格子上。
+    AssemblyOptions const options{spec.useExpansionHack, spec.maxDistanceFromCenter, spec.startJigsawName};
     AssemblyResult        assembled;
     if (!assembleJigsaw(spec.jigsawPool, rootX, anchor.groundY, rootZ, anchor.seed, depth, packTemplateSource(),
                         assembled, options))

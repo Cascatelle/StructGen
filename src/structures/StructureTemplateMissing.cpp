@@ -2,7 +2,7 @@
 //
 #include "structures/StructureTemplateMissing.h"
 
-#include "Diag.h"
+#include "structures/Log.h"
 
 #include <map>
 #include <string>

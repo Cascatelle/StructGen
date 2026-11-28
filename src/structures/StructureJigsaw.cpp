@@ -5,7 +5,7 @@
 // minecraft:jigsaw 过滤掉了（packs/structures/blockmap.json 的 filter）。
 #include "structures/StructureJigsaw.h"
 
-#include "Diag.h"
+#include "structures/Log.h"
 #include "structures/NbtScan.h"
 
 #include <nlohmann/json.hpp>

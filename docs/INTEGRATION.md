@@ -1,0 +1,108 @@
+# 接入指南：把 StructGen 当静态库用
+
+面向需要读取模板、显示结构投影或规划结构放置的插件。本库从 Rupina 拆出，接入方不需要安装或链接 Rupina。
+> 本库是 **C++ 静态库**（不是 C ABI）：链接方必须与本库用同一工具链/运行库（clang-cl、`/MD`、C++20）。
+
+## 1. 构建
+
+```bash
+cd mods/StructGen
+XMAKE_STATS=false xmake f -y          # 首次
+XMAKE_STATS=false xmake build         # → build/windows/x64/release/StructGen.lib
+```
+
+依赖（xmake 自动装）：`fmt 11.2.0`、`nlohmann_json v3.12.0`。miniz（MIT）已 vendored 进本库并在库内编译，
+**宿主不需要再编译 miniz.c**。
+
+产物：
+
+| 文件 | 用途 |
+|---|---|
+| `build/windows/x64/release/StructGen.lib` | 要链接的静态库 |
+| `src/` | 公共 include 根（`#include "structures/..."` 或伞头 `structgen.h`） |
+| `data/blockmap/` | Java→Bedrock 名字/状态表（**运行期必须部署**，见 §3） |
+
+## 2. 在 xmake 里接入
+
+```lua
+-- 宿主项目（例如 mods/MyPlugin/xmake.lua）
+includes("<工作区>/mods/StructGen")        -- 路径按你的目录布局改
+
+target("MyPlugin")
+    set_kind("shared")
+    add_deps("StructGen")                  -- 带出 public includedirs（src/）
+    add_packages("levilamina", "nlohmann_json")   -- fmt 由 levilamina 提供
+    add_files("src/**.cpp")
+```
+
+> 依赖前提：宿主必须能提供 **fmt**（直接 `add_requires("fmt")` + `add_packages("fmt")`，或像 Rupina 一样
+> `add_packages("levilamina")`——levilamina 的包定义会带出 fmt 头）与 **nlohmann_json**。本库不重复
+> `add_requires`（被 `includes()` 时重复声明会和宿主的包配置打架）。
+
+```cpp
+#include "structgen.h"   // 或精确到 "structures/StructurePlan.h"
+
+namespace sg = structgen;    // structgen 是 rupina::structures 的别名
+```
+
+> `StructGenTest` 是 **Rupina 测试专用**变体（日志接 Rupina 的测试替身），第三方插件不要链接它。
+
+## 3. 运行期初始化（两件事，缺一不可）
+
+```cpp
+#include "structgen.h"
+
+// ① 日志：不装 sink 时本库完全静默（不会写宿主控制台）。
+void myLog(structgen::LogLevel level, std::string_view message) noexcept {
+    if (level == structgen::LogLevel::Debug) logger.debug("{}", message);
+    else                                    logger.info("{}", message);
+}
+structgen::setLogSink(&myLog);
+structgen::setLogSampleEvery(32);          // 日志节流：前 5 条必打，之后每 32 条打一条
+
+// ② 映射表：数据根必须指向部署出去的 data/blockmap（或设环境变量 STRUCTGEN_BLOCKMAP_DIR）。
+structgen::setBlockmapDir("mods/MyPlugin/structgen-data/blockmap");
+```
+
+不设数据根的兜底顺序：`STRUCTGEN_BLOCKMAP_DIR` → `mods/StructGen/data/blockmap` → `mods/Rupina/packs/structures`
+→ `packs/structures`。**一个都找不到时的行为**：结构与模板只写方块名、不写状态（H4 降级，不会崩）。
+
+## 4. 典型调用
+
+```cpp
+// 1) 读一份数据包 / 模板目录
+std::string message;
+auto catalog = structgen::StructureCatalog::loadFromPack("path/to/pack", message);
+
+// 2) 规划某范围内的结构
+structgen::StructurePlan plan;
+if (!structgen::buildStructurePlan(catalog, chunkPos, plan)) { /* H4：本块不出结构，其余照常 */ }
+
+// 3) 逐条取方块（坐标 + 名字 + 状态），宿主自己决定怎么落块
+for (auto const& voxel : plan.voxels) { /* voxel.x/y/z/name/states */ }
+```
+
+具体函数签名见 `src/structures/*.h`（每个头文件顶部都有"它解决什么问题"的中文注释）。
+宿主只该用 `structures/` 下的公开头；`*Internal.h` 是实现细节，随版本变动。
+
+## 5. 手动接入（不用 xmake 时）
+
+| 项 | 值 |
+|---|---|
+| include 目录 | `mods/StructGen/src`、`mods/StructGen/third_party/miniz` |
+| 链接 | `StructGen.lib` + `fmt.lib` + `nlohmann_json` 头（header-only） |
+| 宏 | `NOMINMAX`、`UNICODE`、`_CRT_SECURE_NO_WARNINGS`；miniz 四组宏已在库内编好，宿主不用再定义 |
+| 运行库 | `/MD`（与宿主一致，否则链接/堆冲突） |
+| 异常 | `/EHa`（与本库构建口径一致） |
+
+## 6. 线程与生命周期
+
+- 本库**不碰世界**（无 `mc/`、无 `ll/` 依赖）：输入是文件/内存数据，输出是纯数据的 `StructurePlan`。
+- 内部对映射表/模板索引做懒加载；首次加载是进程内一次（并发调用安全），之后只读。
+- `setLogSink` / `setBlockmapDir` 建议在 `Mod::load()` 最前面调用；运行期改 sink 是原子的，但改数据根后旧表不会重载。
+- 宿主可以在 worker 线程上跑规划（纯计算），但**落块**必须回主线程（那是宿主的责任，与本库无关）。
+
+## 7. 版本与兼容
+
+- 本库跟随工作区目标版本：BDS 1.26.60.6 / LL 26.60.5；不承诺跨版本 ABI。
+- 升级结构层（改 `StructurePlan` 布局、改枚举顺序）必须同步宿主；`BiomeId` 的顺序就是 `biome_tags.json` 的位序号。
