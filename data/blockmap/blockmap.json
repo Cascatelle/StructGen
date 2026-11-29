@@ -1086,8 +1086,8 @@
       "exe"
     ],
     "minecraft:poppy": [
-      "minecraft:red_flower",
-      "exe"
+      "minecraft:poppy",
+      "world"
     ],
     "minecraft:potted_allium": [
       "minecraft:flower_pot",
@@ -4691,12 +4691,6 @@
     ]
   },
   "states": {
-    "minecraft:poppy": {
-      "add": {
-        "flower_type": "poppy"
-      },
-      "evidence": "doc:2026-11-21-garden-flora"
-    },
     "minecraft:pointed_dripstone": {
       "rename": {
         "vertical_direction": [

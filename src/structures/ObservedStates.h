@@ -31,7 +31,7 @@ namespace rupina::structures {
 // 总开关：RUPINA_STRUCT_STATES=off → 只写方块名。进程内只读一次（环境变量不该中途变）。
 bool structureStatesDisabled();
 
-// 实测状态值域。加载失败/缺表时 gate 会丢弃全部状态 —— 这是刻意的保守方向（H4：降级不崩）。
+// 核对基岩状态值。实测表不可用时只保留方块名，不写未经确认的状态。
 class ObservedStates {
 public:
     static constexpr char const kFileName[] = "bedrock_states.json";

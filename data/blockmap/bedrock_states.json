@@ -2019,7 +2019,10 @@
      "closed": true,
      "source": "world",
      "observed": [
-      "0"
+      "0",
+      "1",
+      "2",
+      "3"
      ]
     },
     "head_piece_bit": {
@@ -2031,7 +2034,8 @@
      "closed": true,
      "source": "world",
      "observed": [
-      "0"
+      "0",
+      "1"
      ]
     },
     "occupied_bit": {
@@ -2043,7 +2047,8 @@
      "closed": true,
      "source": "world",
      "observed": [
-      "0"
+      "0",
+      "1"
      ]
     }
    },

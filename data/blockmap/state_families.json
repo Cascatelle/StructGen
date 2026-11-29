@@ -977,13 +977,18 @@
    },
    "observed": {
     "direction": [
-     "0"
+     "0",
+     "1",
+     "2",
+     "3"
     ],
     "head_piece_bit": [
-     "0"
+     "0",
+     "1"
     ],
     "occupied_bit": [
-     "0"
+     "0",
+     "1"
     ]
    },
    "java": {
@@ -1014,7 +1019,7 @@
      }
     }
    },
-   "evidence": "world: bed 实测 direction/head_piece_bit/occupied_bit；direction 的 0..3 顺序按 Bedrock 床的 vanilla 值（exe: ground_sign_direction/bed 同族），仅默认值 0 在 world 出现 → 方向映射标 unverified"
+   "evidence": "BDS 1.26.60.6 延后回读覆盖四向、床头床尾及占用位；这不验证客户端模型。"
   },
   "torch": {
    "match": [
