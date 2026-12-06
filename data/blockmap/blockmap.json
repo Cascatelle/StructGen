@@ -1625,6 +1625,70 @@
       "minecraft:wall_banner",
       "exe"
     ],
+    "minecraft:black_wool_stairs": [
+      "minecraft:black_wool_stairs",
+      "brarchive"
+    ],
+    "minecraft:blue_wool_stairs": [
+      "minecraft:blue_wool_stairs",
+      "brarchive"
+    ],
+    "minecraft:brown_wool_stairs": [
+      "minecraft:brown_wool_stairs",
+      "brarchive"
+    ],
+    "minecraft:cyan_wool_stairs": [
+      "minecraft:cyan_wool_stairs",
+      "brarchive"
+    ],
+    "minecraft:gray_wool_stairs": [
+      "minecraft:gray_wool_stairs",
+      "brarchive"
+    ],
+    "minecraft:green_wool_stairs": [
+      "minecraft:green_wool_stairs",
+      "brarchive"
+    ],
+    "minecraft:light_blue_wool_stairs": [
+      "minecraft:light_blue_wool_stairs",
+      "brarchive"
+    ],
+    "minecraft:light_gray_wool_stairs": [
+      "minecraft:light_gray_wool_stairs",
+      "brarchive"
+    ],
+    "minecraft:lime_wool_stairs": [
+      "minecraft:lime_wool_stairs",
+      "brarchive"
+    ],
+    "minecraft:magenta_wool_stairs": [
+      "minecraft:magenta_wool_stairs",
+      "brarchive"
+    ],
+    "minecraft:orange_wool_stairs": [
+      "minecraft:orange_wool_stairs",
+      "brarchive"
+    ],
+    "minecraft:pink_wool_stairs": [
+      "minecraft:pink_wool_stairs",
+      "brarchive"
+    ],
+    "minecraft:purple_wool_stairs": [
+      "minecraft:purple_wool_stairs",
+      "brarchive"
+    ],
+    "minecraft:red_wool_stairs": [
+      "minecraft:red_wool_stairs",
+      "brarchive"
+    ],
+    "minecraft:white_wool_stairs": [
+      "minecraft:white_wool_stairs",
+      "brarchive"
+    ],
+    "minecraft:yellow_wool_stairs": [
+      "minecraft:yellow_wool_stairs",
+      "brarchive"
+    ],
     "minecraft:white_wool": [
       "minecraft:white_wool",
       "exe"
