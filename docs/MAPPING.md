@@ -105,6 +105,8 @@ C++ 与 Python 的规则**逐条同源**：改 `blockmap_rules.py` 必须同改 
 3. `state_families.json` 的 `families[].match`：按名字后缀匹配族，`java` 一条规则表达 `to`/`type`/`map`/`drop`；
 4. `blockmap.json` 的 `states`：老式单方块规则（族规则优先）；
 5. `state_families.json` 的 `global`：全局键映射/丢弃（`axis→pillar_axis`、`waterlogged→drop` …），
+   `waterlogged` / 隐含水层方块的附加层目标由 C++ `BlockMapResult::extra` 返回
+   （`minecraft:water[liquid_depth=0]`，供 SGPK 等调用方写第二层）；
    支持 `to`/`type`/`map`/`drop` 与 `evidence`；
 6. **观测门 / j2b 门**：写出的每个状态值必须 `observed` 命中，或由 j2b 翻译并在 1.26.60 模型内。
 

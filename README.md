@@ -87,6 +87,10 @@ docs/INTEGRATION.md        静态库接入指南（xmake / 手动链接 / 运行
 
 ## 许可
 
-StructGen 自有代码仅以 LGPL-3.0 发布（SPDX：`LGPL-3.0-only`），不适用后续版本。许可正文见 [LICENSE](LICENSE)，其中引用的 [GPLv3 正文](https://www.gnu.org/licenses/gpl-3.0.html)不构成另一种项目授权。
+StructGen 自有代码以 **MIT** 发布（SPDX：`MIT`），正文见 [LICENSE](LICENSE)。
 
-随库附带的第三方代码保留原许可，见 [miniz 许可](third_party/miniz/LICENSE)。这不是 StructGen 自有代码的另一种授权。
+- 第三方代码保留原许可，见 [miniz 许可](third_party/miniz/LICENSE)；
+- `data/` 下的映射数据是证据驱动的派生数据，**不纳入 MIT 授权**，
+  来源条款需自行评估，详见 [NOTICE](NOTICE)。
+
+SGPK 仓库（`mods/StructGenPack`）继续保持 MIT，且不包含这里的数据。

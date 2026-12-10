@@ -1,0 +1,21 @@
+StructGen 许可范围说明
+======================
+
+1. 自有代码
+   本仓库自有代码以 MIT License 发布，正文见 LICENSE（SPDX：MIT）。
+
+2. 第三方代码
+   third_party/miniz 保留其原始许可（public domain / Unlicense），
+   见 third_party/miniz/LICENSE。MIT 授权不改变该目录的许可。
+
+3. 映射数据（data/）
+   data/blockmap/ 下的映射数据是 StructGen 依据本地游戏数据、回读样本与
+   公开资料整理出的证据驱动派生数据，用于本库的 Java → Bedrock 转换。
+   这类数据不属于「自有代码」，不在本仓库 MIT 授权范围内；其来源
+   （包括 Minecraft / Mojang 的游戏数据与条款）可能对复制、再分发或商用
+   附加限制。再分发或用于商业产品前请自行评估并遵守来源条款。
+   本仓库不对此类数据提供任何明示或暗示担保。
+
+4. 转换与映射
+   映射表由 StructGen 维护；SGPK 仓库（MIT）不包含这些数据。
+   转换结果（生成的 .sgpk / 结构数据）由使用者自行承担合规责任。

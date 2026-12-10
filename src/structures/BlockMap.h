@@ -4,6 +4,7 @@
 #include <cstdint>
 #include <filesystem>
 #include <map>
+#include <optional>
 #include <span>
 #include <string>
 #include <string_view>
@@ -24,11 +25,18 @@ enum class BlockKind : uint8_t {
     Unmapped = 3, // 表里没有 → 调用方决定（换占位 + 计数）
 };
 
+// 附加层（基岩 subchunk 第二层）：waterlogged / 隐含水层方块映射后要写的水层。
+struct BlockMapExtra {
+    std::string name;
+    std::vector<BlockState> states;
+};
+
 struct BlockMapResult {
     BlockKind kind = BlockKind::Unmapped;
     std::string name;                     // 映射后的 Bedrock 名；Filtered/Dropped/Unmapped 时为空
     std::vector<BlockState> states;       // 按 key 排序
     std::vector<std::string> droppedKeys; // 因 Bedrock 无对应状态而被丢弃的 Java 键（诊断/日志）
+    std::optional<BlockMapExtra> extra;   // 非空 = 该格还要写附加层（目前是 water）
 };
 
 class BlockMap {

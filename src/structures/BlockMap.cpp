@@ -389,6 +389,19 @@ BlockMapResult BlockMap::map(std::string_view javaName, std::span<BlockState con
         }
     }
     sortStates(result.states);
+
+    // 附加层：Java waterlogged / 隐含水层方块在基岩是「主层方块 + 第二层水」。
+    // 目标与 StructGen tools/blockmap 的 WATER 规则一致（docs/MAPPING.md 的 targetLayersObserved）。
+    bool waterlogged = false;
+    for (BlockState const& state : states) {
+        if (state.key == "waterlogged" && state.value == "true") waterlogged = true;
+    }
+    bool const aquatic = name == "minecraft:kelp" || name == "minecraft:kelp_plant"
+                      || name == "minecraft:seagrass" || name == "minecraft:tall_seagrass"
+                      || name == "minecraft:bubble_column";
+    if (waterlogged || aquatic) {
+        result.extra = BlockMapExtra{"minecraft:water", {BlockState{"liquid_depth", "0"}}};
+    }
     return result;
 }
 
