@@ -107,10 +107,9 @@ vanilla_detail::DefKind vanilla_detail::describeStructure(VanillaSet const& set,
     def.frequencyReduction = uint8_t(set.frequencyReduction);
     def.locateOffsetX      = set.locateOffsetX;
     def.locateOffsetZ      = set.locateOffsetZ;
-    // —— C/E：只读记录 ——
-    // step 进 StructureDef（fill 管线要按它分子步）；dimension_padding / liquid_settings /
-    // spawn_overrides / pool_aliases 留在 VanillaStructure 里（本版数据用不到它们的语义，
-    // 但探针要能如实回答"读到了什么"，见 vanilla_structure_probe 的 E 段）。
+    // 原样透传覆盖表，保留空列表等有意义的否决；登记策略不属于 SG。
+    def.spawnOverrides = structure.spawnOverrides;
+    def.spawnOverrideCount = uint32_t(structure.spawnOverrideCount);
     def.step     = structure.step;
     def.biomeTag = structure.biomeTag;   // 展开后的结果由调用方（查标签表）填
 

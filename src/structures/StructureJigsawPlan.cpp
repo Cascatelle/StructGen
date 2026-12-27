@@ -23,6 +23,7 @@
 #include "structures/StructureJigsawGeometry.h"
 #include "structures/StructureTemplate.h"
 #include "structures/StructureTemplateInternal.h"
+#include "structures/TemplateMetadata.h"
 
 #include <algorithm>
 #include <cstddef>
@@ -74,6 +75,7 @@ bool expandPiece(AssemblyPiece const& piece, StructurePlan& out, std::vector<uin
     }
     // 最后补本片 jigsaw 方块的 final_state：jigsaw 格不在模板体素里，所以"体素先写、final_state 后写"
     // 一定不会覆盖本片自己的方块；更早落下的父片在同一格仍可能被子片覆盖（原版也是先父后子）。
+    detail::tagTemplateContainers(out, *tpl, rot, piece.x, piece.y, piece.z);
     expandPieceFinalStates(piece, *tpl, out);
     return true;
 }

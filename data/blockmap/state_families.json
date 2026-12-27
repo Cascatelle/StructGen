@@ -1679,6 +1679,131 @@
     "age": "7"
    },
    "evidence": "blockmap 旧规则 add age=7（Java 附着茎成熟）；facing_direction 2..5 同 barrel/glazed 六向枚举；world 无附着茎实测，标 unverified"
+  },
+  "rail": {
+   "match": [
+    "rail"
+   ],
+   "schema": {
+    "rail_direction": {
+     "type": "int",
+     "domain": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+     ]
+    }
+   },
+   "observed": {
+    "rail_direction": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9"
+    ]
+   },
+   "java": {
+    "shape": {
+     "to": "rail_direction",
+     "type": "int",
+     "map": {
+      "north_south": 0,
+      "east_west": 1,
+      "ascending_east": 2,
+      "ascending_west": 3,
+      "ascending_north": 4,
+      "ascending_south": 5,
+      "south_east": 6,
+      "south_west": 7,
+      "north_west": 8,
+      "north_east": 9
+     }
+    },
+    "waterlogged": {
+     "drop": true
+    }
+   },
+   "evidence": "probe-1.26.60.6：RailDirection 与双展台 92 组写入及延后回读交集；水层独立。"
+  },
+  "rail_powered": {
+   "match": [
+    "powered_rail",
+    "detector_rail",
+    "activator_rail"
+   ],
+   "schema": {
+    "rail_direction": {
+     "type": "int",
+     "domain": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+     ]
+    },
+    "rail_data_bit": {
+     "type": "bool",
+     "domain": [
+      "0",
+      "1"
+     ]
+    }
+   },
+   "observed": {
+    "rail_data_bit": [
+     "0",
+     "1"
+    ],
+    "rail_direction": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5"
+    ]
+   },
+   "java": {
+    "shape": {
+     "to": "rail_direction",
+     "type": "int",
+     "map": {
+      "north_south": 0,
+      "east_west": 1,
+      "ascending_east": 2,
+      "ascending_west": 3,
+      "ascending_north": 4,
+      "ascending_south": 5
+     }
+    },
+    "waterlogged": {
+     "drop": true
+    },
+    "powered": {
+     "to": "rail_data_bit",
+     "type": "bool",
+     "map": {
+      "false": 0,
+      "true": 1
+     }
+    }
+   },
+   "evidence": "probe-1.26.60.6：RailDirection 与双展台 92 组写入及延后回读交集；水层独立。"
   }
  },
  "global": {

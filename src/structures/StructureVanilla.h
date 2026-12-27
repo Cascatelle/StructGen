@@ -90,6 +90,7 @@ struct VanillaStructure {
     int32_t             dimensionPadding = 0;
     std::string         liquidSettings;               // "ignore_waterlogging" / 空
     int32_t             spawnOverrideCount = 0;       // spawn_overrides 的键数（结构内生物生成覆盖）
+    std::string         spawnOverrides;                // 原始对象的紧凑 JSON；缺失与空对象不同
     int32_t             poolAliasCount     = 0;       // pool_aliases 组数（试炼密室的 random_group）
     std::string         mineshaftType;                // mineshaft 的 "normal"/"mesa"
     int32_t             heightMin = 0;                // height{min_inclusive,max_inclusive}（下界化石用）

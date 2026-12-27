@@ -141,13 +141,34 @@ std::vector<std::string const*> candidateFiles(std::string_view templatePath, Te
     return out;
 }
 
-// 取模板（命中缓存直接用）。未命中时读盘 + 解析，替换最久未用的槽位。
+// 用解码后容量而非压缩文件长度分类，避免大模板或带大段实体 NBT 的模板挤占小片预算。
+static size_t templateUsage(NbtTemplate const& tpl) {
+    size_t bytes = sizeof(tpl) + tpl.voxels.capacity() * sizeof(NbtVoxel);
+    bytes += tpl.blockEntities.capacity() * sizeof(NbtBlockEntity) + tpl.connectors.capacity() * sizeof(NbtConnector);
+    bytes += tpl.palette.capacity() * sizeof(std::string);
+    for (auto const& name : tpl.palette) bytes += name.capacity() + 1;
+    for (auto const& entry : tpl.blockEntities) bytes += entry.nbt.capacity();
+    for (auto const& joint : tpl.connectors) bytes += joint.nbt.capacity();
+    return bytes;
+}
+
+static LoadedTemplate& oldest(std::span<LoadedTemplate> slots) {
+    auto* victim = &slots.front();
+    for (auto& slot : slots) {
+        if (slot.path.empty()) return slot;
+        if (slot.tick < victim->tick) victim = &slot;
+    }
+    return *victim;
+}
+
+// 大片沿用原槽位；同一次模板解码的体素和实体元数据必须来自同一缓存项。
 NbtTemplate const* templateFor(std::string const& path) {
     TemplateStore& s = store();
     std::string const& packDir = sharedIndex().packDir;
     ++s.tick;
-    for (auto& slot : s.cache) {
-        if (slot.path == path && slot.tpl.ok) {
+    for (auto slots : {std::span<LoadedTemplate>(s.small), std::span<LoadedTemplate>(s.cache)}) {
+        for (auto& slot : slots) {
+            if (slot.path != path || !slot.tpl.ok) continue;
             slot.tick = s.tick;
             return &slot.tpl;
         }
@@ -156,26 +177,15 @@ NbtTemplate const* templateFor(std::string const& path) {
         noteMissingTemplate(path, "已证实读不出");   // 只累加统计，不再打日志
         return nullptr;
     }
-    size_t victim = 0;
-    for (size_t i = 1; i < s.cache.size(); ++i)
-        if (s.cache[i].tick < s.cache[victim].tick) victim = i;
-    // 空槽位（path 为空）优先级最高
-    for (size_t i = 0; i < s.cache.size(); ++i)
-        if (s.cache[i].path.empty()) {
-            victim = i;
-            break;
-        }
-    LoadedTemplate& slot = s.cache[victim];
-    slot.path            = path;
-    slot.tick            = s.tick;
-    // 路径统一用 '/' 拼：Windows 也接受，日志里就不会出现 "packs/structures\xxx.bin" 这种混用。
-    slot.tpl             = loadPackTemplate(std::string(packDir) + "/" + path);
-    if (!slot.tpl.ok) {
+    auto tpl = loadPackTemplate(std::string(packDir) + "/" + path);
+    if (!tpl.ok) {
         // 单个池元素的模板缺失**不是**初始化失败（H4 的 logInfo 留给"禁用生成"级事态）：
         // 走 logDebug + 每模板每线程只记一次（原因见 structures/StructureTemplateMissing.h）。
-        noteMissingTemplate(path, slot.tpl.error);
+        noteMissingTemplate(path, tpl.error);
         return nullptr;
     }
+    auto& slot = templateUsage(tpl) <= TemplateStore::kSmallBytes ? oldest(s.small) : oldest(s.cache);
+    slot = LoadedTemplate{path, std::move(tpl), s.tick};
     return &slot.tpl;
 }
 

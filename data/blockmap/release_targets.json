@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "targets": {
+    "1.26.60": {
+      "bedrock": "1.26.60",
+      "rules": ".",
+      "candidate": "candidates/1.26.60.tsv.z",
+      "sha256": "4b44c3a158040ac62fec3c7817b59cda44c90912c96bf401895565d85c10b4e5",
+      "origin": "HiveGamesOSS/Chunker 2014cb74f8bcf8376df0141b9d88a2552d21ad3a via Tessera 1.3.1 (MIT)"
+    }
+  }
+}

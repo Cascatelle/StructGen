@@ -42,6 +42,10 @@ SharedIndex const& sharedIndex();
 // 否则 stateId 会在两个线程的表里错位。
 struct TemplateStore {
     std::array<LoadedTemplate, kTemplateCacheSlots> cache{};
+    // 村庄样本 78 片，原有 8 槽在复算元数据时反复驱逐。小片额外缓存上限约 2 MiB/线程。
+    static constexpr size_t kSmallBytes = 32u << 10;
+    static constexpr size_t kSmallSlots = (2u << 20) / kSmallBytes;
+    std::array<LoadedTemplate, kSmallSlots> small{};
     uint32_t                        tick = 0;
     std::vector<std::string>        states;       // 下标 i ↔ stateId i+1
     std::map<std::string, uint16_t> stateIndex;

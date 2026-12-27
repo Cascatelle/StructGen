@@ -13,6 +13,7 @@
 #include "structures/StructureTemplateInternal.h"
 
 #include "structures/StructureJigsawAssemble.h"
+#include "structures/TemplateMetadata.h"
 
 #include "structures/NbtScan.h"
 
@@ -129,6 +130,8 @@ bool buildTemplatePlan(StructureSpec const& spec, StructureAnchor const& anchor,
             out.putState(anchor.originX + lx, wy, anchor.originZ + lz, state);
         }
     }
+    detail::tagTemplateContainers(out, tpl, place.rot, anchor.originX + place.offX, place.baseY,
+                                  anchor.originZ + place.offZ);
     return true;
 }
 

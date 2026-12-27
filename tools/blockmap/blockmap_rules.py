@@ -29,6 +29,10 @@
   · `off`         —— 完全不写任何状态，只写方块名。
   表路径由 `RUPINA_J2B`（环境变量）给；未设置/文件不存在 → `j2b` 自动退回 `observed`（报告里会写明）。
 
+额外证据（可选）：`chunker_states.json` 是 Tessera/Chunker 表在「现有族规则也会产出同一键值」时
+写下的白名单（`tools/blockmap/chunker_import.py` 生成）。它和 j2b 一样只放行已有输出里的
+逐键值项，不改变族规则；文件不存在时没有影响。
+
 总开关（便于真机二分）：环境变量 `RUPINA_STRUCT_STATES=off` → 完全不写任何状态，只写方块名。
 """
 import json
@@ -45,6 +49,7 @@ STATES_OFF = 'off'
 STATES_OBSERVED = 'observed'
 STATES_J2B = 'j2b'
 J2B_ENV = 'RUPINA_J2B'
+CHUNKER_FILE = 'chunker_states.json'
 # 丢键原因（统计用；顺序即报告顺序）
 REASON_SWITCH = 'switch-off'          # RUPINA_STRUCT_STATES=off
 REASON_NO_BLOCK = 'no-block'          # 方块不在 bedrock_states.json
@@ -117,6 +122,7 @@ class Rules:
         self.blocks = self.truth['blocks']
         self.mode = states_mode()
         self.adapter = None
+        self.chunker = self._load_chunker(root)
         self.j2b_note = '未启用（RUPINA_STRUCT_STATES=observed）'
         if self.mode == STATES_J2B:
             # 表路径统一走 paths.j2b_table()：STRUCTGEN_J2B 优先，兼容旧 RUPINA_J2B。
@@ -128,6 +134,20 @@ class Rules:
             else:
                 self.mode = STATES_OBSERVED
                 self.j2b_note = 'RUPINA_J2B 未设置或文件不存在 → 退回 observed'
+
+    @staticmethod
+    def _load_chunker(root):
+        """可选白名单：{Bedrock 名: {键: {值}}}；缺失或坏档 = 没有这项证据。"""
+        path = os.path.join(root, CHUNKER_FILE)
+        if not os.path.isfile(path):
+            return {}
+        try:
+            doc = json.load(open(path, encoding='utf-8'))
+        except (OSError, ValueError):
+            return {}
+        return {name: {key: {str(value) for value in values}
+                       for key, values in (keys or {}).items()}
+                for name, keys in (doc.get('blocks') or {}).items()}
 
     # ── 名字 ────────────────────────────────────────────────────────────────
     def family_of(self, name):
@@ -279,6 +299,13 @@ class Rules:
         out.update(states)   # j2b 值覆盖族映射的同一个键（表是验证过的转换，以它为准）
         return set(states)
 
+    def _merge_chunker(self, bedrock, out):
+        """Chunker 白名单只确认 `out` 里已有的键值，不新增键、不改值。"""
+        allowed = self.chunker.get(bedrock)
+        if not allowed:
+            return set()
+        return {key for key, value in out.items() if value in allowed.get(key, ())}
+
     def map(self, java_state):
         """返回 {'kind','name','states','dropped','gated','j2b'}；kind ∈ ok/filter/drop/connector/unmapped。
 
@@ -316,14 +343,15 @@ class Rules:
             for key, value in java_states.items():
                 self._apply_global(key, value, out, dropped)
         j2b_keys = self._merge_j2b(java_state, bedrock, out)
-        observed_only = {key: value for key, value in out.items() if key not in j2b_keys}
+        evidence_keys = j2b_keys | self._merge_chunker(bedrock, out)
+        observed_only = {key: value for key, value in out.items() if key not in evidence_keys}
         result['gated'] = self.gate_states(bedrock, observed_only)
-        states = {key: value for key, value in out.items() if key in j2b_keys}
+        states = {key: value for key, value in out.items() if key in evidence_keys}
         states.update(observed_only)
         result['name'] = bedrock
         result['states'] = states
         result['dropped'] = dropped
-        result['j2b'] = sorted(j2b_keys)
+        result['j2b'] = sorted(evidence_keys)
         return result
 
     def map_string(self, java_state):

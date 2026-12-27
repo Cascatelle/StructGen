@@ -181,8 +181,10 @@ bool parseStructure(Json const& root, std::string const& id, VanillaStructure& o
     (void)findString(root, "liquid_settings", out.liquidSettings);
     (void)findString(root, "mineshaft_type", out.mineshaftType);
     (void)findString(root, "biome_temp", out.biomeTemperature);
-    if (auto const so = root.find("spawn_overrides"); so != root.end() && so->is_object())
+    if (auto const so = root.find("spawn_overrides"); so != root.end() && so->is_object()) {
         out.spawnOverrideCount = int32_t(so->size());
+        out.spawnOverrides = so->dump();
+    }
     if (auto const pa = root.find("pool_aliases"); pa != root.end() && pa->is_array())
         out.poolAliasCount = int32_t(pa->size());
     if (auto const height = root.find("height"); height != root.end() && height->is_object()) {

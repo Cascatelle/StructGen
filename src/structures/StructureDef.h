@@ -149,6 +149,8 @@ struct StructureDef {
     // 才轮到 weight 抽签，见 StructurePlanner 的 structureItemSelected。
     int32_t weight = 1;
     int32_t itemIndex = 0;
+    std::string spawnOverrides;  // Java 原始 JSON 内容，不在结构库内决定刷怪规则
+    uint32_t spawnOverrideCount = 0;
 };
 
 // id → 锚点哈希盐（FNV-1a 32）。

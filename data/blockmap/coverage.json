@@ -12,14 +12,14 @@
   "mapped": 1162,
   "bySource": {
    "doc": 1,
-   "exe": 999,
+   "exe": 998,
    "filter": 2,
    "j2b": 4,
    "known": 37,
    "schema": 19,
    "structural": 1,
    "unmapped": 2,
-   "world": 105
+   "world": 106
   },
   "unmapped": 2,
   "structural": 6,
@@ -806,6 +806,7 @@
     "family:copper_bulb",
     "family:door",
     "family:fence_gate",
+    "family:rail_powered",
     "family:trapdoor",
     "global:drop",
     "legacy-drop:minecraft:acacia_door",
@@ -875,6 +876,8 @@
    ],
    "blocks": 62,
    "dispositions": [
+    "family:rail",
+    "family:rail_powered",
     "family:stairs"
    ],
    "kind": "family"
@@ -1139,6 +1142,8 @@
     "family:lantern",
     "family:leaves",
     "family:pane",
+    "family:rail",
+    "family:rail_powered",
     "family:slab",
     "family:stairs",
     "family:trapdoor",

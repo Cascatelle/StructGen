@@ -96,3 +96,16 @@ target("StructGenTest")
     add_includedirs(stubDir)           -- 替身 Diag.h（只被 structures/Log.h 的测试分支 include）
     add_includedirs(rupinaDir .. "/src")
 target_end()
+
+-- 独立离线校验工具，宿主 includes 本库时不增加构建目标。
+if standalone then
+    target("sg_release_test")
+        set_default(false)
+        set_kind("binary")
+        add_deps("StructGen")
+        add_packages("nlohmann_json", "fmt")
+        add_cxflags("/utf-8", "/EHsc")
+        add_defines("NOMINMAX")
+        add_files("tests/release_map.cpp")
+    target_end()
+end

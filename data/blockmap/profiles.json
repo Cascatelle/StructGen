@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "default": "26.1.2-1.26.60",
+  "note": "版本档：Java 源空间 / Bedrock 目标各一份。默认档的 root 指向本目录，旧根目录数据继续兼容；新增档放在 profiles/<java>-<bedrock>/。",
+  "profiles": {
+    "26.1.2-1.26.60": {
+      "java": "26.1.2",
+      "bedrock": "1.26.60",
+      "root": "."
+    }
+  }
+}

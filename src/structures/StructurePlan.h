@@ -17,6 +17,8 @@
 
 #include <algorithm>
 #include <cstdint>
+#include <map>
+#include <string>
 #include <vector>
 
 namespace rupina::structures {
@@ -68,6 +70,12 @@ struct PlanPieceBox {
     int32_t minX = 0, minY = 0, minZ = 0, maxX = 0, maxY = 0, maxZ = 0;
 };
 
+// 只保留来源信息，不产生掉落。以体素序号关联，覆盖该格时旧元数据必须一并失效。
+struct PlanContainerTag {
+    std::string table;
+    bool vault = false;
+};
+
 class StructurePlan {
 public:
     // 开址表最小槽位数（capacity=1 时也要有表）
@@ -104,6 +112,7 @@ public:
         mMinX = mMinY = mMinZ = INT32_MAX;
         mMaxX = mMaxY = mMaxZ = INT32_MIN;
         mOriginX = mOriginZ = mFloorY = 0;
+        mContainers.clear();
         mBoxes.clear();   // 片盒表跟着计划一起清：缓存槽复用同一份内存，不清就会把上一座结构的盒带给下一座
     }
 
@@ -120,6 +129,19 @@ public:
     bool overflowed() const { return mOverflow; }
 
     PlanVoxel const* data() const { return mVoxels.data(); }
+
+    void tagContainer(int32_t x, int32_t y, int32_t z, PlanContainerTag tag) {
+        int32_t const* slot = findSlot(x, y, z);
+        if (!slot || !*slot || planVoxelIsAir(mVoxels[size_t(*slot - 1)])) return;
+        mContainers.insert_or_assign(*slot - 1, std::move(tag));
+    }
+
+    PlanContainerTag const* containerAt(int32_t index) const {
+        auto const it = mContainers.find(index);
+        return it == mContainers.end() ? nullptr : &it->second;
+    }
+
+    auto const& containers() const { return mContainers; }
 
     // 写入一格（同格后写覆盖先写）。超出容量时置 overflow 标记并丢弃 —— 结果仍然确定。
     void put(int32_t x, int32_t y, int32_t z, StructBlock block) {
@@ -139,7 +161,9 @@ public:
         }
         PlanVoxel& v = mVoxels[size_t(*slotPtr - 1)];
         if (v.x == x && v.y == y && v.z == z) {   // 同格：后写覆盖先写
+            mContainers.erase(*slotPtr - 1);
             v.block = block;
+            v.stateId = 0;
             return;
         }
     }
@@ -163,6 +187,7 @@ public:
         }
         PlanVoxel& v = mVoxels[size_t(*slotPtr - 1)];
         if (v.x == x && v.y == y && v.z == z) {   // 同格：后写覆盖先写（含编码路径的切换）
+            mContainers.erase(*slotPtr - 1);
             v.block   = StructBlock::Air;
             v.stateId = stateId;
             return;
@@ -192,6 +217,7 @@ public:
     int32_t footMinZ() const { return mMinZ == INT32_MAX ? mOriginZ : mMinZ; }
     int32_t footMaxZ() const { return mMaxZ == INT32_MIN ? mOriginZ : mMaxZ; }
     int32_t topY() const { return mMaxY == INT32_MIN ? mFloorY : mMaxY; }
+    int32_t bottomY() const { return mMinY == INT32_MAX ? mFloorY : mMinY; }
 
 private:
     // 世界坐标 → 区块坐标（向下取整；C++ 的 / 对负数向零取整，不能直接用）
@@ -230,6 +256,7 @@ private:
     }
 
     std::vector<PlanVoxel> mVoxels;
+    std::map<int32_t, PlanContainerTag> mContainers;   // 稀疏表，不在数万格体素上分别分配字符串
     std::vector<int32_t>   mSlots;   // 存 index+1；0 = 空槽
     std::vector<PlanPieceBox> mBoxes;   // 片包围盒（地形适配用；见 PlanPieceBox）
     int     mCount    = 0;

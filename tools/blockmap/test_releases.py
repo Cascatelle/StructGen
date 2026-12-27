@@ -1,0 +1,106 @@
+"""验证全库、签名键边界及跨语言逐字段摘要。可选传入 sg_release_test 的日志。"""
+from collections import Counter
+import json
+import os
+from pathlib import Path
+import re
+import unittest
+import zlib
+
+from blockmap_rules import Rules, parse_state, render_state
+from paths import structgen_root
+from release_query import ReleaseMap, decode
+
+BASE = Path(structgen_root()) / 'data/blockmap'
+TARGET = '1.26.60'
+FOLDER = BASE / 'releases' / TARGET
+INDEX = json.loads((FOLDER / 'index.json').read_bytes())
+
+
+def checksum(rows):
+    # 与 C++ 的 FNV-1a 相同，每个字段末尾补零；包含附加层、质量标签和来源。
+    value = 2166136261
+    for key, fields in rows.items():
+        for byte in ('\0'.join((key, *fields)) + '\0').encode():
+            value = ((value ^ byte) * 16777619) & 0xffffffff
+    return value
+
+
+class ReleaseTests(unittest.TestCase):
+    def test_all_profiles(self):
+        expected = {}
+        if os.environ.get('SG_CPP_RELEASE_LOG'):
+            text = Path(os.environ['SG_CPP_RELEASE_LOG']).read_text(encoding='utf-8-sig')
+            expected = {v: (int(n), int(h)) for v, n, h in re.findall(r'^profile (\S+) (\d+) (\d+)$', text, re.M)}
+            self.assertEqual(expected.keys(), INDEX['profiles'].keys())
+        cache, totals = {}, Counter()
+        for name, record in INDEX['profiles'].items():
+            table = ReleaseMap(BASE, name, TARGET)
+            if record['table'] not in cache:
+                rows = table.rows
+                self.assertEqual(list(rows), sorted(rows))
+                counts = Counter(row[2] for row in rows.values() if row[3] != 'default')
+                counts.update(states=sum(counts.values()), shared=sum(bool(r[4]) for r in rows.values()),
+                              defaultAliases=sum(r[3] == 'default' for r in rows.values()),
+                              legacyContext=sum(r[3] == 'context' for r in rows.values()))
+                for primary, extra, status, origin, shared in rows.values():
+                    self.assertEqual(bool(primary), status in ('candidate', 'rail'))
+                    self.assertIn(extra, ('', 'minecraft:water[liquid_depth=0]'))
+                    self.assertIn(origin, ('', 'context', 'legacy', 'default'))
+                    self.assertIn(shared, ('', 'shared'))
+                    self.assertNotIn('waterlogged=', primary)
+                cache[record['table']] = counts, checksum(rows)
+            counts, value = cache[record['table']]
+            self.assertEqual(dict(counts), record['stats'])
+            if expected:
+                self.assertEqual(expected[name], (len(table.rows), value), name)
+            totals.update(counts)
+        self.assertEqual(dict(totals), INDEX['totals'])
+        self.assertEqual(len(cache), INDEX['tableCount'])
+        print('profiles', len(INDEX['profiles']), 'physical', len(cache), 'C++ checksums', len(expected))
+
+    def test_rails_through_gate(self):
+        gate = Rules(str(BASE))
+        count = 0
+        for key, row in ReleaseMap(BASE, '26.3', TARGET).rows.items():
+            if row[2] != 'rail' or row[3]:
+                continue
+            out = gate.map(key)
+            self.assertEqual(out['kind'], 'ok')
+            self.assertFalse(out['gated'])
+            self.assertEqual(render_state(out['name'], out['states']), row[0])
+            self.assertEqual(bool(row[1]), parse_state(key)[1]['waterlogged'] == 'true')
+            count += 1
+        self.assertEqual(count, 92)
+
+    def test_source_rename_and_format(self):
+        a, b = ReleaseMap(BASE, '1.13', TARGET), ReleaseMap(BASE, '1.14', TARGET)
+        key = 'stone_slab[waterlogged=false,type=bottom]'
+        self.assertTrue(a.translate(key)['primary'].startswith('minecraft:smooth_stone_slab['))
+        self.assertTrue(b.translate(key)['primary'].startswith('minecraft:normal_stone_slab['))
+        self.assertEqual(a.translate('2:0')['status'], 'unknown_input')
+        self.assertEqual(ReleaseMap(BASE, '1.0', TARGET).translate('95:0')['status'], 'unknown_input')
+        self.assertEqual(ReleaseMap(BASE, '1.12.2', TARGET).translate('66:9')['primary'], 'minecraft:rail[rail_direction=9]')
+        self.assertEqual(b.translate('rail[shape=north_east]')['primary'], 'minecraft:rail[rail_direction=9]')
+        self.assertEqual(b.translate('rail[shape=invalid]')['status'], 'unknown_input')
+        for query in ('rail[', 'rail[]', 'rail[shape=north_east,shape=north_east]', 'rail[shape=]'):
+            with self.assertRaises(ValueError):
+                b.translate(query)
+
+    def test_no_fallback(self):
+        for v, t in [('1.14-pre1', TARGET), ('1.14', '1.26.70'), ('1.14', '../1.26.60')]:
+            with self.assertRaises((FileNotFoundError, KeyError, ValueError)):
+                ReleaseMap(BASE, v, t)
+
+    def test_damaged_or_wrong_table(self):
+        key = INDEX['profiles']['1.0']['table']
+        payload = (FOLDER / 'tables' / (key + '.sgmap')).read_bytes()
+        for data in [payload[:12], payload[:-1], payload + b'junk', payload[:20] + b'bad']:
+            with self.assertRaises((ValueError, zlib.error)):
+                decode(data, TARGET)
+        with self.assertRaises(ValueError):
+            decode(payload, '1.26.70')
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -11,6 +11,7 @@
 #pragma once
 
 #include <filesystem>
+#include <string>
 
 namespace rupina::structures {
 
@@ -21,6 +22,11 @@ std::filesystem::path blockmapDir();
 // 传空路径 = 清除覆盖，回到「环境变量 → 工作区候选」的默认顺序。
 // 注意：覆盖路径不会被存在性检查掉——调用方会拿到原样路径，加载失败时错误信息里带它。
 void setBlockmapDir(std::filesystem::path dir);
+
+// 版本档（Java 源版本 / Bedrock 目标版本；profiles.json 的 key）。空串 = 用环境变量
+// STRUCTGEN_PROFILE，再空 = 默认档（旧根目录）。档目录由 profiles.json 的 root 指定。
+void setBlockmapProfile(std::string name);
+std::string blockmapProfile();
 
 // 同 blockmapDir()，但把命中的候选写成一条日志（只在子系统的首次初始化时调用一次）。
 std::filesystem::path blockmapDirLogged(char const* tag);

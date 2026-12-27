@@ -106,3 +106,54 @@ for (auto const& voxel : plan.voxels) { /* voxel.x/y/z/name/states */ }
 
 - 本库跟随工作区目标版本：BDS 1.26.60.6 / LL 26.60.5；不承诺跨版本 ABI。
 - 升级结构层（改 `StructurePlan` 布局、改枚举顺序）必须同步宿主；`BiomeId` 的顺序就是 `biome_tags.json` 的位序号。
+
+## 8. Java 结构元数据
+
+`StructurePlan::containers()` 是最终体素序号到 `PlanContainerTag` 的稀疏映射；按 `plan.data()[index]` 取得旋转后的绝对坐标。该表只记录有表名的方块实体，空表容器需另按实际方块辨认。覆盖或清空体素会清除旧标记；不会在整座拼图的第 24 条处截断。旧 `collectTemplateLoot` 保留调用方容量和固定长度字符串限制。不要拿旧接口替代新计划。
+
+`spawnOverrides` 保存 Java `spawn_overrides` 对象的紧凑 JSON，不指定 Bedrock 登记策略；`spawnOverrideCount` 是键数，不是已登记数。宿主由 `StructureDef` 组装 `StructureSpec` 时必须确保字符串生命周期。SG 不操作世界、创建实体、分发物品或写入刷怪表。使用新增字段时必须同时重新编译静态库和宿主。
+
+## 9. 按源版与目标版翻译（独立接口）
+
+旧 `BlockMap` 与 `setBlockmapProfile` 保持原样。新增的 `structures/ReleaseBlockMap.h` 不依赖全局选档：
+
+```cpp
+#include "structgen.h"
+#include "structures/ReleaseBlockMap.h"
+
+std::string error;
+auto map = structgen::ReleaseBlockMap::open(
+    "mods/MyPlugin/structgen-data/blockmap", "1.14", "1.26.60", error);
+if (!map) { /* 记录 error，本表不可用；不要回退到其他目标版本 */ }
+auto row = map->translate("rail[waterlogged=true,shape=north_east]");
+// row.primary = "minecraft:rail[rail_direction=9]"
+// row.extra   = "minecraft:water[liquid_depth=0]"
+// row.status = ReleaseStatus::Rail；row.origin = Explicit；row.shared = false
+```
+
+- `open` 的 `root` 指向 `data/blockmap`，需要部署 `releases/<bedrock>/index.json` 和该索引引用的
+  `tables/*.sgmap`；运行期不需要 Java JAR 或注册表归档。缺少版本、写错索引或文件损坏都返回空。
+- `java` 是完整正式版 ID（如 `1.14`、`26.1.2`），`bedrock` 必须是完整三段目标版本（当前 `1.26.60`）。
+  不提供范围匹配、最近版本或旧目标回退。
+- `translate` 接受省略 `minecraft:`、属性乱序的命名状态，或早期版本的 `id:meta`；`lookup` 只查规范键，
+  无分配、无锁。`keyAt(index)` 按索引内字典序枚举，越界返回空串。
+- 返回值中的 `string_view` 指向实例拥有的缓冲区，只有持有该实例时有效。复制后仍需保存至少持有或复制字符串。
+  查询是只读的，可以并发调用；不同调用方的实例互不影响。
+- `ReleaseStatus::Candidate` 表示有目标候选，不等于已由 BDS 回读。`Unmapped` / `ContextRequired` /
+  `UnknownInput` 必须由调用方保守处理；写世界之前仍需使用 `ObservedStates` 实测门。目前只有
+  `Rail` 的 92 组铁轨主层/水层组合由 SG 的两份 BDS 1.26.60.6 回读证据覆盖。
+- `shared` 表示同版本另一个输入得到同一对主层/水层（水层也算），计数范围是输入条目；它不表示视觉无损。
+
+部署示例（仅复制运行期需要的目录）：
+
+```text
+data/blockmap/
+  blockmap.json
+  state_families.json
+  bedrock_states.json
+  j2b_states.json
+  releases/1.26.60/index.json
+  releases/1.26.60/tables/*.sgmap
+```
+
+映射生成、证据来源与更新流程见 [MAPPING.md](MAPPING.md) §13。

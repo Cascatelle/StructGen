@@ -5,7 +5,8 @@
     "exe: bedrock_server_mod.exe 的 NUL 结尾 minecraft:* 串表（只能证明存在）",
     "schema: .testserver/behavior_packs/vanilla/structures/**.nbt 的调色板（817 文件 / 215 方块名，本地只读，不入库）",
     "doc: docs/evidence/2026-11-21-garden-flora.md、2026-11-21-river-mouth-waterflora.md、docs/STRUCTURES.md §2.1.2",
-    "known: 数据驱动方块（exe 查不到但确实存在，见 evidence 的“坑”）"
+    "known: 数据驱动方块（exe 查不到但确实存在，见 evidence 的“坑”）",
+    "chunker: third_party/chunker/GeneratedChunkerMappings.inc（取自 Tessera 的 Chunker 表，MIT，目标 Bedrock 1.26.20；仅作 1.26.60 名字/状态证据，详见 tools/blockmap/chunker_import.py）"
   ],
   "fallback": "minecraft:stone",
   "connectors": [
@@ -4752,6 +4753,138 @@
     "minecraft:zombie_wall_head": [
       "minecraft:zombie_head",
       "exe"
+    ],
+    "minecraft:chain": [
+      "minecraft:iron_chain",
+      "chunker"
+    ],
+    "minecraft:chiseled_cinnabar": [
+      "minecraft:chiseled_cinnabar",
+      "chunker"
+    ],
+    "minecraft:chiseled_sulfur": [
+      "minecraft:chiseled_sulfur",
+      "chunker"
+    ],
+    "minecraft:cinnabar": [
+      "minecraft:cinnabar",
+      "chunker"
+    ],
+    "minecraft:cinnabar_brick_slab": [
+      "minecraft:cinnabar_brick_slab",
+      "chunker"
+    ],
+    "minecraft:cinnabar_brick_stairs": [
+      "minecraft:cinnabar_brick_stairs",
+      "chunker"
+    ],
+    "minecraft:cinnabar_brick_wall": [
+      "minecraft:cinnabar_brick_wall",
+      "chunker"
+    ],
+    "minecraft:cinnabar_bricks": [
+      "minecraft:cinnabar_bricks",
+      "chunker"
+    ],
+    "minecraft:cinnabar_slab": [
+      "minecraft:cinnabar_slab",
+      "chunker"
+    ],
+    "minecraft:cinnabar_stairs": [
+      "minecraft:cinnabar_stairs",
+      "chunker"
+    ],
+    "minecraft:cinnabar_wall": [
+      "minecraft:cinnabar_wall",
+      "chunker"
+    ],
+    "minecraft:grass": [
+      "minecraft:short_grass",
+      "chunker"
+    ],
+    "minecraft:grass_path": [
+      "minecraft:grass_path",
+      "chunker"
+    ],
+    "minecraft:polished_cinnabar": [
+      "minecraft:polished_cinnabar",
+      "chunker"
+    ],
+    "minecraft:polished_cinnabar_slab": [
+      "minecraft:polished_cinnabar_slab",
+      "chunker"
+    ],
+    "minecraft:polished_cinnabar_stairs": [
+      "minecraft:polished_cinnabar_stairs",
+      "chunker"
+    ],
+    "minecraft:polished_cinnabar_wall": [
+      "minecraft:polished_cinnabar_wall",
+      "chunker"
+    ],
+    "minecraft:polished_sulfur": [
+      "minecraft:polished_sulfur",
+      "chunker"
+    ],
+    "minecraft:polished_sulfur_slab": [
+      "minecraft:polished_sulfur_slab",
+      "chunker"
+    ],
+    "minecraft:polished_sulfur_stairs": [
+      "minecraft:polished_sulfur_stairs",
+      "chunker"
+    ],
+    "minecraft:polished_sulfur_wall": [
+      "minecraft:polished_sulfur_wall",
+      "chunker"
+    ],
+    "minecraft:potent_sulfur": [
+      "minecraft:potent_sulfur",
+      "chunker"
+    ],
+    "minecraft:potted_poplar_sapling": [
+      "minecraft:flower_pot",
+      "chunker"
+    ],
+    "minecraft:sign": [
+      "minecraft:standing_sign",
+      "chunker"
+    ],
+    "minecraft:sulfur": [
+      "minecraft:sulfur",
+      "chunker"
+    ],
+    "minecraft:sulfur_brick_slab": [
+      "minecraft:sulfur_brick_slab",
+      "chunker"
+    ],
+    "minecraft:sulfur_brick_stairs": [
+      "minecraft:sulfur_brick_stairs",
+      "chunker"
+    ],
+    "minecraft:sulfur_brick_wall": [
+      "minecraft:sulfur_brick_wall",
+      "chunker"
+    ],
+    "minecraft:sulfur_bricks": [
+      "minecraft:sulfur_bricks",
+      "chunker"
+    ],
+    "minecraft:sulfur_slab": [
+      "minecraft:sulfur_slab",
+      "chunker"
+    ],
+    "minecraft:sulfur_stairs": [
+      "minecraft:sulfur_stairs",
+      "chunker"
+    ],
+    "minecraft:sulfur_wall": [
+      "minecraft:sulfur_wall",
+      "chunker"
+    ],
+    "minecraft:wall_sign": [
+      "minecraft:wall_sign",
+      "chunker"
     ]
   },
   "states": {
