@@ -1,57 +1,57 @@
 {
  "bedrock": "1.26.60",
- "bytes": 4139790,
+ "bytes": 4140291,
  "mojangManifest": "c0109981c28bc3dca2790ebd751521c88d773b998c581f1288fe9ecb1cc093c5",
  "profiles": {
   "1.0": {
    "assetCount": 0,
    "client": "b679fea27f2284836202e9365e13a82552092e5d",
-   "count": 688,
-   "crc32": 3536628463,
+   "count": 720,
+   "crc32": 766852150,
    "dataVersion": null,
    "evidence": "early-derived",
    "java": "1.0",
    "kind": "numeric",
    "languageKeys": 251,
    "stats": {
-    "candidate": 641,
+    "candidate": 673,
     "context_required": 12,
     "defaultAliases": 0,
     "dropped": 1,
     "legacyContext": 116,
     "rail": 34,
     "shared": 134,
-    "states": 688
+    "states": 720
    },
-   "table": "74eff6ac1cd0f1fc1a038e3138965feb076b47818f979da4fa087d6f067d0344"
+   "table": "a861ebd71036831ad6024c011abf20ed5a8e14ec031c55cfa177d2b0c86caeaa"
   },
   "1.1": {
    "assetCount": 0,
    "client": "f690d4136b0026d452163538495b9b0e8513d718",
-   "count": 688,
-   "crc32": 3536628463,
+   "count": 720,
+   "crc32": 766852150,
    "dataVersion": null,
    "evidence": "early-derived",
    "java": "1.1",
    "kind": "numeric",
    "languageKeys": 128,
    "stats": {
-    "candidate": 641,
+    "candidate": 673,
     "context_required": 12,
     "defaultAliases": 0,
     "dropped": 1,
     "legacyContext": 116,
     "rail": 34,
     "shared": 134,
-    "states": 688
+    "states": 720
    },
-   "table": "74eff6ac1cd0f1fc1a038e3138965feb076b47818f979da4fa087d6f067d0344"
+   "table": "a861ebd71036831ad6024c011abf20ed5a8e14ec031c55cfa177d2b0c86caeaa"
   },
   "1.10": {
    "assetCount": 360,
    "client": "ba038efbc6d9e4a046927a7658413d0276895739",
    "count": 1478,
-   "crc32": 1372725236,
+   "crc32": 1510671262,
    "dataVersion": null,
    "evidence": "family-derived",
    "java": "1.10",
@@ -65,16 +65,16 @@
     "filtered": 5,
     "legacyContext": 383,
     "rail": 46,
-    "shared": 318,
+    "shared": 310,
     "states": 1478
    },
-   "table": "255ed8da6f8c050b07be7f01aaeb7c2bcfa012868023b0fa5deef5035398d0eb"
+   "table": "e8d4c30d06dc1590ca588b5fd6d7cc6be2d2e66b0f507a88f4ea045c3c68f3f3"
   },
   "1.10.1": {
    "assetCount": 360,
    "client": "44b389fff90324c4ca18796d4428a7b8ec6c2eb0",
    "count": 1478,
-   "crc32": 1372725236,
+   "crc32": 1510671262,
    "dataVersion": null,
    "evidence": "family-derived",
    "java": "1.10.1",
@@ -88,16 +88,16 @@
     "filtered": 5,
     "legacyContext": 383,
     "rail": 46,
-    "shared": 318,
+    "shared": 310,
     "states": 1478
    },
-   "table": "255ed8da6f8c050b07be7f01aaeb7c2bcfa012868023b0fa5deef5035398d0eb"
+   "table": "e8d4c30d06dc1590ca588b5fd6d7cc6be2d2e66b0f507a88f4ea045c3c68f3f3"
   },
   "1.10.2": {
    "assetCount": 360,
    "client": "dc8e75ac7274ff6af462b0dcec43c307de668e40",
    "count": 1478,
-   "crc32": 1372725236,
+   "crc32": 1510671262,
    "dataVersion": null,
    "evidence": "family-derived",
    "java": "1.10.2",
@@ -111,16 +111,16 @@
     "filtered": 5,
     "legacyContext": 383,
     "rail": 46,
-    "shared": 318,
+    "shared": 310,
     "states": 1478
    },
-   "table": "255ed8da6f8c050b07be7f01aaeb7c2bcfa012868023b0fa5deef5035398d0eb"
+   "table": "e8d4c30d06dc1590ca588b5fd6d7cc6be2d2e66b0f507a88f4ea045c3c68f3f3"
   },
   "1.11": {
    "assetCount": 360,
    "client": "780e46b3a96091a7f42c028c615af45974629072",
    "count": 1586,
-   "crc32": 3783938389,
+   "crc32": 4000049007,
    "dataVersion": null,
    "evidence": "family-derived",
    "java": "1.11",
@@ -134,16 +134,16 @@
     "filtered": 5,
     "legacyContext": 383,
     "rail": 46,
-    "shared": 414,
+    "shared": 406,
     "states": 1586
    },
-   "table": "a9c49fba87bff5df52a809987e01bab49c155eea90a63b90c58e3d7143114331"
+   "table": "f9cfbc830dc099e821a688acc941eb5d6457e7690663a1ba0d9e97af079abccf"
   },
   "1.11.1": {
    "assetCount": 360,
    "client": "0935745a11806d6b4cf00221938e7560c23f9291",
    "count": 1586,
-   "crc32": 3783938389,
+   "crc32": 4000049007,
    "dataVersion": null,
    "evidence": "family-derived",
    "java": "1.11.1",
@@ -157,16 +157,16 @@
     "filtered": 5,
     "legacyContext": 383,
     "rail": 46,
-    "shared": 414,
+    "shared": 406,
     "states": 1586
    },
-   "table": "a9c49fba87bff5df52a809987e01bab49c155eea90a63b90c58e3d7143114331"
+   "table": "f9cfbc830dc099e821a688acc941eb5d6457e7690663a1ba0d9e97af079abccf"
   },
   "1.11.2": {
    "assetCount": 360,
    "client": "db5aa600f0b0bf508aaf579509b345c4e34087be",
    "count": 1586,
-   "crc32": 3783938389,
+   "crc32": 4000049007,
    "dataVersion": null,
    "evidence": "family-derived",
    "java": "1.11.2",
@@ -180,16 +180,16 @@
     "filtered": 5,
     "legacyContext": 383,
     "rail": 46,
-    "shared": 414,
+    "shared": 406,
     "states": 1586
    },
-   "table": "a9c49fba87bff5df52a809987e01bab49c155eea90a63b90c58e3d7143114331"
+   "table": "f9cfbc830dc099e821a688acc941eb5d6457e7690663a1ba0d9e97af079abccf"
   },
   "1.12": {
    "assetCount": 407,
    "client": "909823f9c467f9934687f136bc95a667a0d19d7f",
    "count": 1682,
-   "crc32": 3672421,
+   "crc32": 3657576417,
    "dataVersion": null,
    "evidence": "family-derived",
    "java": "1.12",
@@ -203,16 +203,16 @@
     "filtered": 5,
     "legacyContext": 383,
     "rail": 46,
-    "shared": 414,
+    "shared": 406,
     "states": 1682
    },
-   "table": "499c45552a94ad93cc488e60b6c24e9c587c10bce25d075cc78a03aac337f27f"
+   "table": "8c451bd90ea48453d51cd6188e04c94fa2c6c42e0bd567c3bbeb9582e0cef637"
   },
   "1.12.1": {
    "assetCount": 407,
    "client": "83385d346cf7f97d1e447b888750fb88e9928b93",
    "count": 1682,
-   "crc32": 3672421,
+   "crc32": 3657576417,
    "dataVersion": null,
    "evidence": "family-derived",
    "java": "1.12.1",
@@ -226,16 +226,16 @@
     "filtered": 5,
     "legacyContext": 383,
     "rail": 46,
-    "shared": 414,
+    "shared": 406,
     "states": 1682
    },
-   "table": "499c45552a94ad93cc488e60b6c24e9c587c10bce25d075cc78a03aac337f27f"
+   "table": "8c451bd90ea48453d51cd6188e04c94fa2c6c42e0bd567c3bbeb9582e0cef637"
   },
   "1.12.2": {
    "assetCount": 407,
    "client": "0f275bc1547d01fa5f56ba34bdc87d981ee12daf",
    "count": 1682,
-   "crc32": 3672421,
+   "crc32": 3657576417,
    "dataVersion": null,
    "evidence": "family-derived",
    "java": "1.12.2",
@@ -249,10 +249,10 @@
     "filtered": 5,
     "legacyContext": 383,
     "rail": 46,
-    "shared": 414,
+    "shared": 406,
     "states": 1682
    },
-   "table": "499c45552a94ad93cc488e60b6c24e9c587c10bce25d075cc78a03aac337f27f"
+   "table": "8c451bd90ea48453d51cd6188e04c94fa2c6c42e0bd567c3bbeb9582e0cef637"
   },
   "1.13": {
    "assetCount": 594,
@@ -879,7 +879,7 @@
    "assetCount": 0,
    "client": "c7662ac43dd04bfd677694a06972a2aaaf426505",
    "count": 724,
-   "crc32": 3483297804,
+   "crc32": 3119391757,
    "dataVersion": null,
    "evidence": "early-derived",
    "java": "1.2.1",
@@ -895,13 +895,13 @@
     "shared": 146,
     "states": 724
    },
-   "table": "7660c934a585fe26c4fa7f9a25f5350c2f01444c3d5c80c917b1bf520ed6bd51"
+   "table": "976c3f680d88f484b2b8c947ffa3479692266ea7b208608e9205e1ffa082f2bf"
   },
   "1.2.2": {
    "assetCount": 0,
    "client": "1dadfc4de6898751f547f24f72c7271218e4e28f",
    "count": 724,
-   "crc32": 3483297804,
+   "crc32": 3119391757,
    "dataVersion": null,
    "evidence": "early-derived",
    "java": "1.2.2",
@@ -917,13 +917,13 @@
     "shared": 146,
     "states": 724
    },
-   "table": "7660c934a585fe26c4fa7f9a25f5350c2f01444c3d5c80c917b1bf520ed6bd51"
+   "table": "976c3f680d88f484b2b8c947ffa3479692266ea7b208608e9205e1ffa082f2bf"
   },
   "1.2.3": {
    "assetCount": 0,
    "client": "5134e433afeba375c00bbdcd8aead1d3222813ee",
    "count": 724,
-   "crc32": 3483297804,
+   "crc32": 3119391757,
    "dataVersion": null,
    "evidence": "early-derived",
    "java": "1.2.3",
@@ -939,13 +939,13 @@
     "shared": 146,
     "states": 724
    },
-   "table": "7660c934a585fe26c4fa7f9a25f5350c2f01444c3d5c80c917b1bf520ed6bd51"
+   "table": "976c3f680d88f484b2b8c947ffa3479692266ea7b208608e9205e1ffa082f2bf"
   },
   "1.2.4": {
    "assetCount": 0,
    "client": "ad6d1fe7455857269d4185cb8f24e62cc0241aaf",
    "count": 724,
-   "crc32": 3483297804,
+   "crc32": 3119391757,
    "dataVersion": null,
    "evidence": "early-derived",
    "java": "1.2.4",
@@ -961,13 +961,13 @@
     "shared": 146,
     "states": 724
    },
-   "table": "7660c934a585fe26c4fa7f9a25f5350c2f01444c3d5c80c917b1bf520ed6bd51"
+   "table": "976c3f680d88f484b2b8c947ffa3479692266ea7b208608e9205e1ffa082f2bf"
   },
   "1.2.5": {
    "assetCount": 0,
    "client": "4a2fac7504182a97dcbcd7560c6392d7c8139928",
    "count": 724,
-   "crc32": 3483297804,
+   "crc32": 3119391757,
    "dataVersion": null,
    "evidence": "early-derived",
    "java": "1.2.5",
@@ -983,7 +983,7 @@
     "shared": 146,
     "states": 724
    },
-   "table": "7660c934a585fe26c4fa7f9a25f5350c2f01444c3d5c80c917b1bf520ed6bd51"
+   "table": "976c3f680d88f484b2b8c947ffa3479692266ea7b208608e9205e1ffa082f2bf"
   },
   "1.20": {
    "assetCount": 1005,
@@ -1433,7 +1433,7 @@
    "assetCount": 0,
    "client": "33167e71e85ab8e6ddbe168bc67f6ec19d708d62",
    "count": 828,
-   "crc32": 2026233285,
+   "crc32": 4271145846,
    "dataVersion": null,
    "evidence": "early-derived",
    "java": "1.3.1",
@@ -1449,13 +1449,13 @@
     "shared": 146,
     "states": 828
    },
-   "table": "2b93e5216cc236b32358740402b35c98833263d7dd2e0e3a455bf7a344bdddda"
+   "table": "e7729de39b341ebf3d67eaad558ab2577d6647a5214fe8ffc0a09ff85f0fcfce"
   },
   "1.3.2": {
    "assetCount": 0,
    "client": "c2efd57c7001ddf505ca534e54abf3d006e48309",
    "count": 828,
-   "crc32": 2026233285,
+   "crc32": 4271145846,
    "dataVersion": null,
    "evidence": "early-derived",
    "java": "1.3.2",
@@ -1471,13 +1471,13 @@
     "shared": 146,
     "states": 828
    },
-   "table": "2b93e5216cc236b32358740402b35c98833263d7dd2e0e3a455bf7a344bdddda"
+   "table": "e7729de39b341ebf3d67eaad558ab2577d6647a5214fe8ffc0a09ff85f0fcfce"
   },
   "1.4.2": {
    "assetCount": 0,
    "client": "42d6744cfbbd2958f9e6688dd6e78d86d658d0d4",
    "count": 911,
-   "crc32": 3694323202,
+   "crc32": 449800737,
    "dataVersion": null,
    "evidence": "early-derived",
    "java": "1.4.2",
@@ -1493,13 +1493,13 @@
     "shared": 174,
     "states": 911
    },
-   "table": "078a12e998e8ffdd8404ad3d3f466b0d9ac36fb3a3acee8ca37e25efc4e1a71c"
+   "table": "c8db75d4b74469b47e5e1d9530e586667ee9549c5e8d643d09e3e2418b167bf1"
   },
   "1.4.4": {
    "assetCount": 0,
    "client": "b9b2a9e9adf1bc834647febc93a4222b4fd6e403",
    "count": 911,
-   "crc32": 3694323202,
+   "crc32": 449800737,
    "dataVersion": null,
    "evidence": "early-derived",
    "java": "1.4.4",
@@ -1515,13 +1515,13 @@
     "shared": 174,
     "states": 911
    },
-   "table": "078a12e998e8ffdd8404ad3d3f466b0d9ac36fb3a3acee8ca37e25efc4e1a71c"
+   "table": "c8db75d4b74469b47e5e1d9530e586667ee9549c5e8d643d09e3e2418b167bf1"
   },
   "1.4.5": {
    "assetCount": 0,
    "client": "7a8a963ababfec49406e1541d3a87198e50604e5",
    "count": 911,
-   "crc32": 3694323202,
+   "crc32": 449800737,
    "dataVersion": null,
    "evidence": "early-derived",
    "java": "1.4.5",
@@ -1537,13 +1537,13 @@
     "shared": 174,
     "states": 911
    },
-   "table": "078a12e998e8ffdd8404ad3d3f466b0d9ac36fb3a3acee8ca37e25efc4e1a71c"
+   "table": "c8db75d4b74469b47e5e1d9530e586667ee9549c5e8d643d09e3e2418b167bf1"
   },
   "1.4.6": {
    "assetCount": 0,
    "client": "116758f41b32e8d1a71a4ad6236579acd724bca7",
    "count": 911,
-   "crc32": 3694323202,
+   "crc32": 449800737,
    "dataVersion": null,
    "evidence": "early-derived",
    "java": "1.4.6",
@@ -1559,13 +1559,13 @@
     "shared": 174,
     "states": 911
    },
-   "table": "078a12e998e8ffdd8404ad3d3f466b0d9ac36fb3a3acee8ca37e25efc4e1a71c"
+   "table": "c8db75d4b74469b47e5e1d9530e586667ee9549c5e8d643d09e3e2418b167bf1"
   },
   "1.4.7": {
    "assetCount": 0,
    "client": "53ed4b9d5c358ecfff2d8b846b4427b888287028",
    "count": 911,
-   "crc32": 3694323202,
+   "crc32": 449800737,
    "dataVersion": null,
    "evidence": "early-derived",
    "java": "1.4.7",
@@ -1581,13 +1581,13 @@
     "shared": 174,
     "states": 911
    },
-   "table": "078a12e998e8ffdd8404ad3d3f466b0d9ac36fb3a3acee8ca37e25efc4e1a71c"
+   "table": "c8db75d4b74469b47e5e1d9530e586667ee9549c5e8d643d09e3e2418b167bf1"
   },
   "1.5.1": {
    "assetCount": 0,
    "client": "047136381a552f34b1963c43304a1ad4dc0d2d8e",
    "count": 1050,
-   "crc32": 36483096,
+   "crc32": 3564331552,
    "dataVersion": null,
    "evidence": "early-derived",
    "java": "1.5.1",
@@ -1600,16 +1600,16 @@
     "dropped": 1,
     "legacyContext": 222,
     "rail": 46,
-    "shared": 210,
+    "shared": 202,
     "states": 1050
    },
-   "table": "50fe8578a8968187ca471bfda02dd59510ab855c27d42bf02ae2eb949b1706fb"
+   "table": "11239e778476980db1cfc15aa0410a8ac7dff9e76b6f961018d2497c48207695"
   },
   "1.5.2": {
    "assetCount": 0,
    "client": "465378c9dc2f779ae1d6e8046ebc46fb53a57968",
    "count": 1050,
-   "crc32": 36483096,
+   "crc32": 3564331552,
    "dataVersion": null,
    "evidence": "early-derived",
    "java": "1.5.2",
@@ -1622,16 +1622,16 @@
     "dropped": 1,
     "legacyContext": 222,
     "rail": 46,
-    "shared": 210,
+    "shared": 202,
     "states": 1050
    },
-   "table": "50fe8578a8968187ca471bfda02dd59510ab855c27d42bf02ae2eb949b1706fb"
+   "table": "11239e778476980db1cfc15aa0410a8ac7dff9e76b6f961018d2497c48207695"
   },
   "1.6.1": {
    "assetCount": 0,
    "client": "17e2c28fb54666df5640b2c822ea8042250ef592",
    "count": 1135,
-   "crc32": 2878953082,
+   "crc32": 2340690513,
    "dataVersion": null,
    "evidence": "early-derived",
    "java": "1.6.1",
@@ -1644,16 +1644,16 @@
     "dropped": 1,
     "legacyContext": 254,
     "rail": 46,
-    "shared": 218,
+    "shared": 210,
     "states": 1135
    },
-   "table": "1470b55486118eb87f83649c5931e9d1ba1efe2b3c43709986efb80ed22d7bbc"
+   "table": "dc7cf86794480e3f4366bb93131f30b2c1155d215705a8ebff59af7e2143e753"
   },
   "1.6.2": {
    "assetCount": 0,
    "client": "b6cb68afde1d9cf4a20cbf27fa90d0828bf440a4",
    "count": 1135,
-   "crc32": 2878953082,
+   "crc32": 2340690513,
    "dataVersion": null,
    "evidence": "early-derived",
    "java": "1.6.2",
@@ -1666,16 +1666,16 @@
     "dropped": 1,
     "legacyContext": 254,
     "rail": 46,
-    "shared": 218,
+    "shared": 210,
     "states": 1135
    },
-   "table": "1470b55486118eb87f83649c5931e9d1ba1efe2b3c43709986efb80ed22d7bbc"
+   "table": "dc7cf86794480e3f4366bb93131f30b2c1155d215705a8ebff59af7e2143e753"
   },
   "1.6.4": {
    "assetCount": 0,
    "client": "1703704407101cf72bd88e68579e3696ce733ecd",
    "count": 1135,
-   "crc32": 2878953082,
+   "crc32": 2340690513,
    "dataVersion": null,
    "evidence": "early-derived",
    "java": "1.6.4",
@@ -1688,16 +1688,16 @@
     "dropped": 1,
     "legacyContext": 254,
     "rail": 46,
-    "shared": 218,
+    "shared": 210,
     "states": 1135
    },
-   "table": "1470b55486118eb87f83649c5931e9d1ba1efe2b3c43709986efb80ed22d7bbc"
+   "table": "dc7cf86794480e3f4366bb93131f30b2c1155d215705a8ebff59af7e2143e753"
   },
   "1.7.10": {
    "assetCount": 0,
    "client": "e80d9b3bf5085002218d4be59e668bac718abbc6",
    "count": 1179,
-   "crc32": 984366795,
+   "crc32": 2954627136,
    "dataVersion": null,
    "evidence": "family-derived",
    "java": "1.7.10",
@@ -1710,16 +1710,16 @@
     "dropped": 1,
     "legacyContext": 266,
     "rail": 46,
-    "shared": 218,
+    "shared": 210,
     "states": 1179
    },
-   "table": "048315b0a0428c75531696d120fdadc46b10d78a565459f2f446756a846999ec"
+   "table": "3d63023f1d86e9d2738db24470c38119ecbef9f6f7f23a14cdf42591614a3cad"
   },
   "1.7.2": {
    "assetCount": 0,
    "client": "0c8689f904922af71c7144dcfb81bce976cadd49",
    "count": 1179,
-   "crc32": 984366795,
+   "crc32": 2954627136,
    "dataVersion": null,
    "evidence": "family-derived",
    "java": "1.7.2",
@@ -1732,16 +1732,16 @@
     "dropped": 1,
     "legacyContext": 266,
     "rail": 46,
-    "shared": 218,
+    "shared": 210,
     "states": 1179
    },
-   "table": "048315b0a0428c75531696d120fdadc46b10d78a565459f2f446756a846999ec"
+   "table": "3d63023f1d86e9d2738db24470c38119ecbef9f6f7f23a14cdf42591614a3cad"
   },
   "1.7.3": {
    "assetCount": 0,
    "client": "feaf10fa9da94c388f2c53a2cf31a14406d0c532",
    "count": 1179,
-   "crc32": 984366795,
+   "crc32": 2954627136,
    "dataVersion": null,
    "evidence": "family-derived",
    "java": "1.7.3",
@@ -1754,16 +1754,16 @@
     "dropped": 1,
     "legacyContext": 266,
     "rail": 46,
-    "shared": 218,
+    "shared": 210,
     "states": 1179
    },
-   "table": "048315b0a0428c75531696d120fdadc46b10d78a565459f2f446756a846999ec"
+   "table": "3d63023f1d86e9d2738db24470c38119ecbef9f6f7f23a14cdf42591614a3cad"
   },
   "1.7.4": {
    "assetCount": 0,
    "client": "900950d8e3217b3a42405d1ecf767dcc31239d69",
    "count": 1179,
-   "crc32": 984366795,
+   "crc32": 2954627136,
    "dataVersion": null,
    "evidence": "family-derived",
    "java": "1.7.4",
@@ -1776,16 +1776,16 @@
     "dropped": 1,
     "legacyContext": 266,
     "rail": 46,
-    "shared": 218,
+    "shared": 210,
     "states": 1179
    },
-   "table": "048315b0a0428c75531696d120fdadc46b10d78a565459f2f446756a846999ec"
+   "table": "3d63023f1d86e9d2738db24470c38119ecbef9f6f7f23a14cdf42591614a3cad"
   },
   "1.7.5": {
    "assetCount": 0,
    "client": "77aa70ac5054cbf1140b6449b579e950d5050c4a",
    "count": 1179,
-   "crc32": 984366795,
+   "crc32": 2954627136,
    "dataVersion": null,
    "evidence": "family-derived",
    "java": "1.7.5",
@@ -1798,16 +1798,16 @@
     "dropped": 1,
     "legacyContext": 266,
     "rail": 46,
-    "shared": 218,
+    "shared": 210,
     "states": 1179
    },
-   "table": "048315b0a0428c75531696d120fdadc46b10d78a565459f2f446756a846999ec"
+   "table": "3d63023f1d86e9d2738db24470c38119ecbef9f6f7f23a14cdf42591614a3cad"
   },
   "1.7.6": {
    "assetCount": 0,
    "client": "6b2c5827994e17f904f0852f962dd6fccfbb8bdc",
    "count": 1179,
-   "crc32": 984366795,
+   "crc32": 2954627136,
    "dataVersion": null,
    "evidence": "family-derived",
    "java": "1.7.6",
@@ -1820,16 +1820,16 @@
     "dropped": 1,
     "legacyContext": 266,
     "rail": 46,
-    "shared": 218,
+    "shared": 210,
     "states": 1179
    },
-   "table": "048315b0a0428c75531696d120fdadc46b10d78a565459f2f446756a846999ec"
+   "table": "3d63023f1d86e9d2738db24470c38119ecbef9f6f7f23a14cdf42591614a3cad"
   },
   "1.7.7": {
    "assetCount": 0,
    "client": "e520f254a2b496d61839b816d712e238b1243f30",
    "count": 1179,
-   "crc32": 984366795,
+   "crc32": 2954627136,
    "dataVersion": null,
    "evidence": "family-derived",
    "java": "1.7.7",
@@ -1842,16 +1842,16 @@
     "dropped": 1,
     "legacyContext": 266,
     "rail": 46,
-    "shared": 218,
+    "shared": 210,
     "states": 1179
    },
-   "table": "048315b0a0428c75531696d120fdadc46b10d78a565459f2f446756a846999ec"
+   "table": "3d63023f1d86e9d2738db24470c38119ecbef9f6f7f23a14cdf42591614a3cad"
   },
   "1.7.8": {
    "assetCount": 0,
    "client": "83ae44189888a873f46f7509a87ebdb6dc785741",
    "count": 1179,
-   "crc32": 984366795,
+   "crc32": 2954627136,
    "dataVersion": null,
    "evidence": "family-derived",
    "java": "1.7.8",
@@ -1864,16 +1864,16 @@
     "dropped": 1,
     "legacyContext": 266,
     "rail": 46,
-    "shared": 218,
+    "shared": 210,
     "states": 1179
    },
-   "table": "048315b0a0428c75531696d120fdadc46b10d78a565459f2f446756a846999ec"
+   "table": "3d63023f1d86e9d2738db24470c38119ecbef9f6f7f23a14cdf42591614a3cad"
   },
   "1.7.9": {
    "assetCount": 0,
    "client": "fbbaae784b1de315a8d08a82c6c345a583fb676b",
    "count": 1179,
-   "crc32": 984366795,
+   "crc32": 2954627136,
    "dataVersion": null,
    "evidence": "family-derived",
    "java": "1.7.9",
@@ -1886,16 +1886,16 @@
     "dropped": 1,
     "legacyContext": 266,
     "rail": 46,
-    "shared": 218,
+    "shared": 210,
     "states": 1179
    },
-   "table": "048315b0a0428c75531696d120fdadc46b10d78a565459f2f446756a846999ec"
+   "table": "3d63023f1d86e9d2738db24470c38119ecbef9f6f7f23a14cdf42591614a3cad"
   },
   "1.8": {
    "assetCount": 340,
    "client": "d722504db9de2b47f46cc592b8528446272ae648",
    "count": 1404,
-   "crc32": 643584487,
+   "crc32": 2139390492,
    "dataVersion": null,
    "evidence": "family-derived",
    "java": "1.8",
@@ -1908,16 +1908,16 @@
     "dropped": 1,
     "legacyContext": 375,
     "rail": 46,
-    "shared": 318,
+    "shared": 310,
     "states": 1404
    },
-   "table": "73a0d74aa44b73e5fe511c824c174ea7d1371c90ba50613b852c3b4e18510768"
+   "table": "09688cf9464eda072341b5488c07f36a730141e7bd53baecc77328f4f7b974d0"
   },
   "1.8.1": {
    "assetCount": 340,
    "client": "6edd2a3e3d76a7602c52f319f87cf11f7720b43b",
    "count": 1404,
-   "crc32": 643584487,
+   "crc32": 2139390492,
    "dataVersion": null,
    "evidence": "family-derived",
    "java": "1.8.1",
@@ -1930,16 +1930,16 @@
     "dropped": 1,
     "legacyContext": 375,
     "rail": 46,
-    "shared": 318,
+    "shared": 310,
     "states": 1404
    },
-   "table": "73a0d74aa44b73e5fe511c824c174ea7d1371c90ba50613b852c3b4e18510768"
+   "table": "09688cf9464eda072341b5488c07f36a730141e7bd53baecc77328f4f7b974d0"
   },
   "1.8.2": {
    "assetCount": 340,
    "client": "a8e71f6c81acfa834d249579a242f5b0852075c1",
    "count": 1404,
-   "crc32": 643584487,
+   "crc32": 2139390492,
    "dataVersion": null,
    "evidence": "family-derived",
    "java": "1.8.2",
@@ -1952,16 +1952,16 @@
     "dropped": 1,
     "legacyContext": 375,
     "rail": 46,
-    "shared": 318,
+    "shared": 310,
     "states": 1404
    },
-   "table": "73a0d74aa44b73e5fe511c824c174ea7d1371c90ba50613b852c3b4e18510768"
+   "table": "09688cf9464eda072341b5488c07f36a730141e7bd53baecc77328f4f7b974d0"
   },
   "1.8.3": {
    "assetCount": 340,
    "client": "69d14463ddc22e581bc66c66ef5eb72a8b452c46",
    "count": 1404,
-   "crc32": 643584487,
+   "crc32": 2139390492,
    "dataVersion": null,
    "evidence": "family-derived",
    "java": "1.8.3",
@@ -1974,16 +1974,16 @@
     "dropped": 1,
     "legacyContext": 375,
     "rail": 46,
-    "shared": 318,
+    "shared": 310,
     "states": 1404
    },
-   "table": "73a0d74aa44b73e5fe511c824c174ea7d1371c90ba50613b852c3b4e18510768"
+   "table": "09688cf9464eda072341b5488c07f36a730141e7bd53baecc77328f4f7b974d0"
   },
   "1.8.4": {
    "assetCount": 340,
    "client": "459204fabee3fd9976a6c942b24cbd8382d02d6e",
    "count": 1404,
-   "crc32": 643584487,
+   "crc32": 2139390492,
    "dataVersion": null,
    "evidence": "family-derived",
    "java": "1.8.4",
@@ -1996,16 +1996,16 @@
     "dropped": 1,
     "legacyContext": 375,
     "rail": 46,
-    "shared": 318,
+    "shared": 310,
     "states": 1404
    },
-   "table": "73a0d74aa44b73e5fe511c824c174ea7d1371c90ba50613b852c3b4e18510768"
+   "table": "09688cf9464eda072341b5488c07f36a730141e7bd53baecc77328f4f7b974d0"
   },
   "1.8.5": {
    "assetCount": 340,
    "client": "5d39957c61d19042f8bd669a6faa99989cf37083",
    "count": 1404,
-   "crc32": 643584487,
+   "crc32": 2139390492,
    "dataVersion": null,
    "evidence": "family-derived",
    "java": "1.8.5",
@@ -2018,16 +2018,16 @@
     "dropped": 1,
     "legacyContext": 375,
     "rail": 46,
-    "shared": 318,
+    "shared": 310,
     "states": 1404
    },
-   "table": "73a0d74aa44b73e5fe511c824c174ea7d1371c90ba50613b852c3b4e18510768"
+   "table": "09688cf9464eda072341b5488c07f36a730141e7bd53baecc77328f4f7b974d0"
   },
   "1.8.6": {
    "assetCount": 340,
    "client": "faa55e34ded35089d34fe921ea83d317fc152e93",
    "count": 1404,
-   "crc32": 643584487,
+   "crc32": 2139390492,
    "dataVersion": null,
    "evidence": "family-derived",
    "java": "1.8.6",
@@ -2040,16 +2040,16 @@
     "dropped": 1,
     "legacyContext": 375,
     "rail": 46,
-    "shared": 318,
+    "shared": 310,
     "states": 1404
    },
-   "table": "73a0d74aa44b73e5fe511c824c174ea7d1371c90ba50613b852c3b4e18510768"
+   "table": "09688cf9464eda072341b5488c07f36a730141e7bd53baecc77328f4f7b974d0"
   },
   "1.8.7": {
    "assetCount": 340,
    "client": "d546a6a092060c85f1eb1d9213ff823c558b1255",
    "count": 1404,
-   "crc32": 643584487,
+   "crc32": 2139390492,
    "dataVersion": null,
    "evidence": "family-derived",
    "java": "1.8.7",
@@ -2062,16 +2062,16 @@
     "dropped": 1,
     "legacyContext": 375,
     "rail": 46,
-    "shared": 318,
+    "shared": 310,
     "states": 1404
    },
-   "table": "73a0d74aa44b73e5fe511c824c174ea7d1371c90ba50613b852c3b4e18510768"
+   "table": "09688cf9464eda072341b5488c07f36a730141e7bd53baecc77328f4f7b974d0"
   },
   "1.8.8": {
    "assetCount": 340,
    "client": "0983f08be6a4e624f5d85689d1aca869ed99c738",
    "count": 1404,
-   "crc32": 643584487,
+   "crc32": 2139390492,
    "dataVersion": null,
    "evidence": "family-derived",
    "java": "1.8.8",
@@ -2084,16 +2084,16 @@
     "dropped": 1,
     "legacyContext": 375,
     "rail": 46,
-    "shared": 318,
+    "shared": 310,
     "states": 1404
    },
-   "table": "73a0d74aa44b73e5fe511c824c174ea7d1371c90ba50613b852c3b4e18510768"
+   "table": "09688cf9464eda072341b5488c07f36a730141e7bd53baecc77328f4f7b974d0"
   },
   "1.8.9": {
    "assetCount": 340,
    "client": "3870888a6c3d349d3771a3e9d16c9bf5e076b908",
    "count": 1404,
-   "crc32": 643584487,
+   "crc32": 2139390492,
    "dataVersion": null,
    "evidence": "family-derived",
    "java": "1.8.9",
@@ -2106,16 +2106,16 @@
     "dropped": 1,
     "legacyContext": 375,
     "rail": 46,
-    "shared": 318,
+    "shared": 310,
     "states": 1404
    },
-   "table": "73a0d74aa44b73e5fe511c824c174ea7d1371c90ba50613b852c3b4e18510768"
+   "table": "09688cf9464eda072341b5488c07f36a730141e7bd53baecc77328f4f7b974d0"
   },
   "1.9": {
    "assetCount": 355,
    "client": "2f67dfe8953299440d1902f9124f0f2c3a2c940f",
    "count": 1471,
-   "crc32": 4287257457,
+   "crc32": 3268179573,
    "dataVersion": null,
    "evidence": "family-derived",
    "java": "1.9",
@@ -2129,16 +2129,16 @@
     "filtered": 4,
     "legacyContext": 383,
     "rail": 46,
-    "shared": 318,
+    "shared": 310,
     "states": 1471
    },
-   "table": "ab55b8357623811347ac506e495949630ecf808b8950dd149de9c6a749e7e652"
+   "table": "0786ee8d554d740f2a049f2268b51872ab293f29f588c71afa63070b5b3e84fa"
   },
   "1.9.1": {
    "assetCount": 355,
    "client": "9bc7f02323d90b9385c1a5dbd47fb144a3fb8835",
    "count": 1471,
-   "crc32": 4287257457,
+   "crc32": 3268179573,
    "dataVersion": null,
    "evidence": "family-derived",
    "java": "1.9.1",
@@ -2152,16 +2152,16 @@
     "filtered": 4,
     "legacyContext": 383,
     "rail": 46,
-    "shared": 318,
+    "shared": 310,
     "states": 1471
    },
-   "table": "ab55b8357623811347ac506e495949630ecf808b8950dd149de9c6a749e7e652"
+   "table": "0786ee8d554d740f2a049f2268b51872ab293f29f588c71afa63070b5b3e84fa"
   },
   "1.9.2": {
    "assetCount": 355,
    "client": "19106fd5e222dca0f2dde9f66db8384c9a7db957",
    "count": 1471,
-   "crc32": 4287257457,
+   "crc32": 3268179573,
    "dataVersion": null,
    "evidence": "family-derived",
    "java": "1.9.2",
@@ -2175,16 +2175,16 @@
     "filtered": 4,
     "legacyContext": 383,
     "rail": 46,
-    "shared": 318,
+    "shared": 310,
     "states": 1471
    },
-   "table": "ab55b8357623811347ac506e495949630ecf808b8950dd149de9c6a749e7e652"
+   "table": "0786ee8d554d740f2a049f2268b51872ab293f29f588c71afa63070b5b3e84fa"
   },
   "1.9.3": {
    "assetCount": 355,
    "client": "b6985b0d3a0520dfb6f17eeb1e8ba58ce9577061",
    "count": 1471,
-   "crc32": 4287257457,
+   "crc32": 3268179573,
    "dataVersion": null,
    "evidence": "family-derived",
    "java": "1.9.3",
@@ -2198,16 +2198,16 @@
     "filtered": 4,
     "legacyContext": 383,
     "rail": 46,
-    "shared": 318,
+    "shared": 310,
     "states": 1471
    },
-   "table": "ab55b8357623811347ac506e495949630ecf808b8950dd149de9c6a749e7e652"
+   "table": "0786ee8d554d740f2a049f2268b51872ab293f29f588c71afa63070b5b3e84fa"
   },
   "1.9.4": {
    "assetCount": 355,
    "client": "4a61c873be90bb1196d68dac7b29870408c56969",
    "count": 1471,
-   "crc32": 4287257457,
+   "crc32": 3268179573,
    "dataVersion": null,
    "evidence": "family-derived",
    "java": "1.9.4",
@@ -2221,10 +2221,10 @@
     "filtered": 4,
     "legacyContext": 383,
     "rail": 46,
-    "shared": 318,
+    "shared": 310,
     "states": 1471
    },
-   "table": "ab55b8357623811347ac506e495949630ecf808b8950dd149de9c6a749e7e652"
+   "table": "0786ee8d554d740f2a049f2268b51872ab293f29f588c71afa63070b5b3e84fa"
   },
   "26.1": {
    "assetCount": 1170,
@@ -2398,15 +2398,15 @@
  "schema": 1,
  "tableCount": 35,
  "totals": {
-  "candidate": 1231127,
+  "candidate": 1231191,
   "context_required": 1260,
   "defaultAliases": 31089,
   "dropped": 211,
   "filtered": 882,
   "legacyContext": 15054,
   "rail": 6318,
-  "shared": 293151,
-  "states": 1243994,
+  "shared": 292847,
+  "states": 1244058,
   "unmapped": 4196
  }
 }

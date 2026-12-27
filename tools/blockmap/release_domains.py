@@ -131,6 +131,14 @@ def legacy_rows(folder, version, lang, old):
     if minor == 10:
         blocks.update({213: 'magma', 214: 'nether_wart_block', 215: 'red_nether_brick',
                        216: 'bone_block', 217: 'structure_void'})
+    if minor < 2:
+        # 1.0/1.1 门的上下半都存方向和开关，只有 0x8 区分上下；不能套用后来的上半铰链位。
+        for block, name in ((64, 'oak_door'), (71, 'iron_door')):
+            for meta in range(16):
+                props = {'facing': ('east', 'south', 'west', 'north')[meta & 3],
+                         'half': 'upper' if meta & 8 else 'lower', 'hinge': 'left',
+                         'open': 'true' if meta & 4 else 'false', 'powered': 'false'}
+                yield f'{block}:{meta}', NAMESPACE + name, props, 'legacy'
     for key, source in sorted(old.items()):
         block, meta = map(int, key.split(':'))
         if block not in blocks or not numeric_allowed(minor, block, meta):
@@ -139,6 +147,14 @@ def legacy_rows(folder, version, lang, old):
             continue
         name, props = parse_state(source)
         flag = 'context' if block in CONTEXT or name.endswith('_stairs') else 'legacy'
+        if block == 149:
+            # 149 本身也能通电；方向和减法模式仍取低三位。
+            props['powered'] = 'true' if meta & 8 else 'false'
+        if block == 69:
+            # 按原版扁平化方向保留手柄姿态：X 轴向西，Z 轴向北。1.3 起才有顶挂。
+            mount = meta & 7
+            if mount in (5, 6) or (minor >= 3 and mount in (0, 7)):
+                props['facing'] = 'west' if mount in (0, 6) else 'north'
         if name.endswith('_stairs'):
             # 旧楼梯角由邻居决定。单格输入不应固定成 outer_right。
             props['shape'] = 'straight'

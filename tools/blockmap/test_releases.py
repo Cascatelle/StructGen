@@ -87,6 +87,44 @@ class ReleaseTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 b.translate(query)
 
+    def test_early_doors(self):
+        for version in ('1.0', '1.1'):
+            table = ReleaseMap(BASE, version, TARGET)
+            for block, name in ((64, 'wooden_door'), (71, 'iron_door')):
+                for meta in range(16):
+                    direction = ('south', 'west', 'north', 'east')[meta & 3]
+                    expected = (f'minecraft:{name}[door_hinge_bit=0,minecraft:cardinal_direction={direction},'
+                                f'open_bit={(meta >> 2) & 1},upper_block_bit={meta >> 3}]')
+                    self.assertEqual(table.translate(f'{block}:{meta}')['primary'], expected)
+        # 1.2 起上半部单独存储铰链，不再重复下半部的低三位。
+        later = ReleaseMap(BASE, '1.2.1', TARGET)
+        self.assertIn('door_hinge_bit=1', later.translate('64:9')['primary'])
+        self.assertEqual(later.translate('64:12')['status'], 'unknown_input')
+
+    def test_legacy_levers(self):
+        for version in ('1.0', '1.2.5', '1.3.1', '1.12.2'):
+            table = ReleaseMap(BASE, version, TARGET)
+            mounts = {5: 'up_north_south', 6: 'up_east_west'}
+            if version in ('1.3.1', '1.12.2'):
+                mounts.update({0: 'down_east_west', 7: 'down_north_south'})
+            for mount, direction in mounts.items():
+                for powered in (0, 1):
+                    key = f'69:{mount + 8 * powered}'
+                    expected = f'minecraft:lever[lever_direction={direction},open_bit={powered}]'
+                    self.assertEqual(table.translate(key)['primary'], expected, (version, key))
+
+    def test_legacy_comparators(self):
+        for version in ('1.5.1', '1.12.2'):
+            table = ReleaseMap(BASE, version, TARGET)
+            for meta in range(8):
+                direction = ('south', 'west', 'north', 'east')[meta & 3]
+                for powered in (0, 1):
+                    key = f'149:{meta + 8 * powered}'
+                    name = 'powered_comparator' if powered else 'unpowered_comparator'
+                    expected = (f'minecraft:{name}[minecraft:cardinal_direction={direction},'
+                                f'output_lit_bit={powered},output_subtract_bit={meta >> 2}]')
+                    self.assertEqual(table.translate(key)['primary'], expected, (version, key))
+
     def test_no_fallback(self):
         for v, t in [('1.14-pre1', TARGET), ('1.14', '1.26.70'), ('1.14', '../1.26.60')]:
             with self.assertRaises((FileNotFoundError, KeyError, ValueError)):
