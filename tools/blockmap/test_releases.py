@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import re
+import tempfile
 import unittest
 import zlib
 
@@ -138,6 +139,15 @@ class ReleaseTests(unittest.TestCase):
                 decode(data, TARGET)
         with self.assertRaises(ValueError):
             decode(payload, '1.26.70')
+
+    def test_json_check_tolerates_git_crlf(self):
+        from release_table import save
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'index.json'
+            path.write_bytes(b'{\r\n "ok": true\r\n}\r\n')
+            save(path, b'{\n "ok": true\n}\n', True)
+            with self.assertRaises(ValueError):
+                save(path, b'{\n "ok": false\n}\n', True)
 
 
 if __name__ == '__main__':

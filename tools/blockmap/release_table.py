@@ -60,8 +60,13 @@ def encode(values, target):
 
 
 def save(path, data, check):
-    if path.is_file() and path.read_bytes() == data:
-        return
+    if path.is_file():
+        current = path.read_bytes()
+        # Git on Windows 可能把 JSON 的 LF 检出为 CRLF；--check 不应因此失败。
+        if path.suffix == '.json':
+            current = current.replace(b'\r\n', b'\n')
+        if current == data:
+            return
     if check:
         raise ValueError(f'缺少或不一致：{path}')
     path.parent.mkdir(parents=True, exist_ok=True)
