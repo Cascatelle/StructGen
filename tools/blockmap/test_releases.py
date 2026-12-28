@@ -131,6 +131,11 @@ class ReleaseTests(unittest.TestCase):
             with self.assertRaises((FileNotFoundError, KeyError, ValueError)):
                 ReleaseMap(BASE, v, t)
 
+    def test_default_target(self):
+        doc = json.loads((BASE / 'release_targets.json').read_bytes())
+        self.assertEqual(doc.get('default'), TARGET)
+        self.assertIn(doc['default'], doc['targets'])
+
     def test_damaged_or_wrong_table(self):
         key = INDEX['profiles']['1.0']['table']
         payload = (FOLDER / 'tables' / (key + '.sgmap')).read_bytes()

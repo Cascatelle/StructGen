@@ -301,7 +301,8 @@ python tessera_export.py --out <Tessera>/versions/bedrock/1.26.20/mapping.tsv.z 
 - **目标侧**：`release_targets.json` 指向锁定的 `candidates/1.26.60.tsv.z`（SHA-256
   `4b44c3a158040ac62fec3c7817b59cda44c90912c96bf401895565d85c10b4e5`），是 Chunker 1.26.60
   的 Java 源名/属性 → Bedrock 名/状态候选。目标表头、源态唯一性、压缩数据 SHA-256 都在读取时核对。
-  这仍是候选，不是 BDS 回读；不把其他目标版本的候选移用为 1.26.60。
+  其中 `"default": "1.26.60"` 是消费者未显式指定目标时的默认档（当前唯一随库目标）；其他目标
+  必须安装自己的 `releases/<bedrock>/`，不可回退到 1.26.60。这仍是候选，不是 BDS 回读。
 
 ### 当前输出
 
