@@ -1,0 +1,282 @@
+{
+ "version": 1,
+ "note": "Chunker/1.26.20 表对 StructGen 现有族规则产出的键值做的第二证据白名单；只放行与现有转换结果逐键值相同的项，由 tools/blockmap/chunker_import.py 生成，不要手改。",
+ "source": {
+  "table": "Tessera third_party/chunker/GeneratedChunkerMappings.inc",
+  "commit": "f642f8f849bef6adfba67012f49cd8e36abf125d",
+  "bedrock": "1.26.20"
+ },
+ "blocks": {
+  "minecraft:cinnabar_brick_slab": {
+   "minecraft:vertical_half": [
+    "bottom",
+    "top"
+   ]
+  },
+  "minecraft:cinnabar_brick_stairs": {
+   "upside_down_bit": [
+    "0",
+    "1"
+   ],
+   "weirdo_direction": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ]
+  },
+  "minecraft:cinnabar_brick_wall": {
+   "wall_connection_type_east": [
+    "none",
+    "short",
+    "tall"
+   ],
+   "wall_connection_type_north": [
+    "none",
+    "short",
+    "tall"
+   ],
+   "wall_connection_type_south": [
+    "none",
+    "short",
+    "tall"
+   ],
+   "wall_connection_type_west": [
+    "none",
+    "short",
+    "tall"
+   ],
+   "wall_post_bit": [
+    "0",
+    "1"
+   ]
+  },
+  "minecraft:cinnabar_slab": {
+   "minecraft:vertical_half": [
+    "bottom",
+    "top"
+   ]
+  },
+  "minecraft:cinnabar_stairs": {
+   "upside_down_bit": [
+    "0",
+    "1"
+   ],
+   "weirdo_direction": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ]
+  },
+  "minecraft:cinnabar_wall": {
+   "wall_connection_type_east": [
+    "none",
+    "short",
+    "tall"
+   ],
+   "wall_connection_type_north": [
+    "none",
+    "short",
+    "tall"
+   ],
+   "wall_connection_type_south": [
+    "none",
+    "short",
+    "tall"
+   ],
+   "wall_connection_type_west": [
+    "none",
+    "short",
+    "tall"
+   ],
+   "wall_post_bit": [
+    "0",
+    "1"
+   ]
+  },
+  "minecraft:iron_chain": {
+   "pillar_axis": [
+    "x",
+    "y",
+    "z"
+   ]
+  },
+  "minecraft:polished_cinnabar_slab": {
+   "minecraft:vertical_half": [
+    "bottom",
+    "top"
+   ]
+  },
+  "minecraft:polished_cinnabar_stairs": {
+   "upside_down_bit": [
+    "0",
+    "1"
+   ],
+   "weirdo_direction": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ]
+  },
+  "minecraft:polished_cinnabar_wall": {
+   "wall_connection_type_east": [
+    "none",
+    "short",
+    "tall"
+   ],
+   "wall_connection_type_north": [
+    "none",
+    "short",
+    "tall"
+   ],
+   "wall_connection_type_south": [
+    "none",
+    "short",
+    "tall"
+   ],
+   "wall_connection_type_west": [
+    "none",
+    "short",
+    "tall"
+   ],
+   "wall_post_bit": [
+    "0",
+    "1"
+   ]
+  },
+  "minecraft:polished_sulfur_slab": {
+   "minecraft:vertical_half": [
+    "bottom",
+    "top"
+   ]
+  },
+  "minecraft:polished_sulfur_stairs": {
+   "upside_down_bit": [
+    "0",
+    "1"
+   ],
+   "weirdo_direction": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ]
+  },
+  "minecraft:polished_sulfur_wall": {
+   "wall_connection_type_east": [
+    "none",
+    "short",
+    "tall"
+   ],
+   "wall_connection_type_north": [
+    "none",
+    "short",
+    "tall"
+   ],
+   "wall_connection_type_south": [
+    "none",
+    "short",
+    "tall"
+   ],
+   "wall_connection_type_west": [
+    "none",
+    "short",
+    "tall"
+   ],
+   "wall_post_bit": [
+    "0",
+    "1"
+   ]
+  },
+  "minecraft:sulfur_brick_slab": {
+   "minecraft:vertical_half": [
+    "bottom",
+    "top"
+   ]
+  },
+  "minecraft:sulfur_brick_stairs": {
+   "upside_down_bit": [
+    "0",
+    "1"
+   ],
+   "weirdo_direction": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ]
+  },
+  "minecraft:sulfur_brick_wall": {
+   "wall_connection_type_east": [
+    "none",
+    "short",
+    "tall"
+   ],
+   "wall_connection_type_north": [
+    "none",
+    "short",
+    "tall"
+   ],
+   "wall_connection_type_south": [
+    "none",
+    "short",
+    "tall"
+   ],
+   "wall_connection_type_west": [
+    "none",
+    "short",
+    "tall"
+   ],
+   "wall_post_bit": [
+    "0",
+    "1"
+   ]
+  },
+  "minecraft:sulfur_slab": {
+   "minecraft:vertical_half": [
+    "bottom",
+    "top"
+   ]
+  },
+  "minecraft:sulfur_stairs": {
+   "upside_down_bit": [
+    "0",
+    "1"
+   ],
+   "weirdo_direction": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ]
+  },
+  "minecraft:sulfur_wall": {
+   "wall_connection_type_east": [
+    "none",
+    "short",
+    "tall"
+   ],
+   "wall_connection_type_north": [
+    "none",
+    "short",
+    "tall"
+   ],
+   "wall_connection_type_south": [
+    "none",
+    "short",
+    "tall"
+   ],
+   "wall_connection_type_west": [
+    "none",
+    "short",
+    "tall"
+   ],
+   "wall_post_bit": [
+    "0",
+    "1"
+   ]
+  }
+ }
+}

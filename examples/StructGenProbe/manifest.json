@@ -1,0 +1,7 @@
+{
+    "name": "StructGenProbe",
+    "entry": "StructGenProbe.dll",
+    "version": "1.4.0",
+    "type": "native",
+    "description": "StructGen 静态库接入测试：把 Debug_World 的全方块状态结构在原位上方 3 格重建（/sgtest place|clean）"
+}

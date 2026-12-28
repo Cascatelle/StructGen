@@ -57,12 +57,15 @@ src/structures/
   StructureCache.*         计划缓存
   StructureBuilders.*      内置 C++ 生成器（少数几个手写结构用）
   BlockmapPaths.*          映射表数据根的路径解析（mods/StructGen/data/blockmap）
+  ReleaseBlockMap.*        按 Java 正式版和 Bedrock 目标版本独立查询的索引
   Log.*                    日志门面（setLogSink；默认静默）
   Hash.h                   确定性哈希（与 Rupina kernel/Noise.h 逐位同源）
   BiomeIds.h               群系 id 表（与 Rupina features/Climate.h 同源，nbt_probe 对拍）
 third_party/miniz/         vendored miniz（MIT，库内编译，只留 tinfl）
+third_party/chunker/       vendored Chunker Java→Bedrock 表（MIT，仅离线证据；见 docs/MAPPING.md §11）
 tools/check_layering.py    分层检查
 tools/blockmap/            映射表的规则引擎 / 取证 / 补全 / 离线验证工具（Python）
+tests/release_map.cpp      全正式版索引、版本隔离、并发读取与铁轨实测门回归
 tools/mcworld_to_structures.py  Bedrock 世界（.mcworld）→ `.bin` 模板 + manifest（测试数据生成器）
 
 data/blockmap/             Java 到 Bedrock 的方块名称和状态映射
@@ -80,10 +83,34 @@ docs/INTEGRATION.md        静态库接入指南（xmake / 手动链接 / 运行
 （2026-11-25 从 Rupina `packs/structures` 迁入，见 `docs/MAPPING.md`）：
 
 - 数据：`data/blockmap/`（`blockmap.json` 名字、`state_families.json` 状态族、`bedrock_states.json` 实测空间、
-  `java_space.json` Java 状态空间、`j2b_states.json` 白名单、`coverage.json` 完整性矩阵）；
+  `java_space.json` Java 状态空间、`j2b_states.json` / `chunker_states.json` 白名单、`coverage.json` 完整性矩阵）；
 - 读取顺序：`STRUCTGEN_BLOCKMAP_DIR` → `mods/StructGen/data/blockmap` → 旧 `packs/structures` → `packs/structures`；
   C++ 侧统一走 `structures::blockmapDir()`，Python 侧走 `tools/blockmap/paths.py`（两边同序）；
+  数据根带 `profiles.json` 时可用 `STRUCTGEN_PROFILE` / `setBlockmapProfile` 选择 Java/Bedrock 版本档；
 - `python tools/blockmap/coverage.py` 检查规则覆盖范围；`python tools/blockmap/state_validate.py` 检查模板状态。离线检查通过不代表所有状态都能无损转换。
+
+### 按源版与目标版查询
+
+`data/blockmap/releases/1.26.60/` 提供 105 个 Java 正式版（1.0–26.4.1）的独立索引，
+共 1,275,147 个输入条目（其中 31,089 个是显式默认态别名），压缩存储为 35 个内容寻址表。
+同版注册表独立构建输入域，按目标版本查候选；不借用 1.26.20 表冒充 1.26.60。
+
+```cpp
+#include "structgen.h"   // 提供 structgen 别名，并包含全部公共接口
+#include "structures/ReleaseBlockMap.h"
+std::string error;
+auto map = structgen::ReleaseBlockMap::open(
+    "mods/StructGen/data/blockmap", "1.14", "1.26.60", error);
+if (map) {
+    auto row = map->translate("minecraft:rail[shape=north_east]");
+    // row.status / row.primary / row.extra / row.shared
+}
+```
+
+每个实例固定一对版本，不使用进程全局 `setBlockmapProfile`，装载后可跨线程只读。
+未安装的版本和未知输入不会回落到其他档。`candidate` 是目标候选，落块前仍须经过
+现有 `ObservedStates` 实测门；当前仅 92 组铁轨状态有 SG 双份 BDS 1.26.60.6 回读证据。
+来源、覆盖边界和更新步骤见 [docs/MAPPING.md](docs/MAPPING.md) §13。
 
 ## 许可
 

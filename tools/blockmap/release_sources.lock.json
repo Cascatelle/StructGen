@@ -1,0 +1,642 @@
+{
+ "1.14.1/blocks.json": {
+  "sha256": "80458ca4e57efbdb6daef11045a79c4e64c6611b61e0f051051bbceb5b011672",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.14.1-summary/blocks/data.json"
+ },
+ "1.14.1/names.json": {
+  "sha256": "786623e7587a80d7032e4b963ee04666a4e3738ec083500d6314d1e62f2253fc",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.14.1-registries/block/data.json"
+ },
+ "1.14.1/version.json": {
+  "sha256": "fe98f7a013de43f447110f1fc6df1762f49db4a860f693c1231303130c62091a",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.14.1-summary/version.json"
+ },
+ "1.14.2/blocks.json": {
+  "sha256": "80458ca4e57efbdb6daef11045a79c4e64c6611b61e0f051051bbceb5b011672",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.14.2-summary/blocks/data.json"
+ },
+ "1.14.2/names.json": {
+  "sha256": "786623e7587a80d7032e4b963ee04666a4e3738ec083500d6314d1e62f2253fc",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.14.2-registries/block/data.json"
+ },
+ "1.14.2/version.json": {
+  "sha256": "3a8cda9a294e98a18b9a01a5790c6e1be81bbd3535bbc0e0876927b460b96f17",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.14.2-summary/version.json"
+ },
+ "1.14.3/blocks.json": {
+  "sha256": "80458ca4e57efbdb6daef11045a79c4e64c6611b61e0f051051bbceb5b011672",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.14.3-summary/blocks/data.json"
+ },
+ "1.14.3/names.json": {
+  "sha256": "786623e7587a80d7032e4b963ee04666a4e3738ec083500d6314d1e62f2253fc",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.14.3-registries/block/data.json"
+ },
+ "1.14.3/version.json": {
+  "sha256": "994d6be48be2571bfce0aea324be27001abd68992aaa40e7f89b8028f7b16b9a",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.14.3-summary/version.json"
+ },
+ "1.14.4/blocks.json": {
+  "sha256": "80458ca4e57efbdb6daef11045a79c4e64c6611b61e0f051051bbceb5b011672",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.14.4-summary/blocks/data.json"
+ },
+ "1.14.4/names.json": {
+  "sha256": "786623e7587a80d7032e4b963ee04666a4e3738ec083500d6314d1e62f2253fc",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.14.4-registries/block/data.json"
+ },
+ "1.14.4/version.json": {
+  "sha256": "1607405b5a4efe2c2d4d5991706ac5885ea530b57a43b6e382b8ac7dcf4d08ff",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.14.4-summary/version.json"
+ },
+ "1.14/blocks.json": {
+  "sha256": "80458ca4e57efbdb6daef11045a79c4e64c6611b61e0f051051bbceb5b011672",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.14-summary/blocks/data.json"
+ },
+ "1.14/names.json": {
+  "sha256": "786623e7587a80d7032e4b963ee04666a4e3738ec083500d6314d1e62f2253fc",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.14-registries/block/data.json"
+ },
+ "1.14/version.json": {
+  "sha256": "1ab6dfe195f85f289a19664bb00757efaa9c2d83d1374b3c93c08502c733e4a9",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.14-summary/version.json"
+ },
+ "1.15.1/blocks.json": {
+  "sha256": "d57715e39a647874edbbdeb36ac1c96144d3385ef411a12c2d96496e94156a05",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.15.1-summary/blocks/data.json"
+ },
+ "1.15.1/names.json": {
+  "sha256": "e88eb4e580a7dff6fedeb935ec31a5a80602290876df25739e154a488118c29f",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.15.1-registries/block/data.json"
+ },
+ "1.15.1/version.json": {
+  "sha256": "5b12461e384b0a07bd6162fb28766875b49e848a0d098cd2c037c6a0b9712f49",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.15.1-summary/version.json"
+ },
+ "1.15.2/blocks.json": {
+  "sha256": "d57715e39a647874edbbdeb36ac1c96144d3385ef411a12c2d96496e94156a05",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.15.2-summary/blocks/data.json"
+ },
+ "1.15.2/names.json": {
+  "sha256": "e88eb4e580a7dff6fedeb935ec31a5a80602290876df25739e154a488118c29f",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.15.2-registries/block/data.json"
+ },
+ "1.15.2/version.json": {
+  "sha256": "ba69c07fab6fde02aa1911973c520e52a725a549d0d74ea52a8fce4a82d96a5f",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.15.2-summary/version.json"
+ },
+ "1.15/blocks.json": {
+  "sha256": "d57715e39a647874edbbdeb36ac1c96144d3385ef411a12c2d96496e94156a05",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.15-summary/blocks/data.json"
+ },
+ "1.15/names.json": {
+  "sha256": "e88eb4e580a7dff6fedeb935ec31a5a80602290876df25739e154a488118c29f",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.15-registries/block/data.json"
+ },
+ "1.15/version.json": {
+  "sha256": "b87b2ddbcf909738e2da8945e90d3ac3a4feedb8b480245b70a68989a45ff743",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.15-summary/version.json"
+ },
+ "1.16.1/blocks.json": {
+  "sha256": "991b30c12c196975b191c7721274718edc2d1d3f5ab98a68048c0023845d13b3",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.16.1-summary/blocks/data.json"
+ },
+ "1.16.1/names.json": {
+  "sha256": "8d612fa7a4f5553eebd31324933ec2d68f2bc408545c8a8fc4e735694e991368",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.16.1-registries/block/data.json"
+ },
+ "1.16.1/version.json": {
+  "sha256": "b5bea2b4c1170fe51e8b37814eb64210cfbdd033be798efa06bfcf90cfbc4e5a",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.16.1-summary/version.json"
+ },
+ "1.16.2/blocks.json": {
+  "sha256": "acdb6d01f40ba3ff5197c0bc39c9642ab79cc3edbba0e93e1ca202239ab73dc6",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.16.2-summary/blocks/data.json"
+ },
+ "1.16.2/names.json": {
+  "sha256": "8d612fa7a4f5553eebd31324933ec2d68f2bc408545c8a8fc4e735694e991368",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.16.2-registries/block/data.json"
+ },
+ "1.16.2/version.json": {
+  "sha256": "f182a1832697c9ebe990789a2b301564fb617275de33985246240b09174d5c5a",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.16.2-summary/version.json"
+ },
+ "1.16.3/blocks.json": {
+  "sha256": "acdb6d01f40ba3ff5197c0bc39c9642ab79cc3edbba0e93e1ca202239ab73dc6",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.16.3-summary/blocks/data.json"
+ },
+ "1.16.3/names.json": {
+  "sha256": "8d612fa7a4f5553eebd31324933ec2d68f2bc408545c8a8fc4e735694e991368",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.16.3-registries/block/data.json"
+ },
+ "1.16.3/version.json": {
+  "sha256": "abc3a549fa0d4815eb76ffb6f2a9c47c0a87c9f69c44b326d2da6a53a2b509f1",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.16.3-summary/version.json"
+ },
+ "1.16.4/blocks.json": {
+  "sha256": "acdb6d01f40ba3ff5197c0bc39c9642ab79cc3edbba0e93e1ca202239ab73dc6",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.16.4-summary/blocks/data.json"
+ },
+ "1.16.4/names.json": {
+  "sha256": "8d612fa7a4f5553eebd31324933ec2d68f2bc408545c8a8fc4e735694e991368",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.16.4-registries/block/data.json"
+ },
+ "1.16.4/version.json": {
+  "sha256": "7ca3872ce69d3af6ffdf7e3a22d3fce20f1f80b873a93eda1ab57eb5b69687bf",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.16.4-summary/version.json"
+ },
+ "1.16.5/blocks.json": {
+  "sha256": "acdb6d01f40ba3ff5197c0bc39c9642ab79cc3edbba0e93e1ca202239ab73dc6",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.16.5-summary/blocks/data.json"
+ },
+ "1.16.5/names.json": {
+  "sha256": "8d612fa7a4f5553eebd31324933ec2d68f2bc408545c8a8fc4e735694e991368",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.16.5-registries/block/data.json"
+ },
+ "1.16.5/version.json": {
+  "sha256": "a503b8d1c87fd293a1be05d4ab2b4b24e2de5496814ddf519a38430849c3c339",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.16.5-summary/version.json"
+ },
+ "1.16/blocks.json": {
+  "sha256": "991b30c12c196975b191c7721274718edc2d1d3f5ab98a68048c0023845d13b3",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.16-summary/blocks/data.json"
+ },
+ "1.16/names.json": {
+  "sha256": "8d612fa7a4f5553eebd31324933ec2d68f2bc408545c8a8fc4e735694e991368",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.16-registries/block/data.json"
+ },
+ "1.16/version.json": {
+  "sha256": "f4d6f90303744dc646d211078c6d156cdfb413dcdbe52a7c54c649fab341ea89",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.16-summary/version.json"
+ },
+ "1.17.1/blocks.json": {
+  "sha256": "d406121c34a2dc77e7762be10780da2542d794ce55fbff5716cacae7beff5500",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.17.1-summary/blocks/data.json"
+ },
+ "1.17.1/names.json": {
+  "sha256": "860a1cb51a68f18f9505d0c3a1302eccdb1891b485af3d0f134d74546f229650",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.17.1-registries/block/data.json"
+ },
+ "1.17.1/version.json": {
+  "sha256": "ad40d8185c835c20bdeba218f84ca6ac9f157d4d17e4f140898bb4283559d184",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.17.1-summary/version.json"
+ },
+ "1.17/blocks.json": {
+  "sha256": "d406121c34a2dc77e7762be10780da2542d794ce55fbff5716cacae7beff5500",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.17-summary/blocks/data.json"
+ },
+ "1.17/names.json": {
+  "sha256": "860a1cb51a68f18f9505d0c3a1302eccdb1891b485af3d0f134d74546f229650",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.17-registries/block/data.json"
+ },
+ "1.17/version.json": {
+  "sha256": "ca614fe4ca7e966b8749edb126fdff60526b4a747a876461cbcac26321f8b7e0",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.17-summary/version.json"
+ },
+ "1.18.1/blocks.json": {
+  "sha256": "d406121c34a2dc77e7762be10780da2542d794ce55fbff5716cacae7beff5500",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.18.1-summary/blocks/data.json"
+ },
+ "1.18.1/names.json": {
+  "sha256": "860a1cb51a68f18f9505d0c3a1302eccdb1891b485af3d0f134d74546f229650",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.18.1-registries/block/data.json"
+ },
+ "1.18.1/version.json": {
+  "sha256": "a7eccd811924d4eb5591a568d5cbe914d78d2e1c0644ed1517b66a8abc8ca606",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.18.1-summary/version.json"
+ },
+ "1.18.2/blocks.json": {
+  "sha256": "d406121c34a2dc77e7762be10780da2542d794ce55fbff5716cacae7beff5500",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.18.2-summary/blocks/data.json"
+ },
+ "1.18.2/names.json": {
+  "sha256": "860a1cb51a68f18f9505d0c3a1302eccdb1891b485af3d0f134d74546f229650",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.18.2-registries/block/data.json"
+ },
+ "1.18.2/version.json": {
+  "sha256": "38fe9f25664c21dea10b5c4ac83e82f5042c72dfa74eb3c422c68a8f174a1816",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.18.2-summary/version.json"
+ },
+ "1.18/blocks.json": {
+  "sha256": "d406121c34a2dc77e7762be10780da2542d794ce55fbff5716cacae7beff5500",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.18-summary/blocks/data.json"
+ },
+ "1.18/names.json": {
+  "sha256": "860a1cb51a68f18f9505d0c3a1302eccdb1891b485af3d0f134d74546f229650",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.18-registries/block/data.json"
+ },
+ "1.18/version.json": {
+  "sha256": "cc5be4b5b9cfb83290c60ce6d295d8f5503680d93af0e3e3c3c7d3a653f4b2f3",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.18-summary/version.json"
+ },
+ "1.19.1/blocks.json": {
+  "sha256": "c8473945fa4cdf52df7ccc88c1affb152f21ef9232085381d07986d003932c35",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.19.1-summary/blocks/data.json"
+ },
+ "1.19.1/names.json": {
+  "sha256": "809e8592484a07b9a9a7674924f7e43efb071a35bcfeff9a77700d178d89c008",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.19.1-registries/block/data.json"
+ },
+ "1.19.1/version.json": {
+  "sha256": "d10b32198bbddde37fd87407afe98a9cd8768bc2a64439c55656bfe4cbc31b05",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.19.1-summary/version.json"
+ },
+ "1.19.2/blocks.json": {
+  "sha256": "c8473945fa4cdf52df7ccc88c1affb152f21ef9232085381d07986d003932c35",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.19.2-summary/blocks/data.json"
+ },
+ "1.19.2/names.json": {
+  "sha256": "809e8592484a07b9a9a7674924f7e43efb071a35bcfeff9a77700d178d89c008",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.19.2-registries/block/data.json"
+ },
+ "1.19.2/version.json": {
+  "sha256": "71b08e8dcec6df4a9876626a0235287d0297af4518ebecf5f4b9b344f2626809",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.19.2-summary/version.json"
+ },
+ "1.19.3/blocks.json": {
+  "sha256": "72b9e74c578c77e3c57a340dba8d2497bbcf0c4f901eee22151cf0e36feb7385",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.19.3-summary/blocks/data.json"
+ },
+ "1.19.3/names.json": {
+  "sha256": "a4f5fd4bb85d509db857aedcf56daf8775be2b3738ed7e65441d83d99e72e2c8",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.19.3-registries/block/data.json"
+ },
+ "1.19.3/version.json": {
+  "sha256": "20467e83e0936fae89e6b416e1a47b829659b326811d7dddb5571035b766cac9",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.19.3-summary/version.json"
+ },
+ "1.19.4/blocks.json": {
+  "sha256": "7c99f975d0222fdc0eb7fa26f8e32bd524f8f27c3caa216bbb77b776b0f909a7",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.19.4-summary/blocks/data.json"
+ },
+ "1.19.4/names.json": {
+  "sha256": "8fe7af7d692e86b2b62d44b5131d80e899f3b0fa638d3c093f2112d05c618a80",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.19.4-registries/block/data.json"
+ },
+ "1.19.4/version.json": {
+  "sha256": "c9a0a3a6f350d75ed7a0b6fa2cc6f1ca3de5caab6a2c144a7f35803f16a71325",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.19.4-summary/version.json"
+ },
+ "1.19/blocks.json": {
+  "sha256": "c8473945fa4cdf52df7ccc88c1affb152f21ef9232085381d07986d003932c35",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.19-summary/blocks/data.json"
+ },
+ "1.19/names.json": {
+  "sha256": "809e8592484a07b9a9a7674924f7e43efb071a35bcfeff9a77700d178d89c008",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.19-registries/block/data.json"
+ },
+ "1.19/version.json": {
+  "sha256": "ef25f14a169af435de0b9a85608c2d222f866a2c4301fdd31e0b30466863832e",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.19-summary/version.json"
+ },
+ "1.20.1/blocks.json": {
+  "sha256": "06e99cc190051e09462691db3a0ce4b034f8e78d09279258978a92b98cc74c54",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.20.1-summary/blocks/data.json"
+ },
+ "1.20.1/names.json": {
+  "sha256": "d50107c462b64aeb131adc6373b14796ce108bd1d478dfae65c3fd6dfa443c9d",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.20.1-registries/block/data.json"
+ },
+ "1.20.1/version.json": {
+  "sha256": "d83f27ae93a6c1a2155d98d2b02825f029f5cc314fe12781cf476bfedba4cf49",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.20.1-summary/version.json"
+ },
+ "1.20.2/blocks.json": {
+  "sha256": "2a8c1376d3ee84b61b10f2334311be1605a1a86dedd19e7b697f865d3c257aaf",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.20.2-summary/blocks/data.json"
+ },
+ "1.20.2/names.json": {
+  "sha256": "d50107c462b64aeb131adc6373b14796ce108bd1d478dfae65c3fd6dfa443c9d",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.20.2-registries/block/data.json"
+ },
+ "1.20.2/version.json": {
+  "sha256": "aa5d4a36d6c0c8982a17fca4665335179629a14b0d6fbf6b32ec4a5831035ec8",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.20.2-summary/version.json"
+ },
+ "1.20.3/blocks.json": {
+  "sha256": "92e5d07a5b2340b913754d334d1643452455aa0e4a66101f49c636381b480d75",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.20.3-summary/blocks/data.json"
+ },
+ "1.20.3/names.json": {
+  "sha256": "5ce2daac9c99bd9443d2439d5bdcd9854296c78fbe6a5c8dababafc632a7fed2",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.20.3-registries/block/data.json"
+ },
+ "1.20.3/version.json": {
+  "sha256": "463e6f899c412bde5d4394400eb91471bdbd8cda1518e9864f26610b9948b3c9",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.20.3-summary/version.json"
+ },
+ "1.20.4/blocks.json": {
+  "sha256": "92e5d07a5b2340b913754d334d1643452455aa0e4a66101f49c636381b480d75",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.20.4-summary/blocks/data.json"
+ },
+ "1.20.4/names.json": {
+  "sha256": "5ce2daac9c99bd9443d2439d5bdcd9854296c78fbe6a5c8dababafc632a7fed2",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.20.4-registries/block/data.json"
+ },
+ "1.20.4/version.json": {
+  "sha256": "df6df661d92c5a7b024b9d3a780e1e291447c1fa464d2324bbb0b62af20d96d4",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.20.4-summary/version.json"
+ },
+ "1.20.5/blocks.json": {
+  "sha256": "6c4c0d87b27d665b5f52be4edb000a6d83c4a9b2e6c5c9c931ba695a45f8df24",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.20.5-summary/blocks/data.json"
+ },
+ "1.20.5/names.json": {
+  "sha256": "df14a277fb64c47f11b8dfbaecd743ac4b31231840651b0f73dcbf081c317d5e",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.20.5-registries/block/data.json"
+ },
+ "1.20.5/version.json": {
+  "sha256": "3a2ad044a100aac57dd1fe8a0d8ee104d21bf2e76e559d24eee1e9e4d8122977",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.20.5-summary/version.json"
+ },
+ "1.20.6/blocks.json": {
+  "sha256": "6c4c0d87b27d665b5f52be4edb000a6d83c4a9b2e6c5c9c931ba695a45f8df24",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.20.6-summary/blocks/data.json"
+ },
+ "1.20.6/names.json": {
+  "sha256": "df14a277fb64c47f11b8dfbaecd743ac4b31231840651b0f73dcbf081c317d5e",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.20.6-registries/block/data.json"
+ },
+ "1.20.6/version.json": {
+  "sha256": "ee083322590d3e8b6d1ed512d24be8e1845ee561a3273be30569c875a179e87c",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.20.6-summary/version.json"
+ },
+ "1.20/blocks.json": {
+  "sha256": "06e99cc190051e09462691db3a0ce4b034f8e78d09279258978a92b98cc74c54",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.20-summary/blocks/data.json"
+ },
+ "1.20/names.json": {
+  "sha256": "d50107c462b64aeb131adc6373b14796ce108bd1d478dfae65c3fd6dfa443c9d",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.20-registries/block/data.json"
+ },
+ "1.20/version.json": {
+  "sha256": "7a3423b651702d4603682f83d0c393adc45e22693bc4f525e4a000fb8e76f290",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.20-summary/version.json"
+ },
+ "1.21.1/blocks.json": {
+  "sha256": "6c4c0d87b27d665b5f52be4edb000a6d83c4a9b2e6c5c9c931ba695a45f8df24",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.21.1-summary/blocks/data.json"
+ },
+ "1.21.1/names.json": {
+  "sha256": "df14a277fb64c47f11b8dfbaecd743ac4b31231840651b0f73dcbf081c317d5e",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.21.1-registries/block/data.json"
+ },
+ "1.21.1/version.json": {
+  "sha256": "dc02e5b2ccde59013371dc06e4294985d27ce3c936ee2b89b7d954cd5ec4dc4e",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.21.1-summary/version.json"
+ },
+ "1.21.10/blocks.json": {
+  "sha256": "d365936ff7ed70388394f3cd4a4bf3d7ffa0414b48ba3d8e194e55f9e313d8a1",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.21.10-summary/blocks/data.json"
+ },
+ "1.21.10/names.json": {
+  "sha256": "46de533f3629d8c0d077652a82e6991c2675ddc97cb0d3e5174cd2a1c9baabc2",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.21.10-registries/block/data.json"
+ },
+ "1.21.10/version.json": {
+  "sha256": "6ec109b40f3a6102b9ce1ba0a63e73d036a40a50c6b64957a68d26af17e1a37a",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.21.10-summary/version.json"
+ },
+ "1.21.11/blocks.json": {
+  "sha256": "d365936ff7ed70388394f3cd4a4bf3d7ffa0414b48ba3d8e194e55f9e313d8a1",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.21.11-summary/blocks/data.json"
+ },
+ "1.21.11/names.json": {
+  "sha256": "46de533f3629d8c0d077652a82e6991c2675ddc97cb0d3e5174cd2a1c9baabc2",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.21.11-registries/block/data.json"
+ },
+ "1.21.11/version.json": {
+  "sha256": "be02c05f3cce0e39a4ae855c01b3dda2f572078d575f4b6b2fd824cc8a137d62",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.21.11-summary/version.json"
+ },
+ "1.21.2/blocks.json": {
+  "sha256": "d8ce8b323c0e7eef1ebc2e7f8bd73140d2391d09fcfa5f72cf9464295ee8c7f5",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.21.2-summary/blocks/data.json"
+ },
+ "1.21.2/names.json": {
+  "sha256": "310ed756b4b7fd73f6cb8b336d77243189af67680e53d8ee99c716a8e41012a8",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.21.2-registries/block/data.json"
+ },
+ "1.21.2/version.json": {
+  "sha256": "5e8eb1b3ed53b5a25a170424efde380ce9a852fa2a154a3ae207917fe5eae034",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.21.2-summary/version.json"
+ },
+ "1.21.3/blocks.json": {
+  "sha256": "d8ce8b323c0e7eef1ebc2e7f8bd73140d2391d09fcfa5f72cf9464295ee8c7f5",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.21.3-summary/blocks/data.json"
+ },
+ "1.21.3/names.json": {
+  "sha256": "310ed756b4b7fd73f6cb8b336d77243189af67680e53d8ee99c716a8e41012a8",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.21.3-registries/block/data.json"
+ },
+ "1.21.3/version.json": {
+  "sha256": "029a9d32ebd9dd93e01200db5190591bb26e3363f6b5136e67a5dc91064bcad2",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.21.3-summary/version.json"
+ },
+ "1.21.4/blocks.json": {
+  "sha256": "660409b3f6899ff3547b731972fa7df2f2c108245e396540a1f86b9108ee5d87",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.21.4-summary/blocks/data.json"
+ },
+ "1.21.4/names.json": {
+  "sha256": "93039a8af335498f34f88a81ece4985025f83cbf3c60e6561bc83ea05cafdf51",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.21.4-registries/block/data.json"
+ },
+ "1.21.4/version.json": {
+  "sha256": "68838b413fcdda3bee4cef5b42676ee5f5805b281d887a3897fb003cf844476f",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.21.4-summary/version.json"
+ },
+ "1.21.5/blocks.json": {
+  "sha256": "f2d4cd7430cc389bf3a6c3f12258888498b97c07e68d365212ddb3c2ad15d58a",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.21.5-summary/blocks/data.json"
+ },
+ "1.21.5/names.json": {
+  "sha256": "fa88512f11ac4b43c005761b61fd287b0d4f5016d5c27279a57404370ce8a0b6",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.21.5-registries/block/data.json"
+ },
+ "1.21.5/version.json": {
+  "sha256": "ca454df9a6f20ff61519b9e720a485d918ee5afaa5cb2fbb4624d3c711fd63c5",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.21.5-summary/version.json"
+ },
+ "1.21.6/blocks.json": {
+  "sha256": "dd5e4e749823f38d05feafe990481da801f539d9ca743ce6bd854d2de3b031a6",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.21.6-summary/blocks/data.json"
+ },
+ "1.21.6/names.json": {
+  "sha256": "408c1b1fd2c848995327d54d2b73def482d9f733ad7f9a93e3eec4302ab82d4c",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.21.6-registries/block/data.json"
+ },
+ "1.21.6/version.json": {
+  "sha256": "7ecac218da547b79fa78523773a9c0cdc32429ca20f011fce603d35e67cb049b",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.21.6-summary/version.json"
+ },
+ "1.21.7/blocks.json": {
+  "sha256": "dd5e4e749823f38d05feafe990481da801f539d9ca743ce6bd854d2de3b031a6",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.21.7-summary/blocks/data.json"
+ },
+ "1.21.7/names.json": {
+  "sha256": "408c1b1fd2c848995327d54d2b73def482d9f733ad7f9a93e3eec4302ab82d4c",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.21.7-registries/block/data.json"
+ },
+ "1.21.7/version.json": {
+  "sha256": "2712b09c9804c0c15065242091e391ca6a47ea54c43132b12a75c3af0ffa2fa7",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.21.7-summary/version.json"
+ },
+ "1.21.8/blocks.json": {
+  "sha256": "dd5e4e749823f38d05feafe990481da801f539d9ca743ce6bd854d2de3b031a6",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.21.8-summary/blocks/data.json"
+ },
+ "1.21.8/names.json": {
+  "sha256": "408c1b1fd2c848995327d54d2b73def482d9f733ad7f9a93e3eec4302ab82d4c",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.21.8-registries/block/data.json"
+ },
+ "1.21.8/version.json": {
+  "sha256": "d61ee329284146324ab2707dea9959eb5e20b9df7f66c54873cc9d5e68b567a4",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.21.8-summary/version.json"
+ },
+ "1.21.9/blocks.json": {
+  "sha256": "d365936ff7ed70388394f3cd4a4bf3d7ffa0414b48ba3d8e194e55f9e313d8a1",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.21.9-summary/blocks/data.json"
+ },
+ "1.21.9/names.json": {
+  "sha256": "46de533f3629d8c0d077652a82e6991c2675ddc97cb0d3e5174cd2a1c9baabc2",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.21.9-registries/block/data.json"
+ },
+ "1.21.9/version.json": {
+  "sha256": "72f9ceee0defc2c16d618a631ac8b1b9685ae9bc3b858f1f00aa5c456e23168c",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.21.9-summary/version.json"
+ },
+ "1.21/blocks.json": {
+  "sha256": "6c4c0d87b27d665b5f52be4edb000a6d83c4a9b2e6c5c9c931ba695a45f8df24",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.21-summary/blocks/data.json"
+ },
+ "1.21/names.json": {
+  "sha256": "df14a277fb64c47f11b8dfbaecd743ac4b31231840651b0f73dcbf081c317d5e",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.21-registries/block/data.json"
+ },
+ "1.21/version.json": {
+  "sha256": "5ae31bab726e61d9635d124d0cb6b7e668df1374bed8f6a2f577bb1665a8f967",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/1.21-summary/version.json"
+ },
+ "26.1.1/blocks.json": {
+  "sha256": "226acb5f23d8d467271d853cc762e4533511417c5ef46bc90ad9b4029b123b80",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/26.1.1-summary/blocks/data.json"
+ },
+ "26.1.1/names.json": {
+  "sha256": "fbcb066e95f9b78e708d17be0e063aadfb1cddc64e54ef3cf6d3f7c47950456a",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/26.1.1-registries/block/data.json"
+ },
+ "26.1.1/version.json": {
+  "sha256": "883b904fa64d7f1a8eaf291c917e14f50135063362e135201e08107142e79802",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/26.1.1-summary/version.json"
+ },
+ "26.1.2/blocks.json": {
+  "sha256": "226acb5f23d8d467271d853cc762e4533511417c5ef46bc90ad9b4029b123b80",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/26.1.2-summary/blocks/data.json"
+ },
+ "26.1.2/names.json": {
+  "sha256": "fbcb066e95f9b78e708d17be0e063aadfb1cddc64e54ef3cf6d3f7c47950456a",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/26.1.2-registries/block/data.json"
+ },
+ "26.1.2/version.json": {
+  "sha256": "6d7c0064bcce2fba19f0c97c6669d44e3f3c2768f24cfb9a932bad5837b95a3b",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/26.1.2-summary/version.json"
+ },
+ "26.1/blocks.json": {
+  "sha256": "226acb5f23d8d467271d853cc762e4533511417c5ef46bc90ad9b4029b123b80",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/26.1-summary/blocks/data.json"
+ },
+ "26.1/names.json": {
+  "sha256": "fbcb066e95f9b78e708d17be0e063aadfb1cddc64e54ef3cf6d3f7c47950456a",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/26.1-registries/block/data.json"
+ },
+ "26.1/version.json": {
+  "sha256": "861eb9b6c720c56d0a14c0924b753fe59e95dfa1bcd96b8d6f8ca95007459790",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/26.1-summary/version.json"
+ },
+ "26.2/blocks.json": {
+  "sha256": "0b1470910281d2f7ac36544672fc04befcd600c9dab1574d0636727ae6531726",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/26.2-summary/blocks/data.json"
+ },
+ "26.2/names.json": {
+  "sha256": "23f25d37b89746a5b01302ffcf88a176fff204b2762458a60c5425801ad0faf6",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/26.2-registries/block/data.json"
+ },
+ "26.2/version.json": {
+  "sha256": "f0cfeca53034a992e318e09b88ffd7b074f13d91734b6fb78b2566026d4ef6c8",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/26.2-summary/version.json"
+ },
+ "26.3/blocks.json": {
+  "sha256": "4d4f4e55cddefd0d28aa28d5b92c19b29a8fe5cc6418196e73d819f4406e9ba9",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/26.3-summary/blocks/data.json"
+ },
+ "26.3/names.json": {
+  "sha256": "f0a264dcec2a72b1e2d3a36e1dc70c73b99c04c4637b20f909b908eca8c651ae",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/26.3-registries/block/data.json"
+ },
+ "26.3/version.json": {
+  "sha256": "88bec449ce0f0d2eae011c004bd0f6f0c2487111759bf7773f5231e7257a1f67",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/26.3-summary/version.json"
+ },
+ "26.4.1/blocks.json": {
+  "sha256": "c0f27cde0fe556d2943b3b8d07fa0827b87fdefc7e470386f0bbfe45a6d5f955",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/26.4.1-summary/blocks/data.json"
+ },
+ "26.4.1/names.json": {
+  "sha256": "3cba62278545de33da2c78edd09ea5378c97adc8e63870eb94edcfddda457480",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/26.4.1-registries/block/data.json"
+ },
+ "26.4.1/version.json": {
+  "sha256": "f02bc3546ac715df472673d9e50826d2063ed44c6c4d327ab07cfa99bc79735c",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/26.4.1-summary/version.json"
+ },
+ "26.4/blocks.json": {
+  "sha256": "c0f27cde0fe556d2943b3b8d07fa0827b87fdefc7e470386f0bbfe45a6d5f955",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/26.4-summary/blocks/data.json"
+ },
+ "26.4/names.json": {
+  "sha256": "3cba62278545de33da2c78edd09ea5378c97adc8e63870eb94edcfddda457480",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/26.4-registries/block/data.json"
+ },
+ "26.4/version.json": {
+  "sha256": "49a571d29d1498b55f5d81f707ffce155f8ea1454392d17613ea12d9bad1b2af",
+  "url": "https://raw.githubusercontent.com/misode/mcmeta/26.4-summary/version.json"
+ },
+ "pc/1.10.json": {
+  "sha256": "77c4dbb98b10990fc85694f0930e559781d83ebad4afd28b39125de33aa0f151",
+  "url": "https://raw.githubusercontent.com/PrismarineJS/minecraft-data/0472b895985a7be903a86dfd8ce814c1edb8d8d2/data/pc/1.10/blocks.json"
+ },
+ "pc/1.11.json": {
+  "sha256": "04fabb49b78865376344d5dc0ae3eaa162730512899b4b1f0cdd9bc762390916",
+  "url": "https://raw.githubusercontent.com/PrismarineJS/minecraft-data/0472b895985a7be903a86dfd8ce814c1edb8d8d2/data/pc/1.11/blocks.json"
+ },
+ "pc/1.12.json": {
+  "sha256": "9a23d082284b0243c96d1467cbe8cbca8dead11df1145f82148ae0580f82a659",
+  "url": "https://raw.githubusercontent.com/PrismarineJS/minecraft-data/0472b895985a7be903a86dfd8ce814c1edb8d8d2/data/pc/1.12/blocks.json"
+ },
+ "pc/1.13.2.json": {
+  "sha256": "8b963379dd5b556d8764ea1802190098cc4e5ef25c7f7612f6b96f77bb36c6c9",
+  "url": "https://raw.githubusercontent.com/PrismarineJS/minecraft-data/0472b895985a7be903a86dfd8ce814c1edb8d8d2/data/pc/1.13.2/blocks.json"
+ },
+ "pc/1.13.json": {
+  "sha256": "fa230d4a5946b303eea17616417757de6cee5c3c7c0e952f5feb0dabe93e020f",
+  "url": "https://raw.githubusercontent.com/PrismarineJS/minecraft-data/0472b895985a7be903a86dfd8ce814c1edb8d8d2/data/pc/1.13/blocks.json"
+ },
+ "pc/1.7.json": {
+  "sha256": "5c04b57137e8ce961b0a9430177e257aced57c5d38c24778d685cd7df21c8d83",
+  "url": "https://raw.githubusercontent.com/PrismarineJS/minecraft-data/0472b895985a7be903a86dfd8ce814c1edb8d8d2/data/pc/1.7/blocks.json"
+ },
+ "pc/1.8.json": {
+  "sha256": "efc19622bb57292685d199bb341cae8c6bf82f1c700b157755c4a4edf9202aa0",
+  "url": "https://raw.githubusercontent.com/PrismarineJS/minecraft-data/0472b895985a7be903a86dfd8ce814c1edb8d8d2/data/pc/1.8/blocks.json"
+ },
+ "pc/1.9.json": {
+  "sha256": "77c4dbb98b10990fc85694f0930e559781d83ebad4afd28b39125de33aa0f151",
+  "url": "https://raw.githubusercontent.com/PrismarineJS/minecraft-data/0472b895985a7be903a86dfd8ce814c1edb8d8d2/data/pc/1.9/blocks.json"
+ },
+ "pc/legacy.json": {
+  "sha256": "0d7aec9a3107a62e322f8839ea2b96d24e2945c461c7aa29c6a77f854609a2e9",
+  "url": "https://raw.githubusercontent.com/PrismarineJS/minecraft-data/0472b895985a7be903a86dfd8ce814c1edb8d8d2/data/pc/common/legacy.json"
+ },
+ "pc/protocol.json": {
+  "sha256": "d140d92be9b9f0d75094cb3f544053f165a67c15cc35e45da910195cd8badd59",
+  "url": "https://raw.githubusercontent.com/PrismarineJS/minecraft-data/0472b895985a7be903a86dfd8ce814c1edb8d8d2/data/pc/common/protocolVersions.json"
+ }
+}

@@ -97,6 +97,8 @@ struct StructureSpec {
     // nullptr = 这条结构自成一个集合（catalog.json 里的自建结构就是这个情形）。
     uint64_t const* setBiomeMasks = nullptr;
     int32_t const*  setWeights    = nullptr;
+    char const* spawnOverrides = nullptr;  // 仅数据，生命周期与 name 相同
+    uint32_t spawnOverrideCount = 0;
 };
 
 // 该群系是否允许本结构（原版 Structure.biomes().contains(biome)）。

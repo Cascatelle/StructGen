@@ -6,6 +6,7 @@
 #include "structures/BiomeIds.h"
 #include "structures/BlockMap.h"
 #include "structures/BlockmapPaths.h"
+#include "structures/ReleaseBlockMap.h"
 #include "structures/Log.h"
 #include "structures/ObservedStates.h"
 #include "structures/StructureCache.h"

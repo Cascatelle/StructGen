@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""McSTools `bedrock_blocks_j2b.json` 的适配层（Java 状态 → Bedrock 1.26.60 状态值）。
+"""转换期第二证据的适配层（McSTools j2b 表；Chunker 白名单另由 `blockmap_rules.py` 合并）。
+
+McSTools `bedrock_blocks_j2b.json` 的适配层（Java 状态 → Bedrock 1.26.60 状态值）。
 
 ## 分工（2026-11-23 拍板）
 
@@ -183,8 +185,8 @@ def write_allowlist(report, out, model):
     for name, key, value in report.get('j2bPairs', ()):
         allow.setdefault(name, {}).setdefault(key, set()).add(value)
     doc = {'version': 1,
-           'note': 'tools/nbt2pack.py 生成的 j2b 白名单：这些 (方块, 键, 值) 由 McSTools j2b 表确认，'
-                   '运行期实测门按它放行；不是 observed，不要手改。',
+           'note': 'tools/nbt2pack.py 生成的第二证据白名单：这些 (方块, 键, 值) 由 McSTools j2b 表'
+                   '或 Chunker/1.26.20 表确认，运行期实测门按它放行；不是 observed，不要手改。',
            'blocks': {name: {key: sorted(values) for key, values in sorted(keys.items())}
                       for name, keys in sorted(allow.items())}}
     with open(os.path.join(out, 'j2b_states.json'), 'w', encoding='utf-8', newline='\n') as fh:

@@ -1,0 +1,104 @@
+{
+ "1.21.10": {
+  "minecraft:test_block": 4,
+  "minecraft:test_instance_block": 1
+ },
+ "1.21.11": {
+  "minecraft:test_block": 4,
+  "minecraft:test_instance_block": 1
+ },
+ "1.21.5": {
+  "minecraft:test_block": 4,
+  "minecraft:test_instance_block": 1
+ },
+ "1.21.6": {
+  "minecraft:test_block": 4,
+  "minecraft:test_instance_block": 1
+ },
+ "1.21.7": {
+  "minecraft:test_block": 4,
+  "minecraft:test_instance_block": 1
+ },
+ "1.21.8": {
+  "minecraft:test_block": 4,
+  "minecraft:test_instance_block": 1
+ },
+ "1.21.9": {
+  "minecraft:test_block": 4,
+  "minecraft:test_instance_block": 1
+ },
+ "26.1": {
+  "minecraft:test_block": 4,
+  "minecraft:test_instance_block": 1
+ },
+ "26.1.1": {
+  "minecraft:test_block": 4,
+  "minecraft:test_instance_block": 1
+ },
+ "26.1.2": {
+  "minecraft:test_block": 4,
+  "minecraft:test_instance_block": 1
+ },
+ "26.2": {
+  "minecraft:test_block": 4,
+  "minecraft:test_instance_block": 1
+ },
+ "26.3": {
+  "minecraft:test_block": 4,
+  "minecraft:test_instance_block": 1
+ },
+ "26.4": {
+  "minecraft:brittle_ice": 4,
+  "minecraft:calcite_pillar": 3,
+  "minecraft:calcite_slab": 6,
+  "minecraft:calcite_stairs": 80,
+  "minecraft:calcite_wall": 324,
+  "minecraft:chiseled_packed_ice": 1,
+  "minecraft:chiseled_soulshale": 1,
+  "minecraft:packed_ice_brick_slab": 6,
+  "minecraft:packed_ice_brick_stairs": 80,
+  "minecraft:packed_ice_brick_wall": 324,
+  "minecraft:packed_ice_bricks": 1,
+  "minecraft:polished_calcite": 1,
+  "minecraft:polished_calcite_brick_slab": 6,
+  "minecraft:polished_calcite_brick_stairs": 80,
+  "minecraft:polished_calcite_brick_wall": 324,
+  "minecraft:polished_calcite_bricks": 1,
+  "minecraft:polished_calcite_slab": 6,
+  "minecraft:polished_calcite_stairs": 80,
+  "minecraft:polished_calcite_wall": 324,
+  "minecraft:snow_brick_slab": 6,
+  "minecraft:snow_brick_stairs": 80,
+  "minecraft:snow_brick_wall": 324,
+  "minecraft:snow_bricks": 1,
+  "minecraft:test_block": 4,
+  "minecraft:test_instance_block": 1
+ },
+ "26.4.1": {
+  "minecraft:brittle_ice": 4,
+  "minecraft:calcite_pillar": 3,
+  "minecraft:calcite_slab": 6,
+  "minecraft:calcite_stairs": 80,
+  "minecraft:calcite_wall": 324,
+  "minecraft:chiseled_packed_ice": 1,
+  "minecraft:chiseled_soulshale": 1,
+  "minecraft:packed_ice_brick_slab": 6,
+  "minecraft:packed_ice_brick_stairs": 80,
+  "minecraft:packed_ice_brick_wall": 324,
+  "minecraft:packed_ice_bricks": 1,
+  "minecraft:polished_calcite": 1,
+  "minecraft:polished_calcite_brick_slab": 6,
+  "minecraft:polished_calcite_brick_stairs": 80,
+  "minecraft:polished_calcite_brick_wall": 324,
+  "minecraft:polished_calcite_bricks": 1,
+  "minecraft:polished_calcite_slab": 6,
+  "minecraft:polished_calcite_stairs": 80,
+  "minecraft:polished_calcite_wall": 324,
+  "minecraft:snow_brick_slab": 6,
+  "minecraft:snow_brick_stairs": 80,
+  "minecraft:snow_brick_wall": 324,
+  "minecraft:snow_bricks": 1,
+  "minecraft:test_block": 4,
+  "minecraft:test_instance_block": 1
+ }
+}

@@ -4,12 +4,21 @@
  "sources": {
   "world": "worlds/RupinaTec/db → tools/world_palette.py（BDS 1.26.60 写库结果，166 个方块）",
   "exe": "../../bedrock_server_mod.exe",
-  "template": ".testserver/behavior_packs/vanilla*/structures/**.nbt（Java 格式，只作名字证据）"
+  "template": ".testserver/behavior_packs/vanilla*/structures/**.nbt（Java 格式，只作名字证据）",
+  "railProbe": {
+   "target": "1.26.60.6",
+   "verifiedPairs": 92,
+   "sha256": {
+    "java-runtime.tsv": "a7dc5130d51a8741e4f6532e9acda08c6f529b0679a1b9d8886e66ec01bd6b95",
+    "bedrock-runtime.tsv": "e11d5f4465566325637f7eac6245f0b8c5e610ce9d3caab2453bd0828d5f05d8",
+    "data/java-preview/crosswalk.tsv": "95bb7ff2b8d69653160861f0430e6fafe5b149be632b35009360d7503f251731"
+   }
+  }
  },
  "stats": {
-  "blockNames": 461,
-  "withStates": 211,
-  "stateKeys": 56,
+  "blockNames": 464,
+  "withStates": 215,
+  "stateKeys": 58,
   "worldObserved": 171,
   "exeNames": 4433,
   "templateNames": 458,
@@ -1558,6 +1567,109 @@
      }
     }
    }
+  },
+  "rail": {
+   "match": [
+    "rail"
+   ],
+   "schema": {
+    "rail_direction": {
+     "type": "int",
+     "domain": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+     ],
+     "closed": true,
+     "source": "family:probe-1.26.60.6"
+    }
+   },
+   "java": {
+    "shape": {
+     "to": "rail_direction",
+     "type": "int",
+     "map": {
+      "north_south": 0,
+      "east_west": 1,
+      "ascending_east": 2,
+      "ascending_west": 3,
+      "ascending_north": 4,
+      "ascending_south": 5,
+      "south_east": 6,
+      "south_west": 7,
+      "north_west": 8,
+      "north_east": 9
+     }
+    },
+    "waterlogged": {
+     "drop": true
+    }
+   },
+   "evidence": "probe-1.26.60.6：RailDirection 与双展台 92 组写入及延后回读交集；水层独立。"
+  },
+  "rail_powered": {
+   "match": [
+    "powered_rail",
+    "detector_rail",
+    "activator_rail"
+   ],
+   "schema": {
+    "rail_direction": {
+     "type": "int",
+     "domain": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+     ],
+     "closed": true,
+     "source": "family:probe-1.26.60.6"
+    },
+    "rail_data_bit": {
+     "type": "bool",
+     "domain": [
+      "0",
+      "1"
+     ],
+     "closed": true,
+     "source": "family:probe-1.26.60.6"
+    }
+   },
+   "java": {
+    "shape": {
+     "to": "rail_direction",
+     "type": "int",
+     "map": {
+      "north_south": 0,
+      "east_west": 1,
+      "ascending_east": 2,
+      "ascending_west": 3,
+      "ascending_north": 4,
+      "ascending_south": 5
+     }
+    },
+    "waterlogged": {
+     "drop": true
+    },
+    "powered": {
+     "to": "rail_data_bit",
+     "type": "bool",
+     "map": {
+      "false": 0,
+      "true": 1
+     }
+    }
+   },
+   "evidence": "probe-1.26.60.6：RailDirection 与双展台 92 组写入及延后回读交集；水层独立。"
   }
  },
  "blocks": {
@@ -1893,6 +2005,46 @@
    },
    "nameSource": "world",
    "family": "log"
+  },
+  "minecraft:activator_rail": {
+   "states": {
+    "rail_direction": {
+     "type": "int",
+     "domain": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+     ],
+     "closed": true,
+     "source": "probe-1.26.60.6",
+     "observed": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+     ]
+    },
+    "rail_data_bit": {
+     "type": "bool",
+     "domain": [
+      "0",
+      "1"
+     ],
+     "closed": true,
+     "source": "probe-1.26.60.6",
+     "observed": [
+      "0",
+      "1"
+     ]
+    }
+   },
+   "nameSource": "probe-1.26.60.6",
+   "family": "rail_powered"
   },
   "minecraft:air": {
    "states": {},
@@ -3833,6 +3985,46 @@
    "nameSource": "world",
    "family": null
   },
+  "minecraft:detector_rail": {
+   "states": {
+    "rail_direction": {
+     "type": "int",
+     "domain": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+     ],
+     "closed": true,
+     "source": "probe-1.26.60.6",
+     "observed": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+     ]
+    },
+    "rail_data_bit": {
+     "type": "bool",
+     "domain": [
+      "0",
+      "1"
+     ],
+     "closed": true,
+     "source": "probe-1.26.60.6",
+     "observed": [
+      "0",
+      "1"
+     ]
+    }
+   },
+   "nameSource": "probe-1.26.60.6",
+   "family": "rail_powered"
+  },
   "minecraft:diamond_block": {
    "states": {},
    "nameSource": "exe",
@@ -4262,6 +4454,46 @@
    "states": {},
    "nameSource": "world",
    "family": null
+  },
+  "minecraft:golden_rail": {
+   "states": {
+    "rail_direction": {
+     "type": "int",
+     "domain": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+     ],
+     "closed": true,
+     "source": "probe-1.26.60.6",
+     "observed": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+     ]
+    },
+    "rail_data_bit": {
+     "type": "bool",
+     "domain": [
+      "0",
+      "1"
+     ],
+     "closed": true,
+     "source": "probe-1.26.60.6",
+     "observed": [
+      "0",
+      "1"
+     ]
+    }
+   },
+   "nameSource": "probe-1.26.60.6",
+   "family": "rail_powered"
   },
   "minecraft:granite": {
    "states": {},
@@ -6543,9 +6775,39 @@
    "family": null
   },
   "minecraft:rail": {
-   "states": {},
-   "nameSource": "bin",
-   "family": null
+   "states": {
+    "rail_direction": {
+     "type": "int",
+     "domain": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+     ],
+     "closed": true,
+     "source": "probe-1.26.60.6",
+     "observed": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+     ]
+    }
+   },
+   "nameSource": "probe-1.26.60.6",
+   "family": "rail"
   },
   "minecraft:red_candle": {
    "states": {

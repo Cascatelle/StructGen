@@ -169,6 +169,10 @@ bool parseJavaStructure(PackCtx& ctx, Json const& root, std::string const& rel, 
                      "height"});
     std::string pool;
     if (tryString(root, "start_pool", pool, why) && !pool.empty()) out.templatePath = pool;
+    if (auto const* overrides = child(root, "spawn_overrides"); overrides && overrides->is_object()) {
+        out.spawnOverrides = overrides->dump();
+        out.spawnOverrideCount = uint32_t(overrides->size());
+    }
     readStartHeight(ctx, root, rel, out);
     readProjection(ctx, root, rel, out);
     logDebug("[struct] Java 结构 | 文件={} 族={} 池={}", rel, type, out.templatePath);

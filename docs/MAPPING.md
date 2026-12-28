@@ -43,7 +43,9 @@ mods/StructGen/
     java_space.json        生成：Java 状态空间（jar 的 blockstates/*.json 提取）
     bedrock_brarchive.json 生成：1.26.50 官方 blocks.brarchive 摘要（名字/block_id/双半砖配对）
     j2b_states.json        生成：转换期写出的 j2b 白名单（运行期第二证据源）
+    chunker_states.json    生成：Tessera/Chunker 表确认的键值白名单（离线第二证据；见 §11）
     coverage.json          生成：完整性矩阵（名字/键逐项归属，见 §6）
+    profiles.json          版本档清单（Java 源版本 / Bedrock 目标版本；默认档指向数据根）
   tools/blockmap/
     blockmap_rules.py      规则引擎（Python 侧唯一实现，与 C++ BlockMap 逐条同源）
     j2b_adapter.py         McSTools j2b 表适配（名字我们自己的，只用值）
@@ -56,6 +58,9 @@ mods/StructGen/
     coverage.py            完整性矩阵（I1/I2/I5）+ 缺口清单
     state_validate.py      离线验证 `.bin` 里的每个状态值
     state_audit.py         对抗审计：每条规则的证据等级
+    chunker_adapter.py     Tessera/Chunker 映射表读取器（.inc / TSV）
+    chunker_import.py      只新增地接入 Chunker 名字与状态证据（--write / --check）
+    tessera_export.py      把 SG 的 Chunker 表导出为 Tessera 的 bedrock/<target>/mapping
     gen_family_observed.py 把逐方块实测并集写回族规则（生成，不许手填）
     paths.py               路径解析（数据根 / 模板 packs 根 / 证据源）
 ```
@@ -71,6 +76,11 @@ mods/StructGen/
 
 C++ 侧多给两个相对候选（`../StructGen/data/blockmap`、`../../mods/StructGen/data/blockmap`），
 因为 Rupina 的离线探针习惯在 `mods/Rupina` 下跑。
+
+**版本档（`profiles.json`）**：把 Java 源版本 / Bedrock 目标版本拆成两轴；每档的 `root` 指向
+自己的目录（默认档 `26.1.2-1.26.60` 指向数据根本身，旧布局兼容）。`STRUCTGEN_PROFILE`（或
+C++ `setBlockmapProfile`）选档；Python 工具对显式档缺失报错，运行期 C++ 记日志后回退默认档。
+新增档放 `profiles/<java>-<bedrock>/`，不改旧档数据。
 
 ## 3. 消费者契约
 
@@ -92,6 +102,7 @@ C++ 与 Python 的规则**逐条同源**：改 `blockmap_rules.py` 必须同改 
 | **exe** | `bedrock_state_space.py --exe`（NUL 串表） | 名字/枚举 token **存在性** | 名字↔状态的关联；**串表不全**（连 `stone` / `torch` 都不在），不在表里不构成反证 |
 | **brarchive** | `brarchive.py`（1.26.50 官方 `blocks.brarchive`） | 方块 identifier、block_id、archetype（双半砖配对、楼梯 base_block） | 状态键的完整值域 |
 | **j2b** | `j2b_adapter.py`（McSTools 表，仓库外） | 1.20 词表下 Java 状态 → Bedrock 状态的**值** | 名字（1.20 已拆分的词表）与 1.21+ 新方块 |
+| **chunker** | `chunker_adapter.py`（Tessera 里的 Chunker 表，MIT，目标 1.26.20） | 1.26.20 词表下 Java 状态 → Bedrock 名字/状态的**值** | 1.26.60 新方块与旧词表（只能逐项核对后当证据，见 §11） |
 | **java** | `java_space.py`（Java jar `assets/minecraft/blockstates/*.json`） | Java 侧**完整状态键与值域**（转换器输入长什么样） | Bedrock 侧任何东西 |
 
 关键反证（沿用 D44）：BDS 的 `tryGetFromRegistry(name, states)` 对不认识的键**宽容** ——
@@ -100,7 +111,7 @@ C++ 与 Python 的规则**逐条同源**：改 `blockmap_rules.py` 必须同改 
 
 ## 5. 规则优先级（固定，与 D44 一致）
 
-1. `blockmap.json` 的 `nameMap`：Java 名 → Bedrock 名（`[name, source]`，source ∈ `world|brarchive|exe|j2b|known|schema|doc`）；
+1. `blockmap.json` 的 `nameMap`：Java 名 → Bedrock 名（`[name, source]`，source ∈ `world|brarchive|exe|j2b|chunker|known|schema|doc`）；
 2. `state_families.json` 的 `nameOverrides`：名字随状态变（`*_slab[type=double]` → `*_double_slab`）；
 3. `state_families.json` 的 `families[].match`：按名字后缀匹配族，`java` 一条规则表达 `to`/`type`/`map`/`drop`；
 4. `blockmap.json` 的 `states`：老式单方块规则（族规则优先）；
@@ -145,6 +156,10 @@ python complete_keys.py --write
 python coverage.py                       # 写 data/blockmap/coverage.json，打印缺口
 python state_validate.py                 # 默认校验 mods/Rupina/packs/structures 的 .bin
 python gen_family_observed.py            # 生成字段，幂等
+python chunker_adapter.py --audit
+python chunker_import.py --write
+python chunker_import.py --check
+python tessera_export.py --out <Tessera>/versions/bedrock/1.26.20/mapping.tsv.z --profile .../profile.json
 ```
 
 各工具的 `--check`（幂等检查）：`java_space.py --check`、`brarchive.py --check`、`complete_names.py --check`、
@@ -197,3 +212,173 @@ Rupina 侧改动（只动加载入口）：`StructGen` 新增 `structures::block
 **风险单列**（不算失败）：`coverage.json.namesWithout126Evidence` = 5（`bush` / `cocoa` / `sculk` / `tuff` / `cave_air`）。
 
 完整证据：`mods/Rupina/docs/evidence/2026-11-25-mapping-to-structgen.md`。
+
+## 11. Tessera / Chunker 表接入（2026-12-23）
+
+本库 `third_party/chunker/GeneratedChunkerMappings.inc` 取自 Tessera 1.2.0：Chunker（MIT）的
+Java→Bedrock 表，共 34,459 行 / 1,199 个 Java 名 / 1,169 个 Bedrock 目标名，目标版本
+**1.26.20**。它可以作为证据源，但不能整体替换本表：
+
+- **名字**：124 个 Java 名的 1.26.20 目标名与 1.26.60 不同（例如 `note_block→noteblock`、
+  `cobblestone_stairs→stone_stairs`、`repeater→powered_repeater`），整表导入会回退旧词表；
+- **状态**：34,450 个 Java 状态里 18,834 个与当前族/全局规则（实测门之前）产出不同，且 1.26.20 的旧状态键
+  不能直接写到 1.26.60；
+- **许可**：Chunker 表是 MIT，可作数据来源；Tessera 自身代码是 LGPL-3.0，不复制进 MIT 的 StructGen。
+
+实际接入只做两件事，均由 `tools/blockmap/chunker_import.py` 生成、可 `--check` 幂等核对：
+
+1. **只新增名字**：`nameMap` 追加 33 条（27 条 cinnabar/sulfur 族、1 条
+   `potted_poplar_sapling→flower_pot`、5 条旧 Java 别名 `chain/grass/grass_path/sign/wall_sign`），
+   目标名必须在 1.26.60 的 world / brarchive / exe 至少一处出现；
+2. **只确认已有键值**：`chunker_states.json` 记 19 个方块 / 135 个 `(键, 值)`，要求 Chunker 的目标
+   值与当前族规则**产出的同一个键值**一致才放行；`blockmap_rules.py` 把它和 j2b 一样当作
+   第二证据（报告里仍计入 `result['j2b']`，转换器写进 `j2b_states.json`，运行期不需要新代码）。
+
+### 仍保留的缺口（不由 Chunker 解决）
+
+- cinnabar/sulfur 楼梯的 `minecraft:corner` 不在 Chunker 表里（它按形状折叠了楼梯），所以
+  目前只写 `weirdo_direction` + `upside_down_bit`，形状盖默认值；
+- `potent_sulfur_state` 在 Chunker 1.26.20 的目标状态里没有，仍按「无状态」输出；
+- `java_space.json` 仍基于 26.1.2 的 jar（1,170 个 Java 方块）；这次新增的 33 个名字在
+  `java_space` 之外，不计入 I1 的 1,170 口径。更新到 26.3 jar 会新增 118 个名字和
+  `part` / `rotation` 两个全局键，需另做一轮（`debug26-*` 表已有部分目标，状态证据分级
+  按 §1 的展台规则处理）。
+
+### 证据与验收
+
+| 检查 | 结果 |
+|---|---|
+| `chunker_adapter.py --audit` | 1,199 Java 名 / 34,450 状态 / 1,169 目标名，`bedrock=1.26.20` |
+| `chunker_import.py --check` | 已接入名字 33 条、白名单 19 方块 / 135 键值，幂等 |
+| `coverage.py` / `complete_names.py --check` | 1,170 口径不变，缺口 0 |
+| `state_validate.py` | 1,202 个 `.bin` 的 14,811 个状态值：实测 2,197 + j2b 12,614，未验证 0 |
+| `check_layering.py` / `test_java_rail_lamp_rules.py` | 通过 |
+
+## 12. Tessera 版本映射的归属（2026-12-23 修正）
+
+Tessera 不再持有 Chunker 表的源头；它的 `versions/bedrock/<target>/mapping.tsv.z` 是
+StructGen 的导出产物，由 `tools/blockmap/tessera_export.py` 从本库
+`third_party/chunker/GeneratedChunkerMappings.inc` 生成：
+
+```text
+python tessera_export.py --out <Tessera>/versions/bedrock/1.26.20/mapping.tsv.z \
+    --profile <Tessera>/versions/bedrock/1.26.20/profile.json
+```
+
+- 导出器核对表头 `Target Bedrock version`，拒绝把 1.26.20 表标成 1.26.60；
+- Tessera 只消费生成的 profile（运行时按 Bedrock 目标选表）；
+- Java 包格式/`pack_format` 仍是 Tessera 的 Java 轴，不在这个导出器里；
+- 1.26.60 候选表已锁定在 `data/blockmap/candidates/1.26.60.tsv.z`，由 Tessera 1.3.1 的
+  Chunker 1.26.60 表（MIT，提交 `2014cb74f8bcf8376df0141b9d88a2552d21ad3a`）派生；
+  Tessera 仍可显式复用旧 1.26.20 profile，不能把旧表标成 1.26.60。
+
+## 13. 全正式版翻译索引与维护流程（2026-12-27）
+
+### 来源和实际边界
+
+- 使用 PCL2 CE 2.10.5 x64（`D:\m3\PCL2_CE_x64.exe`，SHA-256
+  `493ead8f8b0135a7f8abb31be385c075167c0e0aa93effdf7cd0f37a9824ff49`）的公开单文件下载入口，
+  从 Mojang 官方清单 `version_manifest_v2.json`（SHA-256
+  `c0109981c28bc3dca2790ebd751521c88d773b998c581f1288fe9ecb1cc093c5`）收集
+  **105 个 `type=release`**，范围 Java 1.0 到 26.4.1。原版 JAR 和版本 JSON 放在仓库外
+  `artifacts/SG-Java-Vanilla/`，每份校验 Mojang 清单 SHA-1 与大小：105/105，共 1,653,980,281 字节
+  （约 1.54 GiB）。另有 160 份锁定参考 JSON（每个现代版本一份 `version.json`、状态域 `blocks.json`、
+  方块注册名 `names.json`，以及 1.7–1.13.2 旧数字表），参考文件不进入运行时目录。
+- 输入域分三段：
+  - **1.14–26.4.1（50 个版本）**：现代官方/社区镜像注册表摘要（`misode/mcmeta` `*-summary` 与
+    `*-registries/block`）给出名称及完整属性域，逐版与本版 JAR 的 `version.json` / 方块状态资源
+    交叉核对；没有状态域的方块仍保留，不因摘要省略而丢弃。
+  - **1.13、1.13.1、1.13.2（3 个版本）**：`PrismarineJS/minecraft-data`（固定修订
+    `0472b895985a7be903a86dfd8ce814c1edb8d8d2`）的 1.13 / 1.13.2 状态表，按布尔/整数/枚举展开；
+    1.13.1 与 1.13.2 的死珊瑚单独核对，不能沿用 1.13 列表。
+  - **1.0–1.12.2（52 个版本）**：没有逐补丁完整注册表。输入是 `pc/common/legacy.json` 的
+    `id:meta` → 1.12 扁平名称，再用对应 1.7/1.8/1.9/1.10/1.11/1.12 的 `blocks.json` 和原版 JAR
+    语言键限制；1.0–1.6.4 另外按已知新增/重用编号、门位语义和 1.7 属性阈值保守筛选。
+    这些是 **family/early-derived 候选**，不是逐补丁精确注册表；没有把握的旧编号/位不产出。
+    旧楼梯的邻居角位、1.2 起的门、告示牌、床等依赖邻块的组合标为 `context`，楼梯固定为直形候选。
+    1.0/1.1 木门和铁门的两半各自存放方向和开关，按完整的 16 种元数据单独解码。
+    拉杆按地面和顶挂（1.3 起）的实际轴向转换；比较器 149 的通电位取自 `meta & 8`。
+- **目标侧**：`release_targets.json` 指向锁定的 `candidates/1.26.60.tsv.z`（SHA-256
+  `4b44c3a158040ac62fec3c7817b59cda44c90912c96bf401895565d85c10b4e5`），是 Chunker 1.26.60
+  的 Java 源名/属性 → Bedrock 名/状态候选。目标表头、源态唯一性、压缩数据 SHA-256 都在读取时核对。
+  其中 `"default": "1.26.60"` 是消费者未显式指定目标时的默认档（当前唯一随库目标）；其他目标
+  必须安装自己的 `releases/<bedrock>/`，不可回退到 1.26.60。这仍是候选，不是 BDS 回读。
+
+### 当前输出
+
+`release_table.py` 生成的 `data/blockmap/releases/1.26.60/`：
+
+- `index.json`：105 个 Java 正式版档，每个有源态域类型、原版客户端哈希、输入条数、统计、内容寻址表名和 CRC32；
+- `tables/*.sgmap`：35 个物理表（多个版本源态相同时去重），合计 4,140,291 字节；
+- `missing.json`：有未映射输入的 14 个版本及方块名/输入条数。
+
+105 个档共 **1,275,147 行**：1,244,058 个实际源态加 31,089 个显式默认态别名。按状态标签：
+
+| 标签 | 条数 | 含义 |
+|---|---:|---|
+| `candidate` | 1,231,191 | 目标候选命中；可能合并或丢失属性，不能当作精确回读 |
+| `rail` | 6,318 | SG 正式铁轨族，主层 92 组已由双份 BDS 1.26.60.6 历史回读核对；按 Java 版本展开后的条数 |
+| `unmapped` | 4,196 | 没有对应目标候选，拒绝猜默认态；其中 26.4/26.4.1 的 23 个新方块贡献 4,126 条，其余 70 条是测试方块/实例方块 |
+| `context_required` | 1,260 | 依赖邻居或动态状态，静态单格不能决定 |
+| `filtered` | 882 | jigsaw/结构方块等不落方块 |
+| `dropped` | 211 | air/cave_air 等显式丢弃 |
+
+- `shared`：292,847 个输入与其他输入共用同一对主层/水层；这是“多对一”的输入计数，不等于共享的输入数量减去目标数量，也不自动说明视觉差异。
+- `legacyContext`：15,054 个旧版派生输入含 `context` 标记。
+- 上述 `candidate` 范围很大，说明可查询覆盖；**不能声称 1,231,191 个候选都已经在 BDS 1.26.60 实测**。当前实测门仍只放行 SG 已有 observed/j2b 证据，铁轨按其 92 组回读放行。
+
+数据生成、校验和查询命令（在仓库根运行；`<archive>` 为仓库外的原版归档）：
+
+```text
+python mods/StructGen/tools/blockmap/vanilla_archive.py --pcl "D:/m3/PCL2_CE_x64.exe" \
+    --archive artifacts/SG-Java-Vanilla --local-versions "E:/SC/versions" --jobs 4
+python mods/StructGen/tools/blockmap/release_sources.py --archive artifacts/SG-Java-Vanilla
+# 新增参考条目须先核对来源与许可，再显式 --update-lock（不会静默覆盖已锁定的 SHA-256）
+python mods/StructGen/tools/blockmap/release_table.py --archive artifacts/SG-Java-Vanilla --bedrock 1.26.60
+python mods/StructGen/tools/blockmap/release_table.py --archive artifacts/SG-Java-Vanilla --bedrock 1.26.60 --check
+python mods/StructGen/tools/blockmap/release_query.py --java 1.14 --bedrock 1.26.60 \
+    "minecraft:rail[shape=north_east]"
+```
+
+`vanilla_archive.py` 只接受已校验的 PCL CE 2.10.5 x64（其他版本须先确认公开下载入口）及 Mojang 官方
+文件域名；中断后重复运行会复用已校验文件。`--refresh` 只追加新清单，旧清单保留。归档放在 StructGen
+仓库外，不进入运行时部署，也不提交进仓库。全量下载前先检查磁盘余量；工具保留至少 8 GiB。
+
+### 更新步骤
+
+1. 刷新并核验正式版：`vanilla_archive.py ... --refresh`。新版本若只有快照不进入正式档；未来 PCL 或
+  下载域名变化要先人工核对，不能静默替换来源。
+2. 补齐锁定参考数据：先检查 `release_sources.py` 打印的新 URL/内容，再 `--update-lock`；已锁定的
+   文件只要内容变化就拒绝更新，必须显式审查。
+3. 更新对应目标规则/候选：新目标在 `release_targets.json` 中保留旧档并添加新档，目标规则不得回写
+   旧目标目录；候选的版本表头、SHA-256、布尔/含水归一化都要核对。
+4. 生成索引并运行 `--check`；`index.json` 最后发布，表文件按内容寻址，生成中断不会破坏旧索引。
+5. 跑回归：
+   - `python mods/StructGen/tools/blockmap/test_releases.py -v`；
+   - 构建后运行 `mods/StructGen/build/windows/x64/release/sg_release_test.exe mods/StructGen/data/blockmap`；
+   - `coverage.py`、`state_validate.py --check-families`、`rail_evidence.py`、`check_layering.py`；
+   - 对比 `missing.json` 以及 `shared` 变化，出现新增未映射或合并变动要逐项检查，不能只看行数。
+
+### 性能与安全验证（2026-12-27，Windows x64 Release，clang-cl）
+
+- C++ 回归遍历 105 个档、1,275,147 行：输出 FNV-1a 摘要与 Python 每档逐行解码的摘要一致；
+  检查了旧版误译（1.0 的 `95:0` 不当作染色玻璃、旧 `2:0` 草方块）、1.13/1.14 石头半砖差异、
+  含水铁轨边界、重复/非法属性、错误目标/源版不回落、损坏表和两线程分别查询 1.13/1.14 不串档。
+- C++ 在同一 92 组铁轨输入上对比旧 `BlockMap::mapStateString` + `renderStateString`（解析并渲染）
+  与新索引只查 `lookup`（返回视图）；7 轮交替计时，92,000 次查询的中位耗时分别约 **172.6 ms** 与
+  **6.0 ms**（只代表该机器与这些操作，不包含 BDS 落块、网络或其他版本）。
+- 用未修补的原始 Tessera 1.3.1 离线 `bake_test`（Release x64，指向 SG 正式表）复验：
+  原 3D Default 1.14 包为 352 条规则、46 条铁轨世界规则（原 4 条坡道规则）；不含铁轨的 306 条
+  规则输出不变；只含铁轨栈与去掉原包的栈仍为 46 条，输出与仅修 SG 数据时的隔离结果一致。
+  这只证明映射数据被 Tessera 正常消费，不能替代客户端落块/渲染验收。
+
+### 许可与再分发
+
+本仓库只保存生成的索引和候选表，不保存原版 JAR、官方参考 JSON。Chunker 候选来自 Tessera 1.3.1
+的 `third_party/chunker/GeneratedChunkerMappings.inc`（MIT，Hive Games, 2024，目标 1.26.60，
+源提交 `2014cb74f8bcf8376df0141b9d88a2552d21ad3a`）；旧 1.26.20 证据仍来自 SG 的
+`third_party/chunker`（MIT，源提交 `f642f8f849bef6adfba67012f49cd8e36abf125d`）。
+现代注册表参考来自 `misode/mcmeta`；旧数字表来自 `PrismarineJS/minecraft-data`（固定修订
+`0472b895985a7be903a86dfd8ce814c1edb8d8d2`，其 README 标 MIT，同时提示个别第三方数据可能另有条款）。
+索引包含由原版数据派生的名称/属性与目标候选，再分发前仍应按 [NOTICE](../NOTICE) 评估 Mojang/上游条款；
+本库不声称这些派生数据在 MIT 授权范围内。

@@ -25,8 +25,10 @@
 由 `pack_root()` 解析；世界库、exe、官方模板库由 `world_db()/server_exe()/template_root()` 解析。
 """
 import os
+import json
 
 BLOCKMAP_ENV = 'STRUCTGEN_BLOCKMAP_DIR'
+PROFILE_ENV = 'STRUCTGEN_PROFILE'
 STRUCTGEN_J2B_ENV = 'STRUCTGEN_J2B'
 LEGACY_J2B_ENV = 'RUPINA_J2B'
 
@@ -58,6 +60,31 @@ def _first_dir(candidates):
     return None
 
 
+def profile_name():
+    """版本档名（STRUCTGEN_PROFILE）；空 = 默认档。"""
+    return os.environ.get(PROFILE_ENV, '').strip()
+
+
+def _profile_root(base, name):
+    """按 data/blockmap/profiles.json 解析版本档目录；找不到时抛 SystemExit。"""
+    path = os.path.join(base, 'profiles.json')
+    if not os.path.isfile(path):
+        return base  # 老数据根没有 profiles.json：按默认档继续
+    try:
+        with open(path, encoding='utf-8') as stream:
+            doc = json.load(stream)
+    except (OSError, ValueError) as error:
+        raise SystemExit('profiles.json 解析失败：%s（%s）' % (path, error))
+    entry = (doc.get('profiles') or {}).get(name)
+    if entry is None:
+        raise SystemExit('版本档 %s 不在 %s' % (name, path))
+    root = entry.get('root', os.path.join('profiles', name)) if isinstance(entry, dict) else os.path.join('profiles', name)
+    resolved = os.path.normpath(os.path.join(base, root))
+    if not os.path.isdir(resolved) or not os.path.isfile(os.path.join(resolved, 'blockmap.json')):
+        raise SystemExit('版本档 %s 指向的目录缺 blockmap.json：%s' % (name, resolved))
+    return resolved
+
+
 def blockmap_root():
     """映射表数据根；None = 不可用（调用方必须降级）。"""
     env = os.environ.get(BLOCKMAP_ENV, '').strip()
@@ -65,11 +92,15 @@ def blockmap_root():
         if not os.path.isdir(env):
             raise SystemExit('%s 指向的目录不存在：%s' % (BLOCKMAP_ENV, env))
         return env
-    return _first_dir((
+    base = _first_dir((
         os.path.join(structgen_root(), 'data', 'blockmap'),
         os.path.join(mods_root(), 'Rupina', 'packs', 'structures'),
         os.path.join(os.getcwd(), 'packs', 'structures'),
     ))
+    name = profile_name()
+    if base and name:
+        return _profile_root(base, name)
+    return base
 
 
 def require_blockmap_root():
