@@ -1,6 +1,11 @@
 {
  "bedrock": "1.26.60",
- "bytes": 4140291,
+ "bytes": 816580,
+ "container": "mapping.sgmap",
+ "containerBytes": 816580,
+ "containerCrc32": 233373486,
+ "containerSha256": "e2e77402f223b4c32ecaa4065d35269ab1dc2f6bedec5852782f74981a39d3ec",
+ "groupCount": 2036,
  "mojangManifest": "c0109981c28bc3dca2790ebd751521c88d773b998c581f1288fe9ecb1cc093c5",
  "profiles": {
   "1.0": {
@@ -2395,7 +2400,7 @@
    "table": "6b74a369deec2ddf21e15429e3e31fa7e003a565d6c0807417dbf3ff4dbe9a0f"
   }
  },
- "schema": 1,
+ "schema": 2,
  "tableCount": 35,
  "totals": {
   "candidate": 1231191,

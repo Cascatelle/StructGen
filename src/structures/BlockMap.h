@@ -4,6 +4,7 @@
 #include <cstdint>
 #include <filesystem>
 #include <map>
+#include <memory>
 #include <optional>
 #include <span>
 #include <string>
@@ -12,6 +13,10 @@
 #include <vector>
 
 namespace rupina::structures {
+
+namespace detail {
+struct CompiledMap;
+}
 
 struct BlockState {
     std::string key;
@@ -47,11 +52,11 @@ public:
     // 加载失败时返回 false，并在 message 中说明原因。
     bool load(std::filesystem::path const& path, std::string& message);
 
-    bool loaded() const { return mLoaded; }
-    size_t nameCount() const { return mNames.size(); }
-    size_t ruleCount() const { return mRules.size(); }
-    size_t familyCount() const { return mFamilies.size(); }
-    std::string const& fallback() const { return mFallback; }
+    bool loaded() const;
+    size_t nameCount() const;
+    size_t ruleCount() const;
+    size_t familyCount() const;
+    std::string const& fallback() const;
 
     BlockMapResult map(std::string_view javaName, std::span<BlockState const> states) const;
     BlockMapResult mapStateString(std::string_view javaState) const;
@@ -84,24 +89,8 @@ public:
     };
 
 private:
-    bool loadFamilies(std::filesystem::path const& path, std::string& message);
-    Family const* familyOf(std::string const& name) const;
-    std::string doubleName(std::string const& name) const;
-    void mapWithFamily(Family const& family, std::span<BlockState const> states, BlockMapResult& out) const;
-    void mapWithRule(Rule const& rule, std::span<BlockState const> states, BlockMapResult& out) const;
-    void applyGlobal(std::string const& key, std::string const& value, std::map<std::string, std::string>& out,
-                     std::vector<std::string>& dropped) const;
-
-    std::map<std::string, std::string> mNames;
-    std::map<std::string, Rule> mRules;
-    std::vector<std::string> mFilter;
-    std::vector<std::string> mDrop;
-    std::vector<std::string> mConnectors;   // jigsaw：方块不摆（连接器由 NbtTemplate 单独保存）
-    std::vector<Family> mFamilies;
-    std::map<std::string, StateRule> mGlobal;
-    std::map<std::string, std::string> mDoubleNames;   // nameOverrides：*_slab + type=double → 独立双半砖
+    std::shared_ptr<detail::CompiledMap const> mImpl;
     std::string mFallback = "minecraft:stone";
-    bool mLoaded = false;
 };
 
 // "minecraft:oak_stairs[facing=north,half=top]" ↔ (name, states)；规则必须与 tools/blockmap_rules.py 一致

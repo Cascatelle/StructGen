@@ -1,7 +1,7 @@
 // NBT 字节流 IO 实现：压缩探测 + gzip/zlib/未压缩解压（vendored miniz 负责 deflate）。
 #include "structures/NbtIo.h"
 
-#include "miniz.h"
+#include "internal/MinizWrapper.h"
 
 #include <fstream>
 #include <iterator>

@@ -190,20 +190,36 @@ def read_crosswalk(path: Path):
 
 def main():
     index = load_json(INDEX)
-    if index['bedrock'] != '1.26.60' or index['schema'] != 1:
+    if index['bedrock'] != '1.26.60' or index.get('schema') not in (1, 2):
         raise ValueError('索引版本不符')
-    table_files = sorted((INDEX.parent / 'tables').glob('*.sgmap'))
-    tables, table_hashes = {}, {}
-    for path in table_files:
-        name = path.stem
-        digest = sha256(path)
-        if digest != name:
-            raise ValueError('表文件内容寻址不符：' + path.name)
-        tables[name] = read_table(path)
-        table_hashes[name] = digest
-    for name, profile in index['profiles'].items():
-        if profile['table'] not in tables:
-            raise ValueError('缺少表：' + name)
+    if index['schema'] == 2:
+        from release_query import load_container
+        container = load_container(INDEX.parent, index)
+        table_hashes = {key: key for key in container._table_entries}
+        tables = {}
+        for name, profile in index['profiles'].items():
+            key = profile['table']
+            if key not in table_hashes:
+                raise ValueError('缺少表：' + name)
+            if key not in tables:
+                rows = container.table_rows(key)
+                tables[key] = [[row_key, *fields] for row_key, fields in rows.items()]
+        table_files = [INDEX.parent / index['container']]
+        table_hashes_verified = len(table_hashes) == index['tableCount']
+    else:
+        table_files = sorted((INDEX.parent / 'tables').glob('*.sgmap'))
+        tables, table_hashes = {}, {}
+        for path in table_files:
+            name = path.stem
+            digest = sha256(path)
+            if digest != name:
+                raise ValueError('表文件内容寻址不符：' + path.name)
+            tables[name] = read_table(path)
+            table_hashes[name] = digest
+        for name, profile in index['profiles'].items():
+            if profile['table'] not in tables:
+                raise ValueError('缺少表：' + name)
+        table_hashes_verified = len(table_hashes) == len(table_files)
 
     fixture = read_runtime(PROBE / 'bedrock-runtime.tsv')
     java_readback = read_runtime(PROBE / 'java-runtime.tsv')
@@ -467,7 +483,7 @@ def main():
         'schema': 1,
         'inputs': {
             'index': str(INDEX.relative_to(ROOT)), 'indexSha256': sha256(INDEX),
-            'tables': len(table_files), 'tableBytes': sum(p.stat().st_size for p in table_files),
+            'tables': len(tables), 'tableBytes': sum(p.stat().st_size for p in table_files),
             'profiles': len(index['profiles']), 'rowsTotal': all_rows,
             'readmeTotals': index['totals'],
             'rowStatuses': {f'{s}|default={d}': n for (s, d), n in sorted(status_rows.items())},
@@ -475,7 +491,7 @@ def main():
             'statusCountsConfig': {s: sum(n for (st, d), n in status_rows.items() if st == s) for s in
                                    ('candidate', 'rail', 'unmapped', 'context_required', 'filtered', 'dropped')},
             'sharedRows': {f'{s}|{d}': n for (s, d), n in sorted(shared_rows.items())},
-            'tableHashesVerified': len(table_hashes) == len(table_files),
+            'tableHashesVerified': table_hashes_verified,
         },
         'evidenceSets': {
             'fileHashes': evidence_hashes,

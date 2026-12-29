@@ -13,6 +13,7 @@ import zlib
 from release_domains import sources
 from release_sources import releases
 from release_target import Target
+from release_v2 import build_container, encode_group, group_rows
 from paths import structgen_root
 
 MAGIC = b'SGBMAP01'
@@ -47,7 +48,7 @@ def snapshot(record, entries, target):
     return values, dict(metrics), dict(sorted(misses.items()))
 
 
-def encode(values, target):
+def encode_v1(values, target):
     lines = [target + '\n']
     for key, row in sorted(values.items()):
         if any('\t' in item or '\n' in item or '\r' in item for item in [key, *row]):
@@ -57,6 +58,20 @@ def encode(values, target):
     if not 0 < len(raw) <= LIMIT:
         raise ValueError('输出超过单表预算')
     return HEADER.pack(MAGIC, len(raw), zlib.crc32(raw), len(values)) + zlib.compress(raw, 6)
+
+
+def table_info(values, groups):
+    blocks = {}
+    for name, rows in group_rows(values).items():
+        raw = encode_group(rows)
+        signature = hashlib.sha256(raw).hexdigest()
+        existing = groups.get(signature)
+        if existing is None:
+            groups[signature] = {'raw': raw, 'row_count': len(rows)}
+        elif existing['raw'] != raw or existing['row_count'] != len(rows):
+            raise ValueError('方块组摘要冲突：' + name)
+        blocks[name] = signature
+    return {'count': len(values), 'blocks': blocks}
 
 
 def save(path, data, check):
@@ -79,33 +94,57 @@ def serialize(value):
     return (json.dumps(value, ensure_ascii=False, indent=1, sort_keys=True) + '\n').encode('utf-8')
 
 
-def generate(root, archive, version, check):
+def clean_v1_tables(directory):
+    tables = directory / 'tables'
+    if not tables.is_dir():
+        return 0
+    removed = 0
+    for path in sorted(tables.glob('*.sgmap')):
+        path.unlink()
+        removed += 1
+    try:
+        tables.rmdir()
+    except OSError:
+        pass
+    return removed
+
+
+def generate(root, archive, version, check, keep_v1_tables=False):
     if not re.fullmatch(r'\d+\.\d+\.\d+', version):
         raise ValueError('必须明确指定完整 Bedrock 目标版本，如 1.26.60')
     index = releases(archive)
     target = Target(root, version)
     directory = root / 'releases' / version
-    profiles, physical, missing = {}, {}, {}
+    profiles, tables, groups, missing = {}, {}, {}, {}
     totals = Counter()
     for record, entries in sources(archive, index):
         values, metrics, misses = snapshot(record, entries, target)
         if not values:
             raise ValueError('没有有效输入：' + record['java'])
-        payload = encode(values, version)
+        payload = encode_v1(values, version)
         key = hashlib.sha256(payload).hexdigest()
-        if key not in physical:
-            save(directory / 'tables' / (key + '.sgmap'), payload, check)
-            physical[key] = len(payload)
+        if key not in tables:
+            tables[key] = table_info(values, groups)
         profiles[record['java']] = dict(record, table=key, crc32=zlib.crc32(payload), count=len(values), stats=metrics)
         if misses:
             missing[record['java']] = misses
         totals.update(metrics)
-    doc = {'schema': 1, 'bedrock': version, 'mojangManifest': index['manifest'], 'profiles': profiles,
-           'tableCount': len(physical), 'bytes': sum(physical.values()), 'totals': dict(totals)}
+    container, manifest = build_container(version, index['manifest'], groups, tables)
+    doc = {'schema': 2, 'bedrock': version, 'mojangManifest': index['manifest'], 'profiles': profiles,
+           'container': 'mapping.sgmap', 'containerSha256': hashlib.sha256(container).hexdigest(),
+           'containerCrc32': zlib.crc32(container), 'containerBytes': len(container),
+           'tableCount': len(tables), 'groupCount': len(groups), 'bytes': len(container),
+           'totals': dict(totals)}
+    save(directory / 'mapping.sgmap', container, check)
     save(directory / 'missing.json', serialize(missing), check)
-    # 最后发布版本清单。旧表按内容寻址；生成中断不破坏旧清单正在使用的文件。
+    # 最后发布版本清单；容器先写，生成中断不会破坏旧清单正在使用的文件。
     save(directory / 'index.json', serialize(doc), check)
-    print(f'{version}：{len(profiles)} 个正式版，{len(physical)} 个物理表，{doc["bytes"]} 字节')
+    if not check and not keep_v1_tables:
+        removed = clean_v1_tables(directory)
+        if removed:
+            print(f'已清理旧 v1 物理表：{removed} 个')
+    print(f'{version}：{len(profiles)} 个正式版，{len(tables)} 张唯一表，{len(groups)} 个方块组，'
+          f'容器 {len(container)} 字节')
     print('不含默认别名：', dict(totals))
     print('存在未映射输入的正式版：', len(missing))
 
@@ -116,8 +155,9 @@ def main():
     parser.add_argument('--archive', type=Path, required=True)
     parser.add_argument('--bedrock', required=True)
     parser.add_argument('--check', action='store_true')
+    parser.add_argument('--keep-v1-tables', action='store_true')
     args = parser.parse_args()
-    generate(args.root.resolve(), args.archive.resolve(), args.bedrock, args.check)
+    generate(args.root.resolve(), args.archive.resolve(), args.bedrock, args.check, args.keep_v1_tables)
 
 
 if __name__ == '__main__':

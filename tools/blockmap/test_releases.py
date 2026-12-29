@@ -10,7 +10,9 @@ import zlib
 
 from blockmap_rules import Rules, parse_state, render_state
 from paths import structgen_root
-from release_query import ReleaseMap, decode
+from release_query import ReleaseMap, decode, load_container
+from release_table import encode_v1
+from release_v2 import Container
 
 BASE = Path(structgen_root()) / 'data/blockmap'
 TARGET = '1.26.60'
@@ -137,13 +139,35 @@ class ReleaseTests(unittest.TestCase):
         self.assertIn(doc['default'], doc['targets'])
 
     def test_damaged_or_wrong_table(self):
-        key = INDEX['profiles']['1.0']['table']
-        payload = (FOLDER / 'tables' / (key + '.sgmap')).read_bytes()
+        payload = (FOLDER / INDEX['container']).read_bytes()
         for data in [payload[:12], payload[:-1], payload + b'junk', payload[:20] + b'bad']:
             with self.assertRaises((ValueError, zlib.error)):
-                decode(data, TARGET)
+                Container(data, TARGET)
+        damaged = bytearray(payload)
+        damaged[-1] ^= 1
         with self.assertRaises(ValueError):
-            decode(payload, '1.26.70')
+            Container(bytes(damaged), TARGET)
+        with self.assertRaises(ValueError):
+            Container(payload, '1.26.70')
+        with self.assertRaises(ValueError):
+            load_container(FOLDER, dict(INDEX, containerSha256='0' * 64))
+        values = {'minecraft:stone': ['minecraft:stone', '', 'candidate', '', '']}
+        legacy = encode_v1(values, TARGET)
+        self.assertEqual(decode(legacy, TARGET)['minecraft:stone'],
+                         ('minecraft:stone', '', 'candidate', '', ''))
+        with self.assertRaises(ValueError):
+            decode(legacy, '1.26.70')
+
+    def test_v2_block_groups_are_shared(self):
+        self.assertEqual(INDEX['schema'], 2)
+        self.assertFalse(list((FOLDER / 'tables').glob('*.sgmap')))
+        container = Container((FOLDER / INDEX['container']).read_bytes(), TARGET)
+        references = 0
+        for table_hash in container._table_entries:
+            references += len(container.table_map(table_hash))
+        self.assertEqual(len(container._table_entries), INDEX['tableCount'])
+        self.assertEqual(len(container._group_entries), INDEX['groupCount'])
+        self.assertGreater(references, INDEX['groupCount'])
 
     def test_json_check_tolerates_git_crlf(self):
         from release_table import save

@@ -131,12 +131,22 @@ auto row = map->translate("rail[waterlogged=true,shape=north_east]");
 // row.status = ReleaseStatus::Rail；row.origin = Explicit；row.shared = false
 ```
 
-- `open` 的 `root` 指向 `data/blockmap`，需要部署 `releases/<bedrock>/index.json` 和该索引引用的
-  `tables/*.sgmap`；运行期不需要 Java JAR 或注册表归档。缺少版本、写错索引或文件损坏都返回空。
+- `open` 的 `root` 指向 `data/blockmap`，v2 需要部署 `releases/<bedrock>/index.json` 和索引引用的
+  `mapping.sgmap`；旧 schema1 数据仍按 `index.json` 引用的 `tables/*.sgmap` 读取。运行期不需要
+  Java JAR 或注册表归档。缺少版本、写错索引或文件损坏都返回空。
 - `java` 是完整正式版 ID（如 `1.14`、`26.1.2`），`bedrock` 必须是完整三段目标版本（当前 `1.26.60`）。
   不提供范围匹配、最近版本或旧目标回退。
-- `translate` 接受省略 `minecraft:`、属性乱序的命名状态，或早期版本的 `id:meta`；`lookup` 只查规范键，
-  无分配、无锁。`keyAt(index)` 按索引内字典序枚举，越界返回空串。
+- `translate` 接受省略 `minecraft:`、属性乱序的命名状态，或早期版本的 `id:meta`；`lookup` 只查规范键。
+  v1 查询无分配、无锁；v2 首次访问一个方块组时会解压并缓存该组，失败可能抛异常，之后同组查询无锁。
+  `keyAt(index)` 按索引内字典序枚举，越界返回空串；v2 首次枚举会加载当前版本全部方块组。
+- 热路径和批量转换可使用以下新增入口：
+  - `resolveBlock("minecraft:oak_stairs")` 返回 `BlockHandle`；对同一方块的多个状态直接调用
+    `handle.translate(states)`，不再重复查找方块组。句柄持有映射数据，销毁 map 后仍有效到句柄销毁。
+  - `prefetchBlock(name)` 在并发读取前预热一个方块组。
+  - `forEachRow(visitor, context)` 按规范键字典序访问全部行，v2 不逐行做哈希查询。
+  - `translateBatch(states, out)` 批量翻译；`out` 必须与输入等长。
+  v2 的 `resolveBlock`/`prefetchBlock`/`forEachRow` 可能因首次读取或校验失败抛异常；
+  `forEachRow` 和非空 visitor 必须成对传入。
 - 返回值中的 `string_view` 指向实例拥有的缓冲区，只有持有该实例时有效。复制后仍需保存至少持有或复制字符串。
   查询是只读的，可以并发调用；不同调用方的实例互不影响。
 - `ReleaseStatus::Candidate` 表示有目标候选，不等于已由 BDS 回读。`Unmapped` / `ContextRequired` /
@@ -153,7 +163,7 @@ data/blockmap/
   bedrock_states.json
   j2b_states.json
   releases/1.26.60/index.json
-  releases/1.26.60/tables/*.sgmap
+  releases/1.26.60/mapping.sgmap
 ```
 
 映射生成、证据来源与更新流程见 [MAPPING.md](MAPPING.md) §13。

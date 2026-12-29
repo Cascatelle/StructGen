@@ -8,6 +8,7 @@
 
 白名单（与 mods/StructGen/README.md「依赖」一节一一对应）：
     structures/*            本层
+    internal/*              SG 内部实现头（miniz 等私有包装）
     kernel/*  world/*  features/*    Rupina 的纯数据层头（随 Rupina 编译，只借头）
     Diag.h                  日志设施（生产 = Rupina/src/Diag.h；探针 = 测试替身）
     miniz.h                 解压声明（miniz.c 由链接方编译）
@@ -32,7 +33,7 @@ for _stream in (sys.stdout, sys.stderr):
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src" / "structures"
 
-ALLOW_PREFIX = ("structures/", "kernel/", "world/", "features/")
+ALLOW_PREFIX = ("structures/", "internal/", "kernel/", "world/", "features/")
 ALLOW_EXACT = ("Diag.h", "miniz.h")
 BANNED_PREFIX = ("mc/", "ll/")
 
@@ -92,7 +93,7 @@ def main() -> int:
     for f in findings:
         print(f"[{f['rule']}] src/structures/{f['file']}:{f['line']} 越界 include \"{f['include']}\"")
     print(f"分层检查 {files} 个文件：越界 {len(findings)} 条"
-          f"（允许 structures/ kernel/ world/ features/ Diag.h miniz.h 与尖括号头）")
+          f"（允许 structures/ internal/ kernel/ world/ features/ Diag.h miniz.h 与尖括号头）")
     return 1 if findings else 0
 
 

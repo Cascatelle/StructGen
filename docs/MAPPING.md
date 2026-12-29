@@ -308,8 +308,10 @@ python tessera_export.py --out <Tessera>/versions/bedrock/1.26.20/mapping.tsv.z 
 
 `release_table.py` 生成的 `data/blockmap/releases/1.26.60/`：
 
-- `index.json`：105 个 Java 正式版档，每个有源态域类型、原版客户端哈希、输入条数、统计、内容寻址表名和 CRC32；
-- `tables/*.sgmap`：35 个物理表（多个版本源态相同时去重），合计 4,140,291 字节；
+- `index.json`：schema 2，105 个 Java 正式版档，每个有源态域类型、原版客户端哈希、输入条数、统计、
+  逻辑表名和 CRC32；顶层记录容器文件名、大小、CRC32 和 SHA-256；
+- `mapping.sgmap`：SGBMAP02 单容器（816,580 字节），内含 35 张唯一表、2,036 个跨版本共享方块组；
+  每个组独立压缩，只有整组六字段完全一致才复用组 ID；
 - `missing.json`：有未映射输入的 14 个版本及方块名/输入条数。
 
 105 个档共 **1,275,147 行**：1,244,058 个实际源态加 31,089 个显式默认态别名。按状态标签：
@@ -352,10 +354,12 @@ python mods/StructGen/tools/blockmap/release_query.py --java 1.14 --bedrock 1.26
    文件只要内容变化就拒绝更新，必须显式审查。
 3. 更新对应目标规则/候选：新目标在 `release_targets.json` 中保留旧档并添加新档，目标规则不得回写
    旧目标目录；候选的版本表头、SHA-256、布尔/含水归一化都要核对。
-4. 生成索引并运行 `--check`；`index.json` 最后发布，表文件按内容寻址，生成中断不会破坏旧索引。
+4. 生成容器与索引并运行 `--check`；容器先写、`index.json` 最后发布，生成中断不会破坏旧索引。
+   默认会清理旧 v1 物理表；需要保留旧表做差分时传 `--keep-v1-tables`。
 5. 跑回归：
    - `python mods/StructGen/tools/blockmap/test_releases.py -v`；
    - 构建后运行 `mods/StructGen/build/windows/x64/release/sg_release_test.exe mods/StructGen/data/blockmap`；
+     冷启动/首次方块组基准可追加 `--bench`；
    - `coverage.py`、`state_validate.py --check-families`、`rail_evidence.py`、`check_layering.py`；
    - 对比 `missing.json` 以及 `shared` 变化，出现新增未映射或合并变动要逐项检查，不能只看行数。
 
@@ -371,6 +375,24 @@ python mods/StructGen/tools/blockmap/release_query.py --java 1.14 --bedrock 1.26
   原 3D Default 1.14 包为 352 条规则、46 条铁轨世界规则（原 4 条坡道规则）；不含铁轨的 306 条
   规则输出不变；只含铁轨栈与去掉原包的栈仍为 46 条，输出与仅修 SG 数据时的隔离结果一致。
   这只证明映射数据被 Tessera 正常消费，不能替代客户端落块/渲染验收。
+
+### v2 方块组容器验证（2026-12-28，Windows x64 Release，clang-cl）
+
+- 105 档映射数据由 35 张唯一表进一步拆为 2,036 个跨版本共享方块组；旧 35 张表合计
+  4,140,291 字节，新 `mapping.sgmap` 为 816,580 字节（约 5.07 倍更小，包含表/组目录）。
+- `sg_release_test data/blockmap --bench`：容器改成二进制 manifest 并按文件偏移读取组后，
+  26.3 冷打开约 1.03~1.35 ms；首次小方块组 `minecraft:stone` 约 0.009~0.017 ms，
+  `redstone_wire`（1,297 行）约 1.24~1.35 ms；首次两个组后工作集约 7.7 MB。
+  `forEachRow` 顺序遍历约 2.2~3.8 ns/行，不再逐行做哈希查询。缓存后的单键查询和全键遍历
+  约 60~64 ns / 92~96 ns，较 v1 直接查询
+  略慢，换取冷打开、压缩存储和按需内存。
+- `resolveBlock` 方块句柄在热运行中约 177~188 ns，对映射直接调用约 217~225 ns；句柄主要供
+  palette/批量调用方跳过重复的方块级索引。
+- A/B/C 优化后全量测试最终工作集约 21.6~21.8 MB（原 30.7 MB）；排序枚举数组改为映射实例
+  私有，关闭实例后释放。
+- C++ 105 档逐行摘要、旧 `BlockMap` 全量摘要、Python 11 项回归、原版归档 `--check`
+  重建、证据审计、schema1 备份数据的完整兼容回归均通过。`lookup()`/`keyAt()` 在 v2
+  首次访问时可能解压失败并抛异常，已不再标记 `noexcept`。
 
 ### 许可与再分发
 
